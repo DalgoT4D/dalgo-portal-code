@@ -263,6 +263,14 @@ const NativeResourceForm = ({ resource, heading, submitLabel, onDone, quiz }) =>
     e.preventDefault();
     const f = e.target;
     if (f.company_website.value) return;            // honeypot filled ⇒ silently drop
+
+    // CONSENT IS ENFORCED TWICE, ON PURPOSE. The tickbox carries `required`, so a browser
+    // refuses the submit on its own — but that check lives in the markup, and since 2 Dec 2026
+    // this form posts STRAIGHT to Zoho Campaigns, where no server-side validation of ours runs.
+    // Nothing between this line and Campaigns would catch a submission with the box unticked.
+    // reportValidity() re-runs the browser's own check and shows its own message, so this adds
+    // a real gate without inventing a second error string for a case a visitor never sees.
+    if (!f.consent.checked) { f.consent.reportValidity(); return; }
     setBusy(true); setError('');
 
     const src = readLeadSource();
