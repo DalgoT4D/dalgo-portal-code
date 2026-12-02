@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ogImageMeta } from './lib/image-size.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -43,6 +44,17 @@ const PAGES = {
   'meet-the-team': {
     title: 'Meet the Team — Dalgo | Data Insights for Nonprofits',
     desc: 'The people building and running Dalgo — product, consulting, data engineering, and community, alongside the nonprofits we serve.',
+  },
+  // Brought under the gate on 23 Nov 2026. Title and description are UNCHANGED — they are the
+  // exact strings that were hand-written into resources.html, moved here rather than rewritten.
+  // Until now the Education Hub's own landing page was the one indexable page whose metadata
+  // nothing validated: no length check, no banned-claim check, and no og:image dimensions,
+  // because this map is what drives all three. The five /resources/<slug> pages and the eight
+  // case studies are generated and carry their own tags; this page is hand-written and was the
+  // only one left outside both systems.
+  resources: {
+    title: 'Resources — Dalgo | Data Insights for Nonprofits',
+    desc: 'Free, practical data guides and self assessments for nonprofit teams — planning, collecting and storing programme data.',
   },
   community: {
     title: 'Community — Dalgo | Data Insights for Nonprofits',
@@ -130,6 +142,18 @@ for (const [page, { title, desc }] of Object.entries(PAGES)) {
   for (const [re, rep] of subs) {
     if (!re.test(html)) { problems.push(`${page}: no tag matching ${re.source.slice(0, 44)}`); continue; }
     html = html.replace(re, rep);
+  }
+
+  // og:image:width / :height / :alt. INSERTED rather than substituted, because the ten
+  // hand-written pages have no such tags to replace — and left idempotent, since this script
+  // runs on every build over its own previous output. Dimensions come from the file itself
+  // (scripts/lib/image-size.mjs), so swapping the card changes the numbers without an edit
+  // here, and a file that cannot be measured emits nothing rather than a guess.
+  html = html.replace(/\n?<meta property="og:image:(?:width|height|alt)" content="[^"]*"\/>/g, '');
+  const extra = ogImageMeta(OG_IMAGE, root, title);
+  if (extra) {
+    html = html.replace(/(<meta property="og:image" content="[^"]*"\/>)/,
+                        `$1\n${extra.trimEnd()}`);
   }
 
   // The retired category phrase also sits in the hand-written JSON-LD (Organization and

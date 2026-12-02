@@ -25,6 +25,7 @@ const ORIGIN = 'https://dalgo.org';
 const OG_IMAGE = ORIGIN + '/assets/og-card-v2.jpg';
 // Each case study ships its own 1200x630 card, which is exactly the OG/link-preview size,
 // so a shared fallback card would be a worse preview than the one that already exists.
+import { ogImageMeta } from './lib/image-size.mjs';
 const ogFor = (cs) => (cs.img ? ORIGIN + '/' + String(cs.img).replace(/^\//, '') : OG_IMAGE);
 
 let headlineOf;
@@ -123,7 +124,7 @@ function head(cs, meta, versions) {
 <meta property="og:url" content="${url}"/>
 <meta property="og:site_name" content="Dalgo"/>
 <meta property="og:image" content="${ogFor(cs)}"/>
-<meta name="twitter:card" content="summary_large_image"/>
+${ogImageMeta(ogFor(cs), root, meta.title)}<meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${esc(meta.title)}"/>
 <meta name="twitter:description" content="${esc(meta.desc)}"/>
 <meta name="twitter:image" content="${ogFor(cs)}"/>

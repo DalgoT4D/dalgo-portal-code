@@ -20,6 +20,7 @@ import crypto from 'node:crypto';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT_DIR = path.join(root, 'resources');
+import { ogImageMeta } from './lib/image-size.mjs';
 const ORIGIN = 'https://dalgo.org';
 const OG_IMAGE = ORIGIN + '/assets/og-card-v2.jpg';
 
@@ -44,7 +45,19 @@ function loadData() {
 // The BreadcrumbList is what puts "Resources" in a search result instead of a bare URL.
 function head(r, meta, versions) {
   const url = ORIGIN + '/resources/' + r.slug;
-  const img = r.cover ? ORIGIN + '/' + String(r.cover).replace(/^\//, '') : OG_IMAGE;
+  // SOCIAL CARD FIRST, COVER ONLY AS A FALLBACK.
+  // og:image is a landscape slot: twitter:card is summary_large_image and LinkedIn, WhatsApp
+  // and X all centre-crop to about 1.91:1. The covers are 760x1076 portrait, so using one here
+  // throws away roughly two thirds of its height — including the title — on every share, and
+  // sharing is how this hub is meant to travel. The case studies already ship a 1200x630 card
+  // each (assets/cases/*-card.webp); this is the same arrangement for the guides.
+  //
+  // `card` is optional and this falls back to `cover` when it is absent, so the page keeps
+  // working until the artwork lands. Drop a 1200x630 file in and add `card:` to the entry in
+  // ResourcesData.jsx and the preview corrects itself — og:image:width/height are measured
+  // from whichever file this resolves to, so the numbers follow automatically.
+  const social = r.card || r.cover;
+  const img = social ? ORIGIN + '/' + String(social).replace(/^\//, '') : OG_IMAGE;
   const work = {
     '@context': 'https://schema.org',
     '@type': r.shelf === 'quiz' ? 'Quiz' : 'CreativeWork',
@@ -103,7 +116,7 @@ function head(r, meta, versions) {
 <meta property="og:url" content="${url}"/>
 <meta property="og:site_name" content="Dalgo"/>
 <meta property="og:image" content="${img}"/>
-<meta name="twitter:card" content="summary_large_image"/>
+${ogImageMeta(img, root, 'Cover of ' + meta.title)}<meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${esc(meta.title)}"/>
 <meta name="twitter:description" content="${esc(meta.desc)}"/>
 <meta name="twitter:image" content="${img}"/>

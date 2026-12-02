@@ -28,6 +28,79 @@ window.SITE_CONFIG = {
   // recording leads; until then the visitor still gets the file and the row is logged to the
   // console instead. Nothing else needs editing.
   LEADS_ENDPOINT: '',
+  // ===== Zoho Forms embed (Education Hub gate) =====
+  // The public permalink of "Dalgo Resource Library - guide download (MOCK)". Verified 200 and
+  // carrying the live field set: Name (First/Last), Email, Website, Checkbox (consulting
+  // interest), Checkbox1 (consent). It syncs to Zoho Campaigns through the native integration,
+  // six fields mapped, and feeds the "interested" segment.
+  //
+  // ⚑ KNOWN GAP — the embed cannot hand over the file. On the current Zoho plan "Redirect To"
+  // and the rich-text thank-you are both paid, leaving a 100-character plain-text message with
+  // no link; and because the iframe is served from forms.zohopublic.in, this page cannot
+  // observe the submission and start the download itself. So the lead is captured and reaches
+  // Campaigns, and the visitor never receives the guide. Same gap takes the assessment result
+  // with it: Assessment.jsx reveals the score from ResourceForm's onDone, which an embed never
+  // fires. Both come back the moment one of these lands:
+  //   A. a Zoho tier with Redirect To → point it at /resources/<slug>?downloaded=1
+  //   C. ZOHO_EMBED=false → the native form below posts into the same Zoho form
+  // Until then ZOHO_EMBED is the switch, and nothing else needs editing.
+  ZOHO_EMBED: false,
+  ZOHO_FORM_URL: 'https://forms.zohopublic.in/marketingproject1/form/DalgoResourceLibraryguidedownloadMOCK/formperma/yfAxEcKW0ghZkKWnsB4OM56xmGTot-49GEbku4OIE-0',
+  // Fixed because a cross-origin iframe cannot report its own content height. Measured against
+  // the live form at its tallest (every validation message showing) so the panel never grows an
+  // inner scrollbar. Re-measure if a field is added.
+  ZOHO_FORM_HEIGHT: 900,
+
+  // ===== Zoho Campaigns web-optin — THE DIRECT ROUTE =====
+  // The native form posts STRAIGHT into Campaigns, with Zoho Forms out of the chain entirely.
+  //
+  // WHY, in one paragraph. The Forms->Campaigns integration reliably UPDATES a contact that
+  // already exists, and was never once observed to CREATE one. Campaigns' own audit log on
+  // 2 Dec 2026 shows three submissions, all of them "the contact ... has been updated through
+  // API" for an address already on file, and NO entry of any kind for a submission from a new
+  // address. No create, no failure, nothing — Forms never called Campaigns. Posting here
+  // removes that hop rather than patching around it.
+  //
+  // It also repairs the trigger. A Campaigns workflow can fire on "this signup form was
+  // submitted", which works for first-timers and returning visitors alike. The field-update
+  // trigger it replaces could only ever fire for a contact already on file, because a brand
+  // new contact has its fields set at creation and creation is not an update.
+  //
+  // Taken verbatim from Campaigns -> Signup Forms -> "Education Hub - guide download" ->
+  // Get Code -> Raw HTML, 2 Dec 2026. REGENERATE ALL OF IT if that form is edited: these
+  // tokens identify the form and the list, and a stale zc_formIx fails SILENTLY.
+  CAMPAIGNS_OPTIN: {
+    URL: 'https://thdv-zgfh.maillist-manage.in/weboptin.zc',
+    // Zoho's own input names. The CF numbers are positions in this account's custom-field
+    // list, so they are NOT guessable and NOT stable across accounts — read them from the
+    // Raw HTML, never assume. CONTACT_CF14 is the one that matters: it carries the slug.
+    FIELDS: {
+      email:        'CONTACT_EMAIL',
+      name:         'CONTACT_CF1',
+      role:         'JOB_TITLE',   // shown as "Role" on our form; Zoho calls its field Job Title
+      organisation: 'COMPANYNAME',
+      interest:     'CONTACT_CF11',
+      consent:      'CONTACT_CF10',   // maxlength 5 at Zoho's end — send "Yes"/"No", nothing longer
+      guide:        'CONTACT_CF14',   // the slug, which is also the PDF filename
+      guideTitle:   'CONTACT_CF15'
+    },
+    // Zoho's hidden tags, copied as-is. zc_spmSubmit is deliberately ABSENT: their own script
+    // strips it in the instant before submitting, so sending it marks the post as spam.
+    HIDDEN: {
+      zc_trackCode: 'ZCFORMVIEW',
+      viewFrom: 'URL_ACTION',
+      submitType: 'optinCustomView',
+      lD: '1334ba025077db19',
+      zx: '1dfa5ea80f',
+      zcvers: '2.0',
+      oldListIds: '',
+      mode: 'OptinCreateView',
+      zcld: '1334ba025077db19',
+      zctd: '1334ba025024aa49',
+      zc_formIx: '3zea0cae74221600bf019932b39d67c9cf14552ae5c1bad01199b2b1c3df65d340',
+      scriptless: 'yes'
+    }
+  },
   // The library's own route, in one constant because the path is still an open question
   // (/resources vs /learn/library). Change it here and the footer, the community band and the
   // generated pages all follow.
@@ -171,6 +244,13 @@ window.consultCta = function () {
     '.cmh-btn-primary', '.cmh-btn-ghost', '.cmh-btn-wa',
     '.nurture-btn',
     '.si-readall', '.vp-section-cta',
+    // Case study cards. They have carried data-cta-location="case_study_card" since they were
+    // built (PageImpact.jsx:165), but the attribute alone does nothing — this list is what the
+    // listener matches on, and no selector here reached them. Measured 24 Nov 2026: a click on
+    // any of the eight cards fired zero events, while a control click on .btn-ghost fired
+    // cta_click correctly. So every click through to a case study has been invisible in GA4.
+    // Scoped to .cst-card rather than .si-card, which the resource and community grids share.
+    '.cst-card',
     '.final-cta-btn', '.final-cta-btn-ghost',
     '.pf-cta', '.co-probono-btn',
     '.dsh-link', '.dsh-card a',
@@ -183,7 +263,15 @@ window.consultCta = function () {
   // labels carry a literal arrow ("View All FAQs →") and .btn-primary::after appends another in
   // CSS, so leaving them would split one CTA into two metrics that never reconcile.
   function ctaName(el) {
-    var t = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/[\s→✓➜➡»>]+$/, '').trim();
+    // A CARD'S NAME IS ITS HEADING, not everything inside it. textContent on a button is the
+    // label; on a card it is the title AND the standfirst AND the "Read case study" line run
+    // together, which GA4 then truncates at 100 characters — so SHOFCO reported as "Lessons
+    // from SHOFCO: a live view of program data for every teamThe Dalgo team worked with SHOFCO
+    // in ". Unusable as a dimension, and it would change whenever the standfirst was edited.
+    // Buttons contain no heading, so they are unaffected by this branch.
+    var h = el.querySelector('h2, h3, h4');
+    var t = h ? (h.textContent || '').replace(/\s+/g, ' ').trim()
+              : (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/[\s→✓➜➡»>]+$/, '').trim();
     if (!t) t = (el.getAttribute('aria-label') || '').trim();
     if (!t) { var img = el.querySelector('img'); t = img ? (img.getAttribute('alt') || '').trim() : ''; }
     return t.slice(0, 100); // GA4 caps parameter values at 100 chars

@@ -15,6 +15,15 @@
   --on-dark: #EAF2F0;
   --hairline-on-dark: rgba(255,255,255,.45); /* ghost-button border on navy bands — 3.8:1 vs --navy */
 
+  /* Mint — from the Lead Magnet Design System V3, added 27 Nov 2026.
+     The guide covers are drawn on Mint soft #F4FBF9, which is the same value as --surface-1.
+     On a --surface-1 thumbnail panel the cover's ground and the panel's ground were therefore
+     identical, so the artwork had no edge and the title on it stopped reading. These two sit
+     deeper than the cover, which is the system's own container rule: a Mint panel holding
+     lighter cards. COMPONENT USE ONLY — neither is a sanctioned section background. */
+  --mint: #E4F5EF;
+  --mint-deep: #D9F4EE;
+
   /* Teal */
   --teal: #00BFA6;
   --teal-hover: #00A892;

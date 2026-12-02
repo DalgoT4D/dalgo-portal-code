@@ -10,7 +10,6 @@ const ResourceBreadcrumb = ({ r }) => (
   <nav className="rsd-crumb" aria-label="Breadcrumb">
     <ol>
       <li><a href="/resources">Resources</a></li>
-      <li><a href={'/resources?shelf=' + r.shelf}>{r.shelf === 'quiz' ? 'Quizzes' : 'Ebooks'}</a></li>
       <li aria-current="page">{r.title}</li>
     </ol>
   </nav>
@@ -59,7 +58,7 @@ const PageResource = () => {
                 <div className="rsd-head-copy">
                   <div className="rsd-tags">
                     <span className="rsl-tag">{r.format}</span>
-                    {r.draft && <span className="rsl-tag rsl-tag-draft">Draft</span>}
+                    {r.draft && <span className="rsl-tag rsl-tag-draft">Coming soon</span>}
                   </div>
                   <h1 className="rsd-h1">{r.title}</h1>
                   <p className="rsd-meta">{window.resourceMetaLine(r)} · {r.track}</p>
@@ -72,6 +71,19 @@ const PageResource = () => {
                   Draft content. These questions are placeholders while the assessment is written;
                   the scored version arrives in December.
                 </p>
+              )}
+
+              {/* THE EXPLAINER COMES FIRST, and it is the guide's own opening definition
+                  rather than anything written for the web page. Until 27 Nov 2026 this page
+                  went H1 -> meta -> one 18px line -> straight into bullets, so a reader who
+                  did not already know what "storing" meant was being told what they would
+                  learn about a thing the page had never named. Optional: an entry without
+                  `explainer` renders exactly as before. */}
+              {r.explainer && (
+                <React.Fragment>
+                  <h2 className="rsd-h2">{r.explainerH}</h2>
+                  <p className="rsd-explain">{r.explainer}</p>
+                </React.Fragment>
               )}
 
               <h2 className="rsd-h2">What you&rsquo;ll learn</h2>

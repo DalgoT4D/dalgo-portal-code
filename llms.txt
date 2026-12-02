@@ -24,3 +24,13 @@
 - [Bhumi: One source of truth for every child Bhumi reaches](https://dalgo.org/case-studies/bhumi): Bhumi worked with the Dalgo team to bring their program data into one place, starting with their fellowship assessments. Their own three-person tech team now builds the dashboards and pipelines.
 - [From Data Burden to Strategic Insight: Transforming data across countries with Dalgo](https://dalgo.org/case-studies/stir-education): STiR Education works with teachers, principals and officials to improve learning. While STiR worked with the Dalgo team, their monitoring and evaluation (M&E) team stopped building every review by hand, and leadership, design and donor teams used the data to decide and report for themselves. STiR could put more of their time into their mission.
 - [Baala: Scattered menstrual health data, brought into one place](https://dalgo.org/case-studies/baala): Baala works on menstrual health in India. With the Dalgo team, they brought the data from 25 Kobo forms and their Google Sheets into one pipeline. Their monitoring and evaluation (M&E) team can now compare trends across programs and regions, and is learning to run the pipeline themselves.
+
+## Guides and self assessments
+
+Free to read and download at https://dalgo.org/resources.
+
+- [The nonprofit data lifecycle](https://dalgo.org/resources/data-lifecycle): The six stages your data moves through, and how to find the one where yours breaks.
+- [Planning: decide what to measure](https://dalgo.org/resources/planning): Planning decides what the other five stages have to work with.
+- [Collecting: set the control at the point of entry](https://dalgo.org/resources/collecting): Collection quality decides what every later stage inherits.
+- [Storing: one place, one current version](https://dalgo.org/resources/storing): Storage is an access problem before it is a capacity problem.
+- [Choosing the right data tool](https://dalgo.org/resources/choosing-tools): Move up a level when your current setup costs more time than it saves.
