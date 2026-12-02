@@ -84,7 +84,7 @@ function postToCampaigns(payload) {
   values[f.role]         = payload.role;
   values[f.organisation] = payload.organisation;
   values[f.guide]        = payload.asset_slug;
-  values[f.guideTitle]   = payload.asset_title;
+  values[f.guideTitle]   = payload.guide_title || payload.asset_title;
   // Spelled out rather than true/false so the value reads the same in Campaigns as the one
   // the Zoho form has been writing since November, and the two sets of rows stay comparable.
   values[f.interest]     = payload.interest_yes ? 'Yes, get in touch' : 'No, not right now';
@@ -283,6 +283,12 @@ const NativeResourceForm = ({ resource, heading, submitLabel, onDone, quiz }) =>
       consent_yes: f.consent.checked,
       asset_slug: resource.slug,
       asset_title: resource.title,
+      // The SHORT title, for the email only. The subject template in Campaigns reads
+      // "Your guide: $[UD:GUIDE_TITLE]$", and three of the five full titles carry a colon of
+      // their own, so the long form produced "Your guide: Storing: one place, one current
+      // version". asset_title above stays the full title because GA reports are labelled with
+      // it and relabelling them would break continuity with everything already recorded.
+      guide_title: resource.seoTitle || resource.title,
       shelf: resource.shelf,
       utm_source: src.utm_source || '',
       utm_medium: src.utm_medium || '',
