@@ -337,19 +337,19 @@ const NativeResourceForm = ({ resource, heading, submitLabel, onDone, quiz }) =>
       <h2 className="rsf-h">{heading || 'Download the guide'}</h2>
 
       <div className="cf-field">
-        <label htmlFor="rsf-name">Name</label>
+        <label htmlFor="rsf-name">Name<span className="rsf-req" aria-hidden="true">*</span></label>
         <input id="rsf-name" name="name" type="text" required autoComplete="name" />
       </div>
       <div className="cf-field">
-        <label htmlFor="rsf-email">Work email</label>
+        <label htmlFor="rsf-email">Work email<span className="rsf-req" aria-hidden="true">*</span></label>
         <input id="rsf-email" name="email" type="email" required autoComplete="email" />
       </div>
       <div className="cf-field">
-        <label htmlFor="rsf-role">Role</label>
+        <label htmlFor="rsf-role">Role<span className="rsf-req" aria-hidden="true">*</span></label>
         <input id="rsf-role" name="role" type="text" required autoComplete="organization-title" />
       </div>
       <div className="cf-field">
-        <label htmlFor="rsf-org">Organisation website</label>
+        <label htmlFor="rsf-org">Organisation website<span className="rsf-req" aria-hidden="true">*</span></label>
         <input id="rsf-org" name="organisation" type="text" required autoComplete="url" placeholder="yourorganisation.org" />
       </div>
 
@@ -367,7 +367,7 @@ const NativeResourceForm = ({ resource, heading, submitLabel, onDone, quiz }) =>
       <label className="rsf-check">
         <input name="consent" type="checkbox" required />
         <span>I consent to receive communications from Dalgo and Project Tech4Dev. I understand that I
-        can opt out at any point.</span>
+        can opt out at any point.<span className="rsf-req" aria-hidden="true">*</span></span>
       </label>
 
       {error && <p className="rsf-error" role="alert">{error}</p>}
@@ -404,7 +404,7 @@ const ResourceThanks = ({ resource, lead, quiz }) => {
 
   return (
     <div className="rsf rsf-thanks">
-      <h2 className="rsf-h rsf-thanks-h">Thanks, {first}.</h2>
+      <h2 className="rsf-h rsf-thanks-h">Thank You, {first}.</h2>
       {quiz
         ? <p className="rsf-thanks-p">Your result is below. A copy is on its way to your inbox.</p>
         : <p className="rsf-thanks-p">Your guide is downloading. A copy is on its way to your inbox.</p>}
@@ -412,10 +412,6 @@ const ResourceThanks = ({ resource, lead, quiz }) => {
       {fileHref && (
         <a className="btn btn-primary rsf-again" href={fileHref} download
            data-cta-location="resource_download_again">Download again</a>
-      )}
-
-      {lead && lead.interest_yes && (
-        <p className="rsf-interest">Thanks. Someone from our team will write to you within two working days.</p>
       )}
 
       {related.length > 0 && (
