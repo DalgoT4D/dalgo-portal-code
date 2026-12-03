@@ -365,7 +365,11 @@ const navCta=window.trialReady&&window.trialReady()?window.trialCta():{label:'Bo
 // docs live on their own subdomain and we don't want to drop people out of the site.
 const resourceLinks=[// The Education Hub leads this menu: it is the only place on the site a visitor can take
 // something away, and it is the hub's main route in (Stuti, 16 Nov).
-{href:'/resources',label:'Resource Library',desc:'Free guides and self assessments to download'},{href:'/community',label:'Community',desc:'Webinars, meetups, and the Dalgo network'},{href:'/faq',label:'FAQs',desc:'Answers on pricing, setup, and security'},{href:'https://docs.dalgo.org/intro',label:'Documentation',desc:'Setup guides and reference for using Dalgo',ext:true}];// Featured slot (psychology #4 Von Restorff, #11 self-expiring): next webinar from site-config.
+// Resource Library removed from this menu on 3 Dec 2026, Stuti's call. The hub's pages
+// still exist and still answer at /resources; they are simply no longer advertised in
+// the navigation while the rebuilt capture flow is in review. Put this line back to
+// restore the menu item.
+{href:'/community',label:'Community',desc:'Webinars, meetups, and the Dalgo network'},{href:'/faq',label:'FAQs',desc:'Answers on pricing, setup, and security'},{href:'https://docs.dalgo.org/intro',label:'Documentation',desc:'Setup guides and reference for using Dalgo',ext:true}];// Featured slot (psychology #4 Von Restorff, #11 self-expiring): next webinar from site-config.
 const featured=window.featuredResource?window.featuredResource():null;// Site-wide event banner above the nav. window.SITE_CONFIG.EVENT_BANNER = null hides it.
 const eventBanner=window.SITE_CONFIG&&window.SITE_CONFIG.EVENT_BANNER;const NavLink=({href,active,extra,children})=>/*#__PURE__*/React.createElement("a",{href:href,className:'nav-link'+(active?' is-active':'')+(extra?' '+extra:''),"aria-current":active?'page':undefined},children);return/*#__PURE__*/React.createElement(React.Fragment,null,eventBanner&&eventBanner.tickerLead&&eventBanner.events&&eventBanner.events.length>0&&/*#__PURE__*//* STATIC bar (Stuti, 15 Sep) — it used to scroll. Making it still is what allows each
          city to be its own hyperlink: while the text moved, a link inside it was a target that

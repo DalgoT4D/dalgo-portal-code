@@ -52,7 +52,10 @@ const Nav = () => {
   const resourceLinks = [
     // The Education Hub leads this menu: it is the only place on the site a visitor can take
     // something away, and it is the hub's main route in (Stuti, 16 Nov).
-    { href: '/resources', label: 'Resource Library', desc: 'Free guides and self assessments to download' },
+    // Resource Library removed from this menu on 3 Dec 2026, Stuti's call. The hub's pages
+    // still exist and still answer at /resources; they are simply no longer advertised in
+    // the navigation while the rebuilt capture flow is in review. Put this line back to
+    // restore the menu item.
     { href: '/community', label: 'Community', desc: 'Webinars, meetups, and the Dalgo network' },
     { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },
     { href: 'https://docs.dalgo.org/intro', label: 'Documentation', desc: 'Setup guides and reference for using Dalgo', ext: true },
