@@ -30,9 +30,10 @@ const FooterV2 = () =>
         </nav>
         <nav className="fx-col" aria-label="Resources">
           <h2 className="fx-h">Resources</h2>
-          {/* The Education Hub leads this column: it is the one place on the site a visitor
-              can take something away, and the brief makes it the hub's main route in. */}
-          <a href="/resources">Resource Library</a>
+          {/* Resource Library removed on 3 Dec 2026, Stuti's call, together with the entry in
+              the Resources dropdown. The hub's pages still exist and still answer at
+              /resources; nothing on the site links to them now. Restore this line and the
+              matching one in Nav.jsx to advertise it again. */}
           <a href="/meet-the-team">Meet the Team</a>
           <a href="/community">Community</a>
           <a href="/faq">Frequently Asked Questions</a>
