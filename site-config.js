@@ -107,6 +107,10 @@ window.SITE_CONFIG = {
   RESOURCES_PATH: '/resources',
   // Dalgo's openings on the Tech4Dev job board, pre-filtered to the Dalgo department
   // (Stuti, 7 Dec 2026). Footer only for now — there is no /careers page.
+  // Product documentation. It used to be a row in the Resources menu; it now sits beside the
+  // trial CTA on the Product page, which is where someone asks "what does setup involve?"
+  // rather than while browsing. One constant so the two placements cannot drift.
+  DOCS_URL: 'https://docs.dalgo.org/intro',
   CAREERS_URL: 'https://erp.projecttech4dev.org/jobs?department=Dalgo-T4D&query=',
   // Public Luma events calendar ("Dalgo Events"). Stored CLEAN — utm is appended per surface by
   // window.withUtm(), so the same URL can carry a different utm_medium from the hero, the ticker
@@ -159,8 +163,11 @@ window.SITE_CONFIG = {
   EVENT_POPUP: {
     SHOW: true,
     heading: 'Coming up at Dalgo',
-    sub: 'Free sessions for nonprofit teams, with places limited by design.',
-    cta: 'See the event'
+    sub: 'Explore upcoming in-person and online learning sessions for nonprofit teams with Dalgo.org.',
+    // "Apply", not "Register" (Stuti, 7 Dec 2026). Both sessions are gated on Luma — the
+    // masterclass selects a limited number of organisations, the Chennai day takes ten — so a
+    // row promising registration would promise a seat the form then asks people to wait for.
+    cta: 'Apply'
   }
 };
 // Appends campaign params to an outbound link. ONE place, so utm_source is never missing and
@@ -271,7 +278,11 @@ window.consultCta = function () {
     // Scoped to .cst-card rather than .si-card, which the resource and community grids share.
     '.cst-card',
     '.final-cta-btn', '.final-cta-btn-ghost',
-    '.pf-cta', '.co-probono-btn',
+    // '.pf-cta2' is the Documentation link added beside the workflow card's primary CTA on
+    // 7 Dec 2026. '.pf-cta' does not match it — the classes are siblings, not a prefix — so
+    // without this line the second button was invisible to GA4 (measured: a dispatched click
+    // on product_workflow_docs fired nothing while product_hero_docs fired correctly).
+    '.pf-cta', '.pf-cta2', '.co-probono-btn',
     '.dsh-link', '.dsh-card a',
     '.pricing-help-line a',
     '.dtr-card-actions .btn',

@@ -24,6 +24,14 @@ const AboutHero = () => {
           Start Your Free Trial
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
         </a>
+        {/* DOCUMENTATION LIVES HERE NOW (Stuti, 7 Dec 2026), not in the Resources menu. The
+            question it answers — what does running this actually involve? — is asked on this
+            page, beside the trial, and almost never while browsing a menu of guides. Secondary
+            weight on purpose: it is the answer to a doubt, not the thing we want clicked.
+            External, so it opens in a new tab; docs are on their own subdomain. */}
+        <a className="cmh-btn cmh-btn-ghost" href={window.SITE_CONFIG.DOCS_URL} target="_blank" rel="noopener" data-cta-location="product_hero_docs">
+          Read the Documentation
+        </a>
       </>}
     />
   );
