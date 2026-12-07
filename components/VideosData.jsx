@@ -20,19 +20,23 @@
 // which is also the channel the Luma events calendar links.
 const YT_CHANNEL = 'https://www.youtube.com/@DalgoDataPlatform';
 
-// Order is by weight, not by the channel's own order: Webinars is the body of work, the rest
-// support it.
+// THREE, not five (Stuti, 7 Dec 2026). Dalgo Tutorials and Bootcamp are off the page: the
+// tutorials duplicate what the product documentation already covers better, and Bootcamp is a
+// single video, which is a thin thing to call a playlist on a card the same size as a 26-video
+// one. Both playlists still exist on the channel and are one click away from "Open the channel".
+//
+// The TITLE on the card is the site's label, not the YouTube playlist's name — "NGO Testimonials"
+// is how the channel files it and "Hear from other nonprofits" is what it is for a visitor. The
+// id still points at the same playlist, so nothing has to change on YouTube.
+//
+// Order is by weight: Webinars is the body of work, the rest support it.
 const VIDEO_PLAYLISTS = [
-  { id: 'PLiBzunQ0ociM0qDfAYJ4Slx1boV03fovU', title: 'Webinars',         count: 26,
+  { id: 'PLiBzunQ0ociM0qDfAYJ4Slx1boV03fovU', title: 'Webinars',                    count: 26,
     img: 'assets/videos/pl-webinars.webp' },
-  { id: 'PLiBzunQ0ociOJYaX7NPCL4wqKnGa1vj1s', title: 'Dalgo Tutorials',  count: 6,
-    img: 'assets/videos/pl-tutorials.webp' },
-  { id: 'PLiBzunQ0ociPmCdhSGq2B4dtqp8z5GhBb', title: 'NGO Testimonials', count: 4,
+  { id: 'PLiBzunQ0ociPmCdhSGq2B4dtqp8z5GhBb', title: 'Hear from other nonprofits',  count: 4,
     img: 'assets/videos/pl-testimonials.webp' },
-  { id: 'PLiBzunQ0ociM3q7_7eYl4GNPgQivQQ9Rp', title: 'Workshops',        count: 4,
-    img: 'assets/videos/pl-workshops.webp' },
-  { id: 'PLiBzunQ0ociOQ_r5uN2tarkhhcHtBlrmA', title: 'Bootcamp',         count: 1,
-    img: 'assets/videos/pl-bootcamp.webp' }
+  { id: 'PLiBzunQ0ociM3q7_7eYl4GNPgQivQQ9Rp', title: 'Workshops',                   count: 4,
+    img: 'assets/videos/pl-workshops.webp' }
 ];
 
 // The curated row. These three were the community page's recordings strip and move here

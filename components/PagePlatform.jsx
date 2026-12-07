@@ -18,7 +18,7 @@ const AboutHero = () => {
       eyebrow="Product"
       headline={<>One platform for all your <span className="cvh-hl">nonprofit data needs</span></>}
       body="Surveys, spreadsheets, CRMs and case tools — brought together, cleaned, and connected in one place your whole team can trust."
-      video={{ id: 'R-JJNgp8xYM', poster: 'assets/illus/data-pipeline.webp', title: 'Introducing Dalgo — Data Insights Platform for Social Impact' }}
+      video={{ id: 'R-JJNgp8xYM', poster: 'assets/illus/data-pipeline.webp', w:1440, h:960, title: 'Introducing Dalgo — Data Insights Platform for Social Impact' }}
       ctas={<>
         <a className="cmh-btn cmh-btn-primary" href={t.href} target={t.ext ? '_blank' : undefined} rel={window.ctaRel(t)}>
           Start Your Free Trial

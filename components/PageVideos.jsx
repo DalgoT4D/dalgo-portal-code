@@ -29,15 +29,31 @@ const VideoCard = ({ v }) => (
   </a>
 );
 
-// A playlist card. The COUNT is the whole argument for clicking, so it is the one piece of
-// metadata on the card and it sits where a read-time would sit on a guide.
+// A playlist card, built as YouTube builds one (Stuti, 7 Dec 2026). It was a plain video
+// thumbnail with a small count badge in the corner, which is the chrome of a single video —
+// nothing on it said "this is a stack". YouTube solves it with a panel down the right of the
+// thumbnail carrying the count and a stack glyph, and that is what a visitor coming from the
+// channel already recognises, so it is what we use. The play badge moves out: on YouTube's own
+// tile the right panel IS the affordance, and two overlays on one 16:9 thumb was the clutter.
 const PlaylistCard = ({ p }) => (
   <a className="si-card vid-pl" href={window.playlistHref(p)} target="_blank" rel="noopener"
      data-cta-location="video_playlist">
     <span className="vid-pl-thumb">
       <img src={p.img} alt="" loading="lazy" decoding="async" width="1280" height="720" />
-      <span className="res-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
-      <span className="vid-pl-count">{window.playlistCount(p)}</span>
+      {/* aria-hidden: the count is decorative chrome here because .vid-pl-title names the
+          playlist and the link text below says what clicking does. Spoken, the card reads
+          "Webinars, Open the playlist" rather than "26 videos Webinars Open the playlist". */}
+      <span className="vid-pl-stack" aria-hidden="true">
+        {/* TWO paths, not one: the three rules are stroked and the play triangle is filled,
+            and a single `d` cannot be both. Written as one path it inherited the fill rule
+            and the stroked lines vanished, leaving a 6px triangle nobody could see. */}
+        <svg viewBox="0 0 24 24" className="vid-pl-stack-ic" aria-hidden="true">
+          <path className="vid-pl-stack-ln" d="M3 6.5h12M3 12h12M3 17.5h8" />
+          <path className="vid-pl-stack-tri" d="M21 8.5v7l-6-3.5z" />
+        </svg>
+        <span className="vid-pl-stack-n">{p.count}</span>
+        <span className="vid-pl-stack-l">{p.count === 1 ? 'video' : 'videos'}</span>
+      </span>
     </span>
     <span className="vid-pl-body">
       {/* A REAL HEADING, not a span. Two reasons, both of them concrete: the playlists are a
@@ -61,7 +77,7 @@ const VideosHero = () => (
     /* The hero of a page about recordings is a recording. Click-to-play, so the page still
        sets no third-party cookie on load and the LCP element stays a local image — the same
        contract the product hero works under. */
-    video={{ id: 'gY1Gif7Jh5w', poster: 'assets/videos/data-lifecycle.webp', title: 'Understanding the data lifecycle — a practical guide for NGOs' }}
+    video={{ id: 'gY1Gif7Jh5w', poster: 'assets/videos/data-lifecycle.webp', w:1280, h:720, title: 'Understanding the data lifecycle — a practical guide for NGOs' }}
     ctas={<>
       <a className="cmh-btn cmh-btn-primary" href={window.YT_CHANNEL} target="_blank" rel="noopener" data-cta-location="videos_hero">
         Open the channel
@@ -92,7 +108,9 @@ const VideosPlaylists = () => (
     <div className="container">
       <div className="pg-section-head left">
         <div className="pg-eyebrow">Playlists</div>
-        <h2 className="section-title">All of it, <span className="hl-underline">sorted</span></h2>
+        {/* "All of it, sorted" was mine and it is not how Dalgo talks — it is a slogan where a
+            label belongs. Stuti's replacement, verbatim. */}
+        <h2 className="section-title">Browse resources by <span className="hl-underline">playlist</span></h2>
       </div>
       <div className="si-grid vid-pl-grid">
         {(window.VIDEO_PLAYLISTS || []).map(function (p) { return <PlaylistCard key={p.id} p={p} />; })}

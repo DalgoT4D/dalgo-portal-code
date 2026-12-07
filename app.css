@@ -466,18 +466,26 @@ p strong, li strong { font-weight: 600; color: inherit; }
    height is navy, so the frame reads as a product panel holding a screen rather than a grey
    letterbox. These img/iframe rules must stay AFTER .cvh-figure img above: same specificity, so
    source order is what stops the poster being stretched to 3/2 and cropped. */
-.cvh-figure-video { background: var(--navy); display: grid; place-items: center; }
+/* THE FRAME TAKES THE POSTER'S OWN SHAPE — no fixed ratio, no letterbox (Stuti, 7 Dec 2026).
+   History, so this is not "fixed" back: the frame was pinned to 3/2 and the poster was
+   object-fit:cover'd into it. That worked on live because /product's poster is itself 3/2.
+   Then --hero-h put a 456px floor under the band, the figure stretched to 472x456 (1.034),
+   and cover started cutting 31% off the poster's width. Switching the poster to `contain`
+   stopped the crop but paid for it in navy: 95px of bar above and below, which reads as a
+   black border around the thumbnail and is NOT what the live site shows.
+   Neither symptom is the problem. The problem is forcing one ratio on two different posters
+   (/product is 1440x960, /videos is 1280x720). So the figure is sized by its image: no
+   aspect-ratio, image at width:100% height:auto. Zero crop and zero bars on both, whatever
+   a future poster's shape is. The navy only shows once the iframe mounts, where
+   .cvh-video-inner holds the 16/9 YouTube needs. */
+.cvh-figure-video { background: var(--navy); display: block; aspect-ratio: auto; }
 .cvh-video-inner { position: relative; width: 100%; aspect-ratio: 16 / 9; }
 .cvh-video-inner iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-.cvh-video-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
-/* CONTAIN, not cover. The comment above says the poster must not be cropped, but no rule
-   ever enforced it: .cvh-figure img's object-fit:cover reached the poster through
-   .cvh-video-play, and that was harmless only while the frame actually measured 3/2.
-   Restoring the --hero-h floor on 7 Dec 2026 made the frame 472x456 (1.034), and a 3/2
-   poster then lost 31% of its width — measured on /product, where it cut a third off the
-   pipeline illustration. Contain letterboxes it on the navy instead, which is also exactly
-   how the 16/9 iframe sits once it plays, so the poster and the video now agree. */
-.cvh-video-play img { object-fit: contain; }
+/* Static, not inset:0 — it is what gives the ratio-less figure its height. Relative so the
+   play badge still has a positioned ancestor to sit in. */
+.cvh-video-play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+/* Overrides .cvh-figure img's width/height/object-fit by source order at equal specificity. */
+.cvh-video-play img { width: 100%; height: auto; object-fit: fill; }
 .cvh-video-play:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .cvh-video-play:hover .res-play { background: var(--teal-hover); }
 /* Illustration: the mint gradient is baked into the asset, full-bleed to all four edges,
@@ -2417,14 +2425,15 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 10%, #fff);
   border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent);
 }
-.evp-tag-mode { color: var(--ink-2); background: var(--surface-0); border-color: var(--hairline); }
+/* .evp-tag-mode is gone with the second pill — the deadline it carried is now .evp-deadline,
+   next to the button. Nothing emits the class, so the rule does not ship. */
 
 /* ---- TWO STACKS SIDE BY SIDE ----
    Explicit grid rows so the two heads share row 1 and the two cards share row 2. Without
    that, a column carrying a supporting sentence pushed its card lower than the column
    without one, and the two cards no longer started on the same line. Placing the rows is
    what makes them align — not a min-height guessed off the taller head. */
-.evp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); align-items: start; }
+.evp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-7); align-items: start; }
 /* Explicit 2x2 placement from a DOM that is already in reading order (head, cards, head,
    cards). Both heads land in row 1 and both card lists in row 2, so the cards start on the
    same line whether or not a column carries a supporting sentence — no min-height guessed
@@ -2436,6 +2445,21 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   .evp-cols > :nth-child(2) { grid-column: 1; grid-row: 2; }
   .evp-cols > :nth-child(3) { grid-column: 2; grid-row: 1; }
   .evp-cols > :nth-child(4) { grid-column: 2; grid-row: 2; }
+  /* THE RULE BETWEEN THE STACKS (Stuti, 7 Dec 2026): side by side with nothing but a gap
+     between them, the two lists ran together and you had to read the headings to work out
+     where one ended. The border goes on the right-hand column's two cells rather than a
+     pseudo-element on the grid, so it is exactly as tall as the taller stack and needs no
+     height guess. row-gap is 0 and the head carries its own bottom padding instead, or the
+     gap would cut the rule in half between the head cell and the body cell. */
+  .evp-cols > :nth-child(1), .evp-cols > :nth-child(2) { padding-right: var(--s-7); }
+  .evp-cols > :nth-child(3), .evp-cols > :nth-child(4) {
+    border-left: 1px solid var(--hairline); padding-left: var(--s-7);
+  }
+  /* The gap is in the two paddings, not in column-gap. Split across the rule that way, the
+     two 1fr tracks lose the same amount to it and the cards come out the same width — with
+     the padding only on the right-hand side the left card measured 548 to the right's 507. */
+  .evp-cols { column-gap: 0; }
+  .evp-col-head { padding-bottom: var(--s-5); }
 }
 /* 28px, not the 36px .section-title these columns replaced. Two headings sitting side by
    side at section scale read as two pages jammed together; at --fs-sub they introduce the
@@ -2452,29 +2476,40 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
    mat is the same treatment the guide covers use, for the same reason — the artwork's own
    ground is near-white and disappears against a plain panel. */
 .evp-list { display: flex; flex-direction: column; gap: var(--s-5); }
+/* 180px of art, then the copy. The art column is a FIXED square because the poster is one:
+   mat and image are the same shape, so there is no mint showing anywhere, which is what the
+   full-width version could not avoid with a 900x900 source. */
 .evp-card {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5);
+  display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-5);
   align-items: start; padding: var(--s-5);
   background: var(--surface-0); border-radius: var(--r-xl); box-shadow: var(--shadow-card);
 }
 .evp-card-art {
-  display: grid; place-items: center; padding: var(--s-5);
-  border-radius: var(--r-lg); overflow: hidden;
+  aspect-ratio: 1; overflow: hidden; border-radius: var(--r-lg);
   background: linear-gradient(140deg, var(--mint), var(--mint-deep));
 }
-.evp-card-art img { display: block; width: auto; max-width: 100%; max-height: 260px; border-radius: var(--r-md); }
+.evp-card-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .evp-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
 .evp-card-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
-.evp-card-blurb { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
-.evp-card-act { margin-top: var(--s-1); }
+/* ONE STEP DOWN FROM THE TITLE, not level with it. At --fs-body the blurb was 18px against a
+   22px heading — four points apart, so the card read as one undifferentiated block of text
+   and nothing told the eye where to land. --fs-ui puts seven points between them. */
+.evp-card-blurb { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink-2); }
+.evp-card-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-1); }
+/* The deadline, demoted out of the tag row to sit with the button it qualifies. Sentence
+   case and --fs-label: it is a condition on registering, not a classification. */
+.evp-deadline { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
 
 /* The three facts, as a definition list: the icon is the term, the value is the
    data. Spoken out, that reads "Date, Thursday 11 February 2027". */
-.evp-facts { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+.evp-facts { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
 .evp-facts > div { display: flex; align-items: center; gap: var(--s-2); }
 .evp-facts dt { margin: 0; display: flex; align-items: center; }
-.evp-facts dd { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink); }
-.evp-ico { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* --fs-label, below the blurb, which is below the title: three ranks the eye can actually
+   separate. These were 15px, the same size the blurb was reading at, so the lower half of
+   the card was one grey wall. */
+.evp-facts dd { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.evp-ico { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Registration closed is a STATE, not a disabled button: a button that looks dead
    but still navigates is worse than a line of text that says what is true. */
@@ -2496,12 +2531,15 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
 @media (max-width: 900px) {
   .evp-cols { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
   .evp-col-head + .evp-col-body { margin-bottom: var(--s-6); }
+  /* Stacked, the rule between the stacks turns into a rule ABOVE the second one — same job,
+     one axis round. It goes on the head because that is what starts the second stack. */
+  .evp-cols > :nth-child(3) {
+    border-top: 1px solid var(--hairline); padding-top: var(--s-7); margin-top: var(--s-2);
+  }
 }
 @media (max-width: 600px) {
-  .evp-card { padding: var(--s-4); }
-  .evp-card-art { padding: var(--s-4); }
-  .evp-card-art img { max-height: 200px; }
-  .evp-facts { gap: var(--s-2) var(--s-5); }
+  .evp-card { grid-template-columns: 112px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4); }
+  .evp-facts { gap: var(--s-1) var(--s-4); }
 }
 
 /* ═══════ VIDEOS — playlist cards on /videos ══════════════════════════
@@ -2517,14 +2555,25 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   background: var(--surface-2); border-bottom: 1px solid var(--hairline);
 }
 .vid-pl-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* The count sits ON the thumbnail, bottom-right, where a duration sits on a video thumb
-   everywhere else on the web. Dark plate because it lands on arbitrary artwork. */
-.vid-pl-count {
-  position: absolute; right: var(--s-2); bottom: var(--s-2);
-  padding: 2px var(--s-2); border-radius: var(--r-sm);
-  font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: 600;
-  color: #fff; background: rgba(10,37,64,.82);
+/* THE YOUTUBE STACK PANEL. Not a corner badge: a panel down the right of the thumbnail
+   carrying a stack glyph and the count, which is the shape YouTube has used for a playlist
+   tile for a decade and the one a visitor arriving from the channel already reads as "this
+   opens a list". Navy rather than YouTube's black so it belongs to this palette; 38% is the
+   proportion YouTube uses and it survives down to the one-column breakpoint.
+   The thumbnail under it is the playlist's first video, so the left 62% still shows real
+   artwork — the panel never covers the subject. */
+.vid-pl-stack {
+  position: absolute; inset: 0 0 0 auto; width: 38%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; background: rgba(10,37,64,.80); color: #fff;
+  backdrop-filter: saturate(140%) blur(1px);
 }
+.vid-pl-stack-ic { width: 22px; height: 22px; }
+.vid-pl-stack-ln  { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.vid-pl-stack-tri { fill: #fff; stroke: none; }
+.vid-pl-stack-n { font-size: var(--fs-card); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.vid-pl-stack-l { font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .82; }
+.vid-pl:hover .vid-pl-stack, .vid-pl:focus-visible .vid-pl-stack { background: rgba(10,37,64,.88); }
 .vid-pl-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-5); }
 .vid-pl-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 @media (max-width: 1024px) { .vid-pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2655,6 +2704,11 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
      clean in half. Centring the item restores the ratio the rule above already asked for.
      Photos are untouched: cropping a photograph to fill the column is correct and intended. */
   .cvh-figure-illus { align-self: center; }
+  /* Same reason as the line above, for the same reason it was needed: .cvh-visual is a flex
+     row and a flex item stretches on the cross axis, so the video figure was pulled to the
+     full 456px band whatever its own content measured. Centring it lets the poster set the
+     height, which is the whole point of the ratio-less frame. */
+  .cvh-figure-video { align-self: center; }
 }
 .cvh-eyebrow { margin-bottom: var(--s-4); }
 .cvh-h1      { margin: 0 0 var(--s-5); }

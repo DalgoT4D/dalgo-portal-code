@@ -48,15 +48,24 @@ const EventCta = ({ e }) => {
 // NO date badge over the artwork — Dalgo's event covers print the date themselves and the
 // facts row carries it again, so a badge put the same date on screen three times.
 const EventRow = ({ e }) => (
-  <div className="evp-card">
+  <article className="evp-card">
+    {/* ART BESIDE THE COPY, at the poster's own size (Stuti, 7 Dec 2026).
+        It was art-on-top, full card width. The posters are SQUARE and carry their own type,
+        so they cannot be cropped to a wide band — contained in one instead, a 900x900 cover
+        left ~95px of bare mint down each side of the card and pushed everything below it,
+        which is the "too much empty space on both sides" and the reason Apply sat near the
+        card's floor. A square mat exactly the size of the square poster has no dead space in
+        it at all, and the card loses about 160px of height. */}
     <div className="evp-card-art">
       <img src={e.img} alt={e.alt} width="900" height="900" loading="lazy" decoding="async" />
     </div>
     <div className="evp-card-body">
-      <div className="evp-tags">
-        <span className="evp-tag">{e.kind}</span>
-        {e.applyBy && <span className="evp-tag evp-tag-mode">Applications close {e.applyBy}</span>}
-      </div>
+      {/* ONE tag, not two. "MASTERCLASS" and "APPLICATIONS CLOSE 8 JANUARY 2027" were both
+          uppercase micro pills of equal weight, so neither ranked and the row read as a
+          label soup. The kind of session is the classification and keeps the pill; the
+          deadline is a fact about registering, so it moves down next to the button it
+          actually qualifies, in sentence case. */}
+      <span className="evp-tag">{e.kind}</span>
       <h3 className="evp-card-title">{e.title}</h3>
       <p className="evp-card-blurb">{e.blurb}</p>
       <dl className="evp-facts">
@@ -64,9 +73,12 @@ const EventRow = ({ e }) => (
         <div><dt><EvIcon name="time" /><span className="x-sr-only">Time</span></dt><dd>{window.eventTimeLine(e)}</dd></div>
         <div><dt><EvIcon name="pin" /><span className="x-sr-only">Place</span></dt><dd>{e.where}</dd></div>
       </dl>
-      <div className="evp-card-act"><EventCta e={e} /></div>
+      <div className="evp-card-act">
+        <EventCta e={e} />
+        {e.applyBy && <span className="evp-deadline">Applications close {e.applyBy}</span>}
+      </div>
     </div>
-  </div>
+  </article>
 );
 
 // A section with no event in it is the normal state between sessions, so it says what the
