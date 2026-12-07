@@ -234,10 +234,17 @@ React.useEffect(()=>{if(!open)return;returnFocusTo.current=document.activeElemen
 // COPY PROVENANCE. Every title, date, place, blurb and limit below is the event's own,
 // taken from its Luma page on 7 Dec 2026 — not written copy. Nothing here invents a
 // claim, a partner or a number. When an event changes on Luma, change it here.
-const EVENTS=[{slug:'data-clinic-dec-2026',title:'Data Clinic: a hands-on data masterclass for nonprofits',kind:'Masterclass',// start/end carry the IST offset explicitly so the displayed time is the event's own
+const EVENTS=[{// Chapter two. This REPLACES the 17 December sitting (luma.com/omn0gq5i), which sold out
+// before the page shipped — a pop-up urging people to register for an event they cannot
+// register for is worse than no pop-up. Every field below is read off the Luma page on
+// 7 Dec 2026, nothing is drafted.
+slug:'data-clinic-jan-2027',title:'Data Clinic: a hands-on data masterclass for nonprofits',kind:'Masterclass',// start/end carry the IST offset explicitly so the displayed time is the event's own
 // local time wherever the page is read, and the "is it still ahead" test is exact.
-start:'2026-12-17T15:00:00+05:30',end:'2026-12-17T16:30:00+05:30',online:true,where:'Online, on Zoom',blurb:'You have the data. Now, make it work for you. A free 90-minute session on what stands between a nonprofit’s data and its decisions.',host:'Project Tech4Dev with Anusha Ganapathi',// 'open' | 'approval' | 'closed' — decides the CTA label and which event is featured.
-reg:'closed',img:'assets/events/data-clinic-dec.webp?v=1893424e',alt:'Data Clinic — a hands-on data masterclass for nonprofits, 17 December 2026',href:'https://luma.com/omn0gq5i'},{slug:'data-decoded-chennai-2027',title:'Data Decoded: a strategy day for nonprofits in Chennai',kind:'City meetup',start:'2027-02-11T09:00:00+05:30',end:'2027-02-11T17:00:00+05:30',online:false,where:'Chennai, Tamil Nadu',blurb:'Your data strategy should grow with your organisation. A full day with the Dalgo consulting team, limited to ten organisations.',host:'Project Tech4Dev',reg:'approval',applyBy:'29 January 2027',img:'assets/events/chennai-feb.webp?v=0e9421b6',alt:'Data Decoded — a strategy day for nonprofits in Chennai, 11 February 2027',href:'https://luma.com/rsi16l6x'}];// ---- Derived helpers --------------------------------------------------------------------
+start:'2027-01-21T15:00:00+05:30',end:'2027-01-21T16:30:00+05:30',online:true,where:'Online, on Zoom',blurb:'You have the data. Now, make it work for you. A free 90-minute session on what stands between a nonprofit’s data and its decisions.',host:'Project Tech4Dev with Anusha Ganapathi',// 'open' | 'approval' | 'closed' — decides the CTA label and which event is featured.
+// APPROVAL, not open: Luma gates this one ("Approval Required"), a limited number of
+// organisations are selected, and one participant per organisation. Saying "Register free"
+// over a form that then asks people to wait would be the wrong promise.
+reg:'approval',applyBy:'8 January 2027',img:'assets/events/data-clinic-jan.webp?v=bd7e65cc',alt:'Data Clinic — a hands-on data masterclass for nonprofits, 21 January 2027',href:'https://luma.com/phvr316x'},{slug:'data-decoded-chennai-2027',title:'Data Decoded: a strategy day for nonprofits in Chennai',kind:'City meetup',start:'2027-02-11T09:00:00+05:30',end:'2027-02-11T17:00:00+05:30',online:false,where:'Chennai, Tamil Nadu',blurb:'Your data strategy should grow with your organisation. A full day with the Dalgo consulting team, limited to ten organisations.',host:'Project Tech4Dev',reg:'approval',applyBy:'29 January 2027',img:'assets/events/chennai-feb.webp?v=0e9421b6',alt:'Data Decoded — a strategy day for nonprofits in Chennai, 11 February 2027',href:'https://luma.com/rsi16l6x'}];// ---- Derived helpers --------------------------------------------------------------------
 // Everything below reads EVENTS. No surface keeps its own list, so an event cannot be live
 // in one place and stale in another.
 // An event counts as upcoming until its END time: a session that starts at 9am and runs to
