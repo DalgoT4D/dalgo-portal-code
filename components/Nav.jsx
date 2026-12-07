@@ -54,7 +54,7 @@ const Nav = () => {
   // 'resources' covers both the library and every /resources/<slug> page, which stamps
   // window.__currentPage='resources'. Without it no nav item highlighted anywhere in the
   // hub, so a visitor three pages deep had no sense of place.
-  const resourcesActive = is('community') || is('faq') || is('resources') || is('videos');
+  const resourcesActive = is('community') || is('faq') || is('resources') || is('videos') || is('events');
   // BM-337 (resolved 30 Jul): nav label renamed "Case Studies", href stays case-studies.html
   // BM-335/346 (resolved 30 Jul): About moved out of Resources into footer-only; Learn + FAQ stay under Resources
   // Primary nav CTA: the free trial once there is a real trial URL, otherwise consultation.
@@ -78,11 +78,20 @@ const Nav = () => {
   //
   // Each row carries an icon, per the dbt menu Stuti pointed at: with four rows of title +
   // description the icons are what let the eye pick a row without reading it.
+  /* ONE flat list, Upcoming Events leading it (Stuti, 7 Dec 2026). Upcoming was briefly a
+     top-level tab; it made the bar read as seven items and looked off, so it comes back into
+     the menu — but at the TOP, because it is the one time-bound thing here and everything
+     below it is evergreen.
+     NO ICONS. They were drawn from the dbt reference and are the only bare glyphs on the
+     site: every other pictogram in the sheet (.ll-ico, .we-row-ico, .trust-ico, .plan-ic,
+     .ctpf-ic, .pf-check-ic) sits inside a tinted plate. Off-system, so removed rather than
+     re-plated. */
   const resourceLinks = [
-    { href: '/resources', label: 'Guides & assessments', desc: 'Free downloads and self assessments', icon: 'book' },
-    { href: '/videos', label: 'Videos', desc: 'Webinars, tutorials and partner stories', icon: 'play' },
-    { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network', icon: 'people' },
-    { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security', icon: 'help' },
+    { href: '/events', label: 'Upcoming Events', desc: 'Masterclasses, webinars and city meetups' },
+    { href: '/resources', label: 'Guides & assessments', desc: 'Free downloads and self assessments' },
+    { href: '/videos', label: 'Videos', desc: 'Webinars, tutorials and partner stories' },
+    { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network' },
+    { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },
   ];
   // Featured slot (psychology #4 Von Restorff, #11 self-expiring): next webinar from site-config.
   const featured = window.featuredResource ? window.featuredResource() : null;
@@ -91,14 +100,6 @@ const Nav = () => {
   // Menu-row icons. Drawn at 2px stroke like every other inline icon in the sheet, never
   // emoji: an emoji renders in another family at another optical weight and sits off Inter's
   // baseline, which is visible at 18px beside a label.
-  const NavIcon = ({ name }) => (
-    <svg className="nav-dd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {name === 'book'   && <React.Fragment><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" /><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" /></React.Fragment>}
-      {name === 'play'   && <React.Fragment><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M11 10l4 2-4 2z" /></React.Fragment>}
-      {name === 'people' && <React.Fragment><circle cx="9" cy="9" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><path d="M16 6.5a3 3 0 0 1 0 5.8M17.5 19a5.6 5.6 0 0 0-2-4.2" /></React.Fragment>}
-      {name === 'help'   && <React.Fragment><circle cx="12" cy="12" r="9" /><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.3" /><path d="M12 17h.01" /></React.Fragment>}
-    </svg>
-  );
   const NavLink = ({ href, active, extra, children }) => (
     <a href={href} className={'nav-link' + (active ? ' is-active' : '') + (extra ? ' ' + extra : '')} aria-current={active ? 'page' : undefined}>{children}</a>
   );
@@ -166,11 +167,6 @@ const Nav = () => {
             <NavLink href="/consulting" active={is('consulting')}>Consulting</NavLink>
             <NavLink href="/case-studies" active={is('case-studies')}>Case Studies</NavLink>
             <NavLink href="/pricing" active={is('pricing')}>Pricing</NavLink>
-            {/* Promoted out of the Resources menu, 7 Dec 2026. An event has a date on it and
-                stops existing; a guide does not. Burying the one time-bound thing on the site
-                one hover deep inside a menu of evergreen things was the wrong shape, and it is
-                what made the menu read as two mismatched halves. */}
-            <NavLink href="/events" active={is('events')}>Upcoming</NavLink>
             <div className="nav-dd" ref={ddRef} {...hoverProps}>
               <button type="button" className={'nav-link nav-dd-trigger' + (resourcesActive ? ' is-active' : '') + (ddShown ? ' is-open' : '')} aria-haspopup="true" aria-expanded={ddShown} aria-controls="nav-dd-resources"
                 onClick={() => { const shown = ddOpen || ddHover; setDdHover(false); setDdOpen(!shown); }}
@@ -189,7 +185,6 @@ const Nav = () => {
                   {resourceLinks.map((l) => (
                     <a key={l.href} href={l.href} role="menuitem" className="nav-dd-item"
                        target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>
-                      <NavIcon name={l.icon} />
                       <span className="nav-dd-item-tx">
                         <span className="nav-dd-item-t">{l.label}</span>
                         <span className="nav-dd-item-d">{l.desc}</span>
@@ -231,7 +226,6 @@ const Nav = () => {
           <a href="/consulting" className={'nav-m-link' + (is('consulting') ? ' is-active' : '')} onClick={closeMenu}>Consulting</a>
           <a href="/case-studies" className={'nav-m-link' + (is('case-studies') ? ' is-active' : '')} onClick={closeMenu}>Case Studies</a>
           <a href="/pricing" className={'nav-m-link' + (is('pricing') ? ' is-active' : '')} onClick={closeMenu}>Pricing</a>
-          <a href="/events" className={'nav-m-link' + (is('events') ? ' is-active' : '')} onClick={closeMenu}>Upcoming</a>
           <button type="button" className={`nav-m-link nav-m-acc ${resOpen ? 'is-open' : ''}`} aria-expanded={resOpen} aria-controls="nav-m-resources" onClick={() => setResOpen((o) => !o)}>
             Resources
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>

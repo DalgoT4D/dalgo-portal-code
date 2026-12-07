@@ -84,6 +84,11 @@ const EventsHero = () => (
     eyebrow="Events"
     headline={<>Bring a real data problem to a <span className="cvh-hl">room of peers</span></>}
     body="Free online masterclasses and in-person strategy days for nonprofit teams. You leave with one thing to do next."
+    /* A photograph of the people this page describes, per the design system. Cropped to the
+       1440x960 the hero frame is authored at, from assets/people-1.jpg — a 6720px original
+       that was sitting unused in the repo. Using it keeps /community's own photograph to
+       itself instead of two pages sharing one image. */
+    image={{ src: 'assets/hero/events.webp', alt: 'A nonprofit leader putting a question to the room at a Dalgo session', kind: 'photo' }}
     ctas={<>
       <a className="cmh-btn cmh-btn-primary" href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_hero')} target="_blank" rel="noopener" data-cta-location="events_hero">
         Follow the events calendar
@@ -93,34 +98,48 @@ const EventsHero = () => (
     </>}
   />
 );
-
-const EventsOnline = () => {
-  const up = window.upcomingEvents().filter(function (e) { return e.online; });
+// TWO STACKS SIDE BY SIDE, one band (Stuti, 7 Dec 2026).
+//
+// It was two full-width bands, each with an eyebrow, a 36px section title, a supporting line
+// and a full-width row card. Stacked down the page that read as heavy and blocked, and the
+// furniture above each card took more room than the event it introduced. One band, two
+// columns, a 28px title over each: the heading stops competing with the card and the whole
+// page fits where one of the old bands used to.
+//
+// Explicit grid rows, not two independent columns: the heads share row 1 and the cards share
+// row 2, so the cards start on the same line whether or not a column carries a supporting
+// sentence. No min-height guess.
+//
+// The Online band's supporting line ("A free session most months, run on Zoom with the Dalgo
+// consulting team") is gone at Stuti's instruction — it was my draft copy, and "Monthly" in
+// the heading now carries what it said. The Data Decoded line is hers and stays.
+const EventsUpcoming = () => {
+  const up = window.upcomingEvents();
+  const online = up.filter(function (e) { return e.online; });
+  const inPerson = up.filter(function (e) { return !e.online; });
   return (
-    <section className="pg-section evp-section" id="online">
+    <section className="pg-section evp-section" id="upcoming">
       <div className="container">
-        <div className="pg-section-head left">
-          <div className="pg-eyebrow">Online</div>
-          <h2 className="section-title">Masterclasses and <span className="hl-underline">webinars</span></h2>
-          <p className="pg-section-sub">A free session most months, run on Zoom with the Dalgo consulting team.</p>
+        {/* DOM order is READING order: heading, its cards, next heading, its cards. Desktop
+            lifts them into a 2x2 grid by explicit placement (see .evp-cols), so stacking on
+            mobile needs no `order` and never puts a screen reader's sequence out of step
+            with the visual one. Written head-head-body-body first, it stacked as two
+            headings followed by two cards — caught at 375px. */}
+        <div className="evp-cols">
+          <div className="evp-col-head" id="online">
+            <h2 className="evp-col-title">Monthly masterclasses and <span className="hl-underline">webinars</span></h2>
+          </div>
+          <div className="evp-col-body">
+            <EventList events={online} empty="No online session is scheduled this minute." />
+          </div>
+          <div className="evp-col-head" id="in-person">
+            <h2 className="evp-col-title">In-person <span className="hl-underline">meetups</span></h2>
+            <p className="evp-col-sub">Data Decoded brings the consulting team to one city at a time, for a small room of organisations.</p>
+          </div>
+          <div className="evp-col-body">
+            <EventList events={inPerson} empty="No meetup is scheduled this minute." />
+          </div>
         </div>
-        <EventList events={up} empty="No online session is scheduled this minute." />
-      </div>
-    </section>
-  );
-};
-
-const EventsInPerson = () => {
-  const up = window.upcomingEvents().filter(function (e) { return !e.online; });
-  return (
-    <section className="pg-section alt evp-section" id="in-person">
-      <div className="container">
-        <div className="pg-section-head left">
-          <div className="pg-eyebrow">In-Person Meetups</div>
-          <h2 className="section-title">A full day in <span className="hl-underline">your city</span></h2>
-          <p className="pg-section-sub">Data Decoded brings the consulting team to one city at a time, for a small room of organisations.</p>
-        </div>
-        <EventList events={up} empty="No meetup is scheduled this minute." />
       </div>
     </section>
   );
@@ -144,6 +163,5 @@ const EventsCTA = () => (
 );
 
 window.EventsHero = EventsHero;
-window.EventsOnline = EventsOnline;
-window.EventsInPerson = EventsInPerson;
+window.EventsUpcoming = EventsUpcoming;
 window.EventsCTA = EventsCTA;

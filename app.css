@@ -159,7 +159,14 @@ p strong, li strong { font-weight: 600; color: inherit; }
    narrower measure so only the description gets the extra width. */
 .section-head-center { text-align: center; max-width: 1120px; margin: 0 auto var(--s-6); }
 .section-head-center .section-title { max-width: var(--measure-heading-wide); margin-left: auto; margin-right: auto; }
-.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1080px; }
+/* The cap is the container, not a number under it. At 1080 the home page's first section
+   description rendered THREE lines at 1440 — a hard-rule failure — while 40px of the
+   1120px container sat unused beside it. Measured 7 Dec 2026: 1080 and 1100 both give 3
+   lines, 1120 gives 2. Widening the container is the sanctioned fix; the copy is Stuti's.
+   The build gate missed this because its glyph-advance model runs about 1% light, which
+   is enough to matter on a line that lands within a word of the boundary — FUDGE raised
+   in scripts/check-copy-length.mjs in the same change. */
+.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1120px; }
 .section-head-center .se-sub { max-width: 1080px; }
 .cvc-section .section-head-center { max-width: none; }
 
@@ -384,11 +391,8 @@ p strong, li strong { font-weight: 600; color: inherit; }
 #nav-dd-resources:has(.nav-dd-featcard) { min-width: 480px; }
 .nav-dd-col { display: flex; flex-direction: column; gap: 2px; min-width: 220px; }
 .nav-dd-col-label { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: var(--s-1) var(--s-3) var(--s-2); }
-/* Icon + text, per the dbt menu. The icon is the thing that lets the eye find a row without
-   reading it, which matters more here than it did when the group labels were doing that job. */
 .nav-dd-menu a.nav-dd-item { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); }
 .nav-dd-item-tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.nav-dd-ico { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; fill: none; stroke: var(--teal-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav-dd-item-t { font-weight: 600; font-size: 14px; color: var(--ink); }
 .nav-dd-item-d { font-size: 12.5px; color: var(--ink-2); }
 .nav-dd-menu a.nav-dd-featcard { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-2) var(--s-3); max-width: 264px; border-radius: var(--r-md); }
@@ -466,6 +470,14 @@ p strong, li strong { font-weight: 600; color: inherit; }
 .cvh-video-inner { position: relative; width: 100%; aspect-ratio: 16 / 9; }
 .cvh-video-inner iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .cvh-video-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+/* CONTAIN, not cover. The comment above says the poster must not be cropped, but no rule
+   ever enforced it: .cvh-figure img's object-fit:cover reached the poster through
+   .cvh-video-play, and that was harmless only while the frame actually measured 3/2.
+   Restoring the --hero-h floor on 7 Dec 2026 made the frame 472x456 (1.034), and a 3/2
+   poster then lost 31% of its width — measured on /product, where it cut a third off the
+   pipeline illustration. Contain letterboxes it on the navy instead, which is also exactly
+   how the 16/9 iframe sits once it plays, so the poster and the video now agree. */
+.cvh-video-play img { object-fit: contain; }
 .cvh-video-play:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .cvh-video-play:hover .res-play { background: var(--teal-hover); }
 /* Illustration: the mint gradient is baked into the asset, full-bleed to all four edges,
@@ -1579,15 +1591,12 @@ html, body { max-width: 100%; overflow-x: clip; }
   }
 }
 
-/* THE NAV HANDS OVER TO THE DRAWER AT 1119px, NOT 1024px (7 Dec 2026).
-   Measured, not guessed. With Upcoming added as a seventh tab the desktop row needs
-   86 (logo) + 32 (gap) + 631 (links) + 307 (actions) + 64 (padding) = 1100px of viewport.
-   Below that "Case Studies" wrapped to two lines and that one item grew the bar to 56px
-   while every other sat at 36 — the nav looked broken, not tight. 1119 is 1100 plus one
-   16px step of slack, so a slow font load cannot tip it back over.
-   ONLY the nav moved. The stacked hero, the --hero-h release and everything else still
-   break at 1024 in the block below; this is the nav’s own number and nothing else reads it. */
-@media (max-width: 1119px) {
+/* The nav keeps its own breakpoint block, but back at 1024 — the same number as everything
+   else. It was briefly 1119: a seventh top-level tab (Upcoming) pushed the desktop row to
+   1100px and "Case Studies" wrapped below that. The tab moved back into the Resources menu
+   on 7 Dec 2026, so the row fits again and the raised breakpoint has no cause. Measured
+   after the revert, not assumed — see the nav QA note in the commit. */
+@media (max-width: 1024px) {
   .nav-links, .nav-right { display: none; }
   .nav-inner { padding: 0 var(--s-4); }
   .nav-left { gap: 0; }
@@ -2410,26 +2419,53 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
 }
 .evp-tag-mode { color: var(--ink-2); background: var(--surface-0); border-color: var(--hairline); }
 
-/* ---- ONE event card, a full-width row ----
-   It used to be two shapes for the same object: a large two-column lead card for the next
-   event and a smaller tile for the rest. With Online and In-Person Meetups doing the ranking
-   the section already says which is which, so a second shape only made the page read as
-   stitched together. One row, every event, every section.
-   The artwork column is a fixed 220px because it is an image width, not spacing; everything
-   else is on the --s-* ladder. */
-.evp-list { display: flex; flex-direction: column; gap: var(--s-5); margin-top: var(--s-7); }
+/* ---- TWO STACKS SIDE BY SIDE ----
+   Explicit grid rows so the two heads share row 1 and the two cards share row 2. Without
+   that, a column carrying a supporting sentence pushed its card lower than the column
+   without one, and the two cards no longer started on the same line. Placing the rows is
+   what makes them align — not a min-height guessed off the taller head. */
+.evp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); align-items: start; }
+/* Explicit 2x2 placement from a DOM that is already in reading order (head, cards, head,
+   cards). Both heads land in row 1 and both card lists in row 2, so the cards start on the
+   same line whether or not a column carries a supporting sentence — no min-height guessed
+   off the taller head. Stacked, these rules simply do not apply and the source order is
+   already right, so nothing needs `order` and the spoken sequence always matches the seen
+   one (WCAG 1.3.2). */
+@media (min-width: 901px) {
+  .evp-cols > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .evp-cols > :nth-child(2) { grid-column: 1; grid-row: 2; }
+  .evp-cols > :nth-child(3) { grid-column: 2; grid-row: 1; }
+  .evp-cols > :nth-child(4) { grid-column: 2; grid-row: 2; }
+}
+/* 28px, not the 36px .section-title these columns replaced. Two headings sitting side by
+   side at section scale read as two pages jammed together; at --fs-sub they introduce the
+   card instead of competing with it, which is the whole point of the change. */
+.evp-col-title { margin: 0; font-size: var(--fs-sub); line-height: var(--lh-sub); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
+.evp-col-sub { margin: var(--s-3) 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
+
+/* ---- ONE event card, now a vertical tile ----
+   It was a 220px-wide artwork beside the copy in a full-width row. In a half-width column
+   that leaves the poster about 160px across, which is smaller than the tag pill above it.
+   Art on top gives the event the presence Stuti asked for.
+   The posters are square (900x900) and carry their own type, so they are CONTAINED on a
+   mint mat rather than cropped to a landscape box: cropping a poster cuts its words. The
+   mat is the same treatment the guide covers use, for the same reason — the artwork's own
+   ground is near-white and disappears against a plain panel. */
+.evp-list { display: flex; flex-direction: column; gap: var(--s-5); }
 .evp-card {
-  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s-6);
-  align-items: center; padding: var(--s-5);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5);
+  align-items: start; padding: var(--s-5);
   background: var(--surface-0); border-radius: var(--r-xl); box-shadow: var(--shadow-card);
 }
-/* On the tinted In-Person band the white card does the separating, so it keeps its shadow;
-   on white the hairline in --shadow-card is what draws the edge. */
-.evp-card-art { border-radius: var(--r-lg); overflow: hidden; background: var(--surface-1); }
-.evp-card-art img { display: block; width: 100%; height: auto; }
+.evp-card-art {
+  display: grid; place-items: center; padding: var(--s-5);
+  border-radius: var(--r-lg); overflow: hidden;
+  background: linear-gradient(140deg, var(--mint), var(--mint-deep));
+}
+.evp-card-art img { display: block; width: auto; max-width: 100%; max-height: 260px; border-radius: var(--r-md); }
 .evp-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
 .evp-card-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
-.evp-card-blurb { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); max-width: var(--measure-copy); }
+.evp-card-blurb { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
 .evp-card-act { margin-top: var(--s-1); }
 
 /* The three facts, as a definition list: the icon is the term, the value is the
@@ -2452,12 +2488,19 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
    calendar in it rather than a hole where cards were. */
 .evp-empty { margin: var(--s-7) 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
 
-@media (max-width: 1024px) {
-  .evp-card { grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-5); }
+/* The two stacks become one below 900: side by side, each column is narrower than the
+   card's own copy wants and the facts row breaks onto three lines. Stacked, the explicit
+   grid rows have to be released or both heads stay pinned to row 1. */
+/* One column below 900: side by side, each column is narrower than the card's own copy
+   wants and the facts row breaks onto three lines. */
+@media (max-width: 900px) {
+  .evp-cols { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .evp-col-head + .evp-col-body { margin-bottom: var(--s-6); }
 }
 @media (max-width: 600px) {
-  .evp-card { grid-template-columns: 1fr; gap: var(--s-5); padding: var(--s-4); }
-  .evp-card-art { max-width: 220px; }
+  .evp-card { padding: var(--s-4); }
+  .evp-card-art { padding: var(--s-4); }
+  .evp-card-art img { max-height: 200px; }
   .evp-facts { gap: var(--s-2) var(--s-5); }
 }
 
@@ -2604,6 +2647,14 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
   .cvh-copy { display: flex; flex-direction: column; justify-content: center; }
   .cvh-visual { align-self: stretch; display: flex; }
   .cvh-figure:not(.cvh-figure-illus):not(.cvh-figure-video) { height: 100%; aspect-ratio: auto; flex: 1; }
+  /* The :not() above says illustrations keep their own 3/2 — but .cvh-visual is a flex row,
+     and a flex item stretches on the cross axis by default, so the figure was pulled to the
+     full 456px band height anyway and its aspect-ratio ignored. Harmless while the band took
+     its content height; once --hero-h put a 456px floor under it (7 Dec 2026) the illustration
+     lost 31% of its WIDTH to object-fit:cover — on /pricing that cut the left-hand chart card
+     clean in half. Centring the item restores the ratio the rule above already asked for.
+     Photos are untouched: cropping a photograph to fill the column is correct and intended. */
+  .cvh-figure-illus { align-self: center; }
 }
 .cvh-eyebrow { margin-bottom: var(--s-4); }
 .cvh-h1      { margin: 0 0 var(--s-5); }
@@ -2630,7 +2681,14 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
 
 /* ---- 6. SECTION HEADS + GRIDS ---- */
 .section-head, .section-head-center { margin: 0 auto var(--s-7); }
-.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1080px; }
+/* The cap is the container, not a number under it. At 1080 the home page's first section
+   description rendered THREE lines at 1440 — a hard-rule failure — while 40px of the
+   1120px container sat unused beside it. Measured 7 Dec 2026: 1080 and 1100 both give 3
+   lines, 1120 gives 2. Widening the container is the sanctioned fix; the copy is Stuti's.
+   The build gate missed this because its glyph-advance model runs about 1% light, which
+   is enough to matter on a line that lands within a word of the boundary — FUDGE raised
+   in scripts/check-copy-length.mjs in the same change. */
+.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1120px; }
 .section-head-center .section-title { max-width: var(--measure-heading); }
 .hdh-eyebrow { margin: 0 0 var(--s-3); }
 .hdh-grid    { gap: var(--s-5); margin-top: var(--s-7); }

@@ -58,6 +58,10 @@ const VideosHero = () => (
     eyebrow="Videos"
     headline={<>Every session we have run, <span className="cvh-hl">on the record</span></>}
     body="Webinars with partner organisations, platform tutorials, and nonprofit teams describing their own work."
+    /* The hero of a page about recordings is a recording. Click-to-play, so the page still
+       sets no third-party cookie on load and the LCP element stays a local image — the same
+       contract the product hero works under. */
+    video={{ id: 'gY1Gif7Jh5w', poster: 'assets/videos/data-lifecycle.webp', title: 'Understanding the data lifecycle — a practical guide for NGOs' }}
     ctas={<>
       <a className="cmh-btn cmh-btn-primary" href={window.YT_CHANNEL} target="_blank" rel="noopener" data-cta-location="videos_hero">
         Open the channel
@@ -67,7 +71,6 @@ const VideosHero = () => (
     </>}
   />
 );
-
 // The curated row — Stuti's heading and supporting line, moved from /community unchanged.
 const VideosLatest = () => (
   <section className="pg-section vid-section" id="latest">

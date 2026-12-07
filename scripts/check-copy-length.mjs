@@ -19,14 +19,30 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const M = JSON.parse(fs.readFileSync(path.join(root, 'scripts/inter-metrics.json'), 'utf8'));
 
 // Container width and font-size per class, measured in-browser at 1440px.
-// CALIBRATION: FUDGE compensates for the browser's slightly wider run advance vs raw glyph
-// sums (kerning/hinting). Tuned so this script reproduces the browser's line counts exactly.
-const FUDGE = 1.02;
+// CALIBRATION: FUDGE reconciles raw glyph sums from inter-metrics.json with what the browser
+// actually lays out. RE-CALIBRATED 7 Dec 2026 against three real strings measured in-browser
+// at 20px (2167.1 / 1217.1 / 1609.2 px): the raw sums come out 2.3% HIGH, so the factor is
+// 0.978, not the 1.02 that stood here. 1.02 was compensating in the wrong direction for a
+// font size that was also wrong (18 where the sheet renders 20); the two errors partly
+// cancelled and the gate ended up measuring ~94% of reality, which is how a live 3-line
+// description passed. Re-derive this the same way if the metrics file or the type scale
+// changes: measure a long real line with a nowrap span, divide by the raw sum.
+const FUDGE = 0.978;
+//
+// RE-MEASURED 7 Dec 2026, and the table was wrong in two ways that both let real failures
+// through. (1) SIZE: .section-sub / .se-sub are --fs-lede = 20px, not 18 — the PHASE 1 block
+// moved them and this table did not follow, so every line was measured 11% short. (2) WIDTH:
+// .comm-lead renders at 659px, not 1080, so its lines were measured against a container
+// two-thirds wider than the real one. The miss this caused was live: the home page's first
+// section description rendered THREE lines at 1440 while the gate reported it passing.
+// Every number below is read off getComputedStyle / getBoundingClientRect at 1440, not
+// inferred from the stylesheet. .pg-section-sub and .comm-lead stay at --fs-body = 18;
+// they are not in the lede rule.
 const CLASSES = {
-  'section-sub':       { width: 1080, size: 18 },
-  'se-sub':            { width: 1080, size: 18 },
-  'pg-section-sub':    { width: 1080, size: 18 },
-  'comm-lead':         { width: 1080, size: 18 },
+  'section-sub':       { width: 1120, size: 20 },
+  'se-sub':            { width: 1120, size: 20 },
+  'pg-section-sub':    { width: 560,  size: 18 },
+  'comm-lead':         { width: 659,  size: 18 },
   'pricing-help-line': { width: 720,  size: 16 },
 };
 
@@ -41,8 +57,8 @@ const CLASSES = {
 // .pg-section-sub, .comm-lead, .pricing-help-line — remain hard-gated at 2 lines in
 // CLASSES above and still exit 1. Do not move anything else into this object.
 const PENDING = {
-  'cvh-sub':      { width: 597, size: 18 },   // visual-tier hero
-  'cvh-sub-solo': { width: 720, size: 18 },   // solo-tier hero
+  'cvh-sub':      { width: 596, size: 20 },   // visual-tier hero  (re-measured 7 Dec 2026)
+  'cvh-sub-solo': { width: 596, size: 20 },   // solo-tier hero — also 596 in practice
 };
 const MAX_LINES = 2;
 
@@ -98,8 +114,14 @@ for (const page of PAGES) {
       if (base === 'section-sub' && /\bse-sub\b/.test(classAttr)) continue;
       const text = decode(m[2]);
       if (text.length < 20) continue;
+      // An inline max-width on the <p> wins over the stylesheet, so measure against that
+      // instead of the class default. One exists today (MeetDalgo's "Stories of impact" sub
+      // is pinned to 880) and without reading it the gate measures that line against a
+      // container 240px wider than the one it actually sets in.
+      const inline = /style="[^"]*max-width:\s*(\d+)\s*px/i.exec(m[0]);
+      const width = inline ? Math.min(+inline[1], spec.width) : spec.width;
       checked++;
-      const lines = lineCount(text, spec.width, spec.size);
+      const lines = lineCount(text, width, spec.size);
       if (lines > MAX_LINES) (isPending ? pending : violations).push({ page, cls: base, lines, chars: text.length, text });
     }
   }
