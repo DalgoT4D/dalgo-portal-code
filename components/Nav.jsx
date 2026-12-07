@@ -38,7 +38,7 @@ const Nav = () => {
   // 'resources' covers both the library and every /resources/<slug> page, which stamps
   // window.__currentPage='resources'. Without it no nav item highlighted anywhere in the
   // hub, so a visitor three pages deep had no sense of place.
-  const resourcesActive = is('community') || is('faq') || is('resources');
+  const resourcesActive = is('community') || is('faq') || is('resources') || is('events');
   // BM-337 (resolved 30 Jul): nav label renamed "Case Studies", href stays case-studies.html
   // BM-335/346 (resolved 30 Jul): About moved out of Resources into footer-only; Learn + FAQ stay under Resources
   // Primary nav CTA: the free trial once there is a real trial URL, otherwise consultation.
@@ -49,16 +49,30 @@ const Nav = () => {
     : { label: 'Book Free Consultation', href: window.SITE_CONFIG.CONSULT_FORM, ext: true };
   // BM-392: product documentation belongs in Resources. External, so it opens in a new tab —
   // docs live on their own subdomain and we don't want to drop people out of the site.
-  const resourceLinks = [
-    // The Education Hub leads this menu: it is the only place on the site a visitor can take
-    // something away, and it is the hub's main route in (Stuti, 16 Nov).
-    // Resource Library removed from this menu on 3 Dec 2026, Stuti's call. The hub's pages
-    // still exist and still answer at /resources; they are simply no longer advertised in
-    // the navigation while the rebuilt capture flow is in review. Put this line back to
-    // restore the menu item.
-    { href: '/community', label: 'Community', desc: 'Webinars, meetups, and the Dalgo network' },
-    { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },
-    { href: 'https://docs.dalgo.org/intro', label: 'Documentation', desc: 'Setup guides and reference for using Dalgo', ext: true },
+  // TWO SUBSECTIONS, not one list (team decision, Nov 2026). The menu now answers two
+  // different questions a visitor arrives with — "when can I come to something?" and "what
+  // can I take away right now?" — and each has its own destination. A flat list of five
+  // made both of those look like the same kind of thing.
+  const resourceGroups = [
+    {
+      label: 'Upcoming events',
+      links: [
+        { href: '/events', label: 'Events', desc: 'Masterclasses and city meetups, plus recordings' },
+        { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network' },
+      ],
+    },
+    {
+      label: 'Resources & guides',
+      links: [
+        // The hub leads this column: it is the only place on the site a visitor can take
+        // something away, and it is the hub's main route in (Stuti, 16 Nov).
+        { href: '/resources', label: 'Guides & assessments', desc: 'Free downloads and self assessments' },
+        { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },
+        // BM-392: product documentation belongs in Resources. External, so it opens in a new
+        // tab — docs live on their own subdomain and we don't want to drop people out of the site.
+        { href: 'https://docs.dalgo.org/intro', label: 'Documentation', desc: 'Setup guides and reference for using Dalgo', ext: true },
+      ],
+    },
   ];
   // Featured slot (psychology #4 Von Restorff, #11 self-expiring): next webinar from site-config.
   const featured = window.featuredResource ? window.featuredResource() : null;
@@ -145,16 +159,18 @@ const Nav = () => {
                   if (e.key === 'ArrowDown') { e.preventDefault(); (links[at + 1] || links[0]).focus(); }
                   else if (e.key === 'ArrowUp') { e.preventDefault(); (links[at - 1] || links[links.length - 1]).focus(); }
                 }}>
-                <div className="nav-dd-col">
-                  <div className="nav-dd-col-label" aria-hidden="true">Resources</div>
-                  {resourceLinks.map((l) => (
-                    <a key={l.href} href={l.href} role="menuitem" className="nav-dd-item"
-                       target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>
-                      <span className="nav-dd-item-t">{l.label}</span>
-                      <span className="nav-dd-item-d">{l.desc}</span>
-                    </a>
-                  ))}
-                </div>
+                {resourceGroups.map((g) => (
+                  <div className="nav-dd-col" key={g.label}>
+                    <div className="nav-dd-col-label" aria-hidden="true">{g.label}</div>
+                    {g.links.map((l) => (
+                      <a key={l.href} href={l.href} role="menuitem" className="nav-dd-item"
+                         target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>
+                        <span className="nav-dd-item-t">{l.label}</span>
+                        <span className="nav-dd-item-d">{l.desc}</span>
+                      </a>
+                    ))}
+                  </div>
+                ))}
                 {featured && (
                   <div className="nav-dd-col">
                     <div className="nav-dd-col-label" aria-hidden="true">Featured</div>
@@ -194,9 +210,14 @@ const Nav = () => {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
           </button>
           <div className="nav-m-sub" id="nav-m-resources" hidden={!resOpen}>
-            {resourceLinks.map((l) => (
-              <a key={l.href} href={l.href} onClick={closeMenu}
-                 target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>{l.label}</a>
+            {resourceGroups.map((g) => (
+              <React.Fragment key={g.label}>
+                <span className="nav-m-sub-label" aria-hidden="true">{g.label}</span>
+                {g.links.map((l) => (
+                  <a key={l.href} href={l.href} onClick={closeMenu}
+                     target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>{l.label}</a>
+                ))}
+              </React.Fragment>
             ))}
           </div>
           <div className="nav-m-ctas">

@@ -48,6 +48,10 @@ const PAGES = {
     title: 'Community — Dalgo | Data Insights for Nonprofits',
     desc: 'Blogs, past session videos, newsletters, and a WhatsApp community for nonprofit data practitioners — practical data education.',
   },
+  events: {
+    title: 'Events — Dalgo | Data Insights for Nonprofits',
+    desc: 'Upcoming masterclasses and city meetups for nonprofit teams — free online sessions and in-person strategy days, plus past recordings.',
+  },
   pricing: {
     title: 'Pricing — Dalgo | Data Insights for Nonprofits',
     desc: 'Flat annual pricing with no per-user fees. Platform and consulting priced separately — India pricing shown, global on request.',

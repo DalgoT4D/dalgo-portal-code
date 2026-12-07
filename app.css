@@ -2334,6 +2334,113 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   .rsf-thanks-h { font-size: 24px; }
 }
 .rsl-live { margin: 32px 0 0; font-size: 15px; color: var(--ink-2); }
+
+/* ═══════ EVENTS — /events ═══════════════════════════════════════════════════
+   The permanent home for sessions. Three pieces: the lead event (one, large),
+   the rest as rows, and the recordings strip, which reuses .res-card-video
+   exactly as the community page uses it.
+   Everything here sits on the --s-* ladder and the 9-step type scale; the only
+   fixed pixel values are the two artwork columns (320 / 132), which are image
+   widths rather than spacing. ═════════════════════════════════════════════ */
+
+/* Tag pills — the same plate as .rsl-tag so an event and a guide label alike.
+   The mode tag (Online / In person) is deliberately the quieter of the two: the
+   kind of session is the useful distinction, where it happens is a detail. */
+.evp-tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.evp-tag {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 3px 10px;
+  border-radius: var(--r-pill); font-size: var(--fs-micro); line-height: var(--lh-micro);
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 10%, #fff);
+  border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent);
+}
+.evp-tag-mode { color: var(--ink-2); background: var(--surface-0); border-color: var(--hairline); }
+
+/* ---- the lead event ---- */
+.evp-lead {
+  display: grid; grid-template-columns: 320px 1fr; gap: var(--s-8); align-items: center;
+  padding: var(--s-5); background: var(--surface-1); border-radius: var(--r-xl);
+}
+.evp-lead-art { border-radius: var(--r-lg); overflow: hidden; background: var(--surface-0); box-shadow: var(--shadow-card); }
+.evp-lead-art img { display: block; width: 100%; height: auto; }
+.evp-lead-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+.evp-lead-title { margin: 0; color: var(--ink); text-wrap: pretty; }
+.evp-lead-blurb { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); max-width: var(--measure-copy); }
+
+/* The three facts, as a definition list: the icon is the term, the value is the
+   data. Spoken out, that reads "Date, Thursday 11 February 2027". */
+.evp-facts { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+.evp-facts > div { display: flex; align-items: center; gap: var(--s-2); }
+.evp-facts dt { margin: 0; display: flex; align-items: center; }
+.evp-facts dd { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink); }
+.evp-ico { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.evp-lead-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.evp-note { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+
+/* Registration closed is a STATE, not a disabled button: a button that looks dead
+   but still navigates is worse than a line of text that says what is true. */
+.evp-closed {
+  display: inline-flex; align-items: center; min-height: 40px; padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill); font-size: var(--fs-ui); line-height: var(--lh-ui); font-weight: 600;
+  color: var(--pending-ink); background: var(--pending-bg); border: 1px solid var(--pending-border);
+}
+
+/* ---- the rest, as rows ---- */
+.evp-grid { grid-template-columns: repeat(2, 1fr); margin-top: var(--s-8); }
+.evp-card { display: grid; grid-template-columns: 132px 1fr; gap: var(--s-5); padding: var(--s-5); align-items: center; }
+.evp-card-art { border-radius: var(--r-md); overflow: hidden; background: var(--surface-1); box-shadow: var(--shadow-sm); }
+.evp-card-art img { display: block; width: 100%; height: auto; }
+.evp-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.evp-card-title { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
+.evp-card-meta { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.evp-card-act { margin-top: var(--s-2); }
+.evp-empty { margin: 0; padding: var(--s-6) 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
+
+@media (max-width: 1024px) {
+  .evp-lead { grid-template-columns: 240px 1fr; gap: var(--s-6); }
+  .evp-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .evp-lead { grid-template-columns: 1fr; gap: var(--s-5); padding: var(--s-4); }
+  .evp-lead-art { max-width: 220px; }
+  .evp-card { grid-template-columns: 96px 1fr; gap: var(--s-4); }
+  .evp-facts { gap: var(--s-2) var(--s-5); }
+}
+
+/* ═══════ ASSESSMENTS — the second shelf on /resources ═══════════════════════
+   Deliberately NOT the guide plate. A guide has a cover and is downloaded; an
+   assessment has neither, and what a visitor needs from the card is how long it
+   takes and what comes back. So: an icon instead of a thumbnail, and a verb
+   instead of a read-more. ════════════════════════════════════════════════ */
+.rsa-grid { grid-template-columns: repeat(2, 1fr); }
+.rsa-card { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); padding: var(--s-6); align-items: start; }
+.rsa-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-md); background: color-mix(in srgb, var(--teal) 10%, #fff); }
+.rsa-ico svg { width: 24px; height: 24px; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rsa-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); min-height: 100%; }
+.rsa-title { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.rsa-sum { font-size: var(--fs-ui); line-height: 24px; color: var(--ink-2); }
+.rsa-meta { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+@media (max-width: 900px) { .rsa-grid { grid-template-columns: 1fr; } }
+
+/* The chip row sits BELOW the featured card now, because it filters the grid under
+   it and not the card above it. Nothing else about it changed. */
+.rsl-section .rsl-chips { margin-top: var(--s-7); }
+
+/* Mobile drawer: the Resources accordion carries the two subsection labels, so the
+   split survives the nav collapsing. */
+.nav-m-sub-label {
+  display: block; padding: var(--s-4) var(--s-3) var(--s-1);
+  font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+}
+.nav-m-sub-label:first-child { padding-top: var(--s-2); }
+
+/* The Resources menu is two columns wide now. Anchored left it clears the viewport
+   edge at 1240 and up; below that it hangs off the right of the trigger instead.
+   The nav collapses to the drawer at 1024, so this covers the whole range. */
+@media (max-width: 1240px) { #nav-dd-resources { left: auto; right: 0; } }
+
 /* ============================================================================
    PHASE 1 — VISUAL SYSTEM (Sep 2026)
    Type scale, hero rhythm, buttons, section-head/grid spacing, logo band, shell.

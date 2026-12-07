@@ -73,7 +73,7 @@ const decode = (s) => s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
   .replace(/\s+/g, ' ').trim();
 
-const PAGES = 'index product consulting case-studies meet-the-team community pricing faq contact privacy'.split(' ');
+const PAGES = 'index product consulting case-studies meet-the-team community pricing faq contact privacy resources events'.split(' ');
 const violations = [];
 const pending = [];
 let checked = 0;

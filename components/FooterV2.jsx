@@ -30,12 +30,13 @@ const FooterV2 = () =>
         </nav>
         <nav className="fx-col" aria-label="Resources">
           <h2 className="fx-h">Resources</h2>
-          {/* Resource Library removed on 3 Dec 2026, Stuti's call, together with the entry in
-              the Resources dropdown. The hub's pages still exist and still answer at
-              /resources; nothing on the site links to them now. Restore this line and the
-              matching one in Nav.jsx to advertise it again. */}
-          <a href="/meet-the-team">Meet the Team</a>
+          {/* Order mirrors the nav's two subsections — events first, then what you can take
+              away. The Resource Library link, pulled on 3 Dec while the capture flow was in
+              review, comes back here as "Guides & Assessments". */}
+          <a href="/events">Events</a>
           <a href="/community">Community</a>
+          <a href="/resources">Guides &amp; Assessments</a>
+          <a href="/meet-the-team">Meet the Team</a>
           <a href="/faq">Frequently Asked Questions</a>
         </nav>
         <div className="fx-col">
