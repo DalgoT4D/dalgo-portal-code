@@ -236,7 +236,11 @@ p strong, li strong { font-weight: 600; color: inherit; }
 /* padding-top clears the close button (top: 18px + 32px tall = 50px) with air. The heading
    used to occupy this space; with it gone the X floated over the first row's top-right
    corner, overlapping it by 24px. */
-.evt-popup-card.is-list { max-width: 460px; text-align: left; padding: var(--s-5) var(--s-5) var(--s-4); }
+/* WIDER THAN IT WAS. The list used to hold two city names ("Delhi", "Bangalore") and
+   460px was plenty; it now holds the events' own Luma titles, which run to eight or nine
+   words, beside a chip that can read "Registration closed". At 460 the title column was
+   squeezed to about twelve characters and wrapped to five lines. */
+.evt-popup-card.is-list { max-width: 600px; text-align: left; padding: var(--s-5) var(--s-5) var(--s-4); }
 @media (max-width: 420px) {
   .evt-popup-card.is-list { padding: var(--s-4) var(--s-4) var(--s-4); }
   /* The action can sit under the city on the narrowest screens rather than being squeezed
@@ -270,25 +274,30 @@ p strong, li strong { font-weight: 600; color: inherit; }
 /* The row IS the registration link, so it names its action at its own trailing edge. Two
    parallel choices rather than two cards: no thumbnail, type does the separating, and
    space-between is what makes them read as parallel rather than as a stack of blocks. */
-.evt-popup-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); text-decoration: none; padding: var(--s-2) var(--s-3); border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface-0); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.evt-popup-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); text-decoration: none; padding: var(--s-3); border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface-0); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
 .evt-popup-row:hover { border-color: color-mix(in srgb, var(--teal) 40%, transparent); background: var(--surface-1); text-decoration: none; box-shadow: var(--shadow-sm); }
 .evt-popup-row:hover .evt-popup-rowcta { background: color-mix(in srgb, var(--teal) 20%, #fff); border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
 .evt-popup-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.evt-popup-rowtext { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.evt-popup-rowtext { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 /* The city leads, because the city is what the reader is choosing between. Both events share
    one title and it is in the heading; printing it per row gave two identical bold lines with
    the distinguishing word buried second in the meta line underneath. */
 /* Luma poster per row. 128px (not the old 92px) so the artwork reads as artwork; the row
    is a flex line of thumb | city+date | action, and only the middle one flexes. */
-.evt-popup-thumb { flex: 0 0 auto; width: 104px; aspect-ratio: 800 / 420; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-1); }
+/* SQUARE, because Dalgo's event artwork is square (900x900 from Luma). The 800/420 crop
+   this replaced was cut for the old landscape social cards and sliced the top and bottom
+   off every current cover, date included. */
+.evt-popup-thumb { flex: 0 0 auto; width: 88px; aspect-ratio: 1 / 1; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-1); }
 .evt-popup-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.evt-popup-rowtitle { font-size: 16px; font-weight: 650; line-height: 1.3; letter-spacing: -.005em; color: var(--ink); }
+.evt-popup-rowtitle { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.3; letter-spacing: -.005em; color: var(--ink); }
 .evt-popup-rowmeta { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 /* Named affordance, not a bare chevron: the row's action is legible without hovering. The arrow
    advances 2px on hover — the row's one authored movement. */
 /* The whole row is the anchor; this is the visible affordance, so it is styled as the button
    it stands in for. Teal-tinted chip + teal border is the sheet's existing chip treatment. */
-.evt-popup-rowcta { flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--s-1); padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); font-size: 13.5px; font-weight: 650; color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 12%, #fff); border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.evt-popup-rowcta { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; gap: var(--s-1); padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); font-size: 13.5px; font-weight: 650; color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 12%, #fff); border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.evt-popup-rowcta.is-closed { color: var(--pending-ink); background: var(--pending-bg); border-color: var(--pending-border); }
+.evt-popup-row:hover .evt-popup-rowcta.is-closed { background: var(--pending-bg); border-color: var(--pending-border); }
 .evt-popup-rowcta svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur) var(--ease); }
 .evt-popup-row:hover .evt-popup-rowcta svg { transform: translateX(2px); }
 @media (prefers-reduced-motion: reduce) {
@@ -304,17 +313,31 @@ p strong, li strong { font-weight: 600; color: inherit; }
    centred block, so they flowed onto one line with the link jammed against the button. */
 /* display:table shrink-wraps to the text, so auto margins centre it in the centred card and
    the list card's left alignment is untouched. */
-/* Narrow screens: keep all three on ONE line — the action wrapping to its own row cost ~50px
-   per card and, once Register became a chip, stretched it into a full-width tinted bar. Every
-   part gives up a little instead: artwork 84px, city 15px, chip on tighter padding. That is
-   ~64px per card against ~112px wrapped, so both cities stay comparable at a glance. */
-@media (max-width: 420px) {
-  .evt-popup-row { gap: var(--s-2); padding: var(--s-2); }
-  .evt-popup-thumb { width: 84px; }
+/* Narrow screens: the chip drops to its own row.
+   The rule this replaces kept artwork, text and chip on ONE line, which worked when a row
+   read "Delhi · 12 October" beside a "Register" chip. It does not work now. The rows carry
+   the events' real Luma titles and a chip that can read "Registration closed", and the
+   nowrap on the meta line pushed the card wider than a 375px screen — the date ran off the
+   right edge and the title wrapped to one word per line. So at 520 and below the row
+   becomes two rows: artwork and text, then the action full width beneath them. It costs
+   about 44px per event and nothing is cut off.
+   Font sizes here stay off the 9-step scale by design (CLAUDE.md: the event bar and pop-up
+   are a deliberate 14px exception). */
+@media (max-width: 520px) {
+  .evt-popup-card.is-list { padding: var(--s-4) var(--s-3) var(--s-3); }
+  .evt-popup-row {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--s-2) var(--s-3); padding: var(--s-3);
+  }
+  .evt-popup-thumb { width: 72px; }
   .evt-popup-rowtitle { font-size: 15px; }
-  .evt-popup-rowcta { padding: var(--s-1) var(--s-2); gap: var(--s-1); font-size: 13px; }
+  /* Row 2, spanning both columns, so the chip is a full-width target rather than a
+     44px-tall sliver beside a three-line title. */
+  .evt-popup-rowcta {
+    grid-column: 1 / -1; justify-content: center; min-height: 40px;
+    padding: var(--s-2) var(--s-3); font-size: 13px; white-space: normal;
+  }
   .evt-popup-rowcta svg { width: 14px; height: 14px; }
-  .evt-popup-rowmeta { white-space: nowrap; }
 }
 
 @keyframes evtPopupBgIn { to { opacity: 1; } }
@@ -395,10 +418,11 @@ p strong, li strong { font-weight: 600; color: inherit; }
   display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(40px, 5vw, 72px);
   align-items: start; min-height: var(--hero-h);
 }
-/* --hero-h (336px) is the tallest real copy stack, measured at the 596px column with a
-   reserved CTA row on every page. Sizing the floor to that means no page is ever clipped
-   and no page carries a hole: the 3:2 frame is 312px, so the remainder is a uniform 24px
-   on all ten pages. Do not set a per-page hero height. */
+/* --hero-h is the tallest real hero measured across every page at every desktop width,
+   rounded up to the 8pt ladder (456px — see tokens.css for the measurements and the reason
+   it came back on 7 Dec 2026). Sizing the floor to that means no page is clipped and every
+   page's hero ends at the same height, so the seam under it does not move as you click
+   between tabs. Do not set a per-page hero height: change the one token or nothing. */
 .cvh-grid-solo { /* awaiting artwork — same grid and height so nothing jumps meanwhile */ }
 .cvh-copy { min-width: 0; max-width: var(--measure-hero-copy); }
 .cvh-eyebrow { margin-bottom: var(--s-4); }
@@ -2176,19 +2200,14 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
 /* --- Filter chips --------------------------------------------------------------------- */
 /* Real buttons with aria-pressed, not links: filtering changes nothing in the URL, so a link
    would promise navigation it does not perform. 44px min target on touch. */
-.rsl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
-.rsl-chip { min-height: 36px; padding: 8px 16px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--surface-0); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: var(--r-pill); cursor: pointer; transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
-.rsl-chip:hover { border-color: var(--teal); color: var(--ink); }
-.rsl-chip.is-on { color: #fff; background: var(--teal-ink); border-color: var(--teal-ink); }
-
 /* --- Featured ------------------------------------------------------------------------- */
 .rsl-feat { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; padding: 24px; margin: 0 0 32px; background: var(--surface-1); border-radius: var(--r-xl); text-decoration: none; transition: box-shadow var(--dur) var(--ease); }
 .rsl-feat:hover { box-shadow: var(--shadow-card); }
-.rsl-feat-thumb { display: block; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); }
-.rsl-feat-thumb img { width: 100%; height: auto; display: block; }
+.rsl-feat-thumb { display: block; padding: 16px; border-radius: var(--r-md); overflow: hidden; background: linear-gradient(160deg, var(--mint) 0%, var(--mint-deep) 100%); }
+.rsl-feat-thumb img { width: 100%; height: auto; display: block; border-radius: var(--r-sm); box-shadow: var(--shadow-card); }
 .rsl-feat-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .rsl-feat-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
-.rsl-feat-title { font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+.rsl-feat-title { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
 .rsl-feat-sum { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .rsl-feat-meta { font-size: 13.5px; color: var(--ink-2); }
 
@@ -2203,13 +2222,13 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
    is the identifying part — logo, stage pill, title, and the lifecycle panel — and the full
    cover is shown uncropped on the resource page, which is where it is actually read. The
    artwork itself is untouched; this is a frame, not a restyle. */
-.rsl-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-1); border-bottom: 1px solid var(--hairline); }
-.rsl-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+.rsl-thumb { display: flex; align-items: center; justify-content: center; height: 320px; padding: 24px; overflow: hidden; background: linear-gradient(160deg, var(--mint) 0%, var(--mint-deep) 100%); border-bottom: 1px solid var(--hairline); }
+.rsl-thumb img { max-height: 100%; max-width: 100%; width: auto; height: auto; display: block; border-radius: var(--r-sm); box-shadow: var(--shadow-card); }
 .rsl-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px 20px 22px; flex: 1; }
 .rsl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .rsl-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 3px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 10%, #fff); border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); }
 .rsl-tag-draft { color: var(--pending-ink); background: var(--pending-bg); border-color: var(--pending-border); }
-.rsl-title { font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.rsl-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
 .rsl-sum { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .rsl-meta { margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--ink-2); }
 .rsl-empty { margin: 0; padding: 32px 0; font-size: 16px; color: var(--ink-2); }
@@ -2231,8 +2250,8 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
    serve both layouts: side by side above 1024, stacked with the form last below it. */
 .rsd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; }
 .rsd-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; margin: 0 0 32px; }
-.rsd-cover { margin: 0; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); }
-.rsd-cover img { width: 100%; height: auto; display: block; }
+.rsd-cover { margin: 0; padding: 12px; border-radius: var(--r-md); overflow: hidden; background: linear-gradient(160deg, var(--mint) 0%, var(--mint-deep) 100%); }
+.rsd-cover img { width: 100%; height: auto; display: block; border-radius: var(--r-sm); box-shadow: var(--shadow-card); }
 .rsd-head-copy { display: flex; flex-direction: column; gap: 12px; }
 .rsd-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .rsd-h1 { margin: 0; }
@@ -2315,8 +2334,6 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
      rule above already says 16px, but it is a bare element selector (0,0,1) and loses to
      .cf-field input (0,1,1) — so the hub's own fields have to say it at class level. */
   .cf-field input, .cf-field select, .rsl-news-form input, .np-form input { font-size: 16px; }
-  /* Touch targets match the site's buttons rather than the 36px they take on the desktop row. */
-  .rsl-chip { min-height: 44px; padding: 10px 18px; }
   .asm-opt { min-height: 48px; }
   .rsl-news-form { flex-direction: column; }
   .rsl-news-form input { min-width: 0; width: 100%; }
@@ -2333,8 +2350,6 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   .rsl-feat-title { font-size: 22px; }
   .rsf-thanks-h { font-size: 24px; }
 }
-.rsl-live { margin: 32px 0 0; font-size: 15px; color: var(--ink-2); }
-
 /* ═══════ EVENTS — /events ═══════════════════════════════════════════════════
    The permanent home for sessions. Three pieces: the lead event (one, large),
    the rest as rows, and the recordings strip, which reuses .res-card-video
@@ -2356,16 +2371,27 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
 }
 .evp-tag-mode { color: var(--ink-2); background: var(--surface-0); border-color: var(--hairline); }
 
-/* ---- the lead event ---- */
-.evp-lead {
-  display: grid; grid-template-columns: 320px 1fr; gap: var(--s-8); align-items: center;
-  padding: var(--s-5); background: var(--surface-1); border-radius: var(--r-xl);
+/* ---- ONE event card, a full-width row ----
+   It used to be two shapes for the same object: a large two-column lead card for the next
+   event and a smaller tile for the rest. With Online and In-Person Meetups doing the ranking
+   the section already says which is which, so a second shape only made the page read as
+   stitched together. One row, every event, every section.
+   The artwork column is a fixed 220px because it is an image width, not spacing; everything
+   else is on the --s-* ladder. */
+.evp-list { display: flex; flex-direction: column; gap: var(--s-5); margin-top: var(--s-7); }
+.evp-card {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s-6);
+  align-items: center; padding: var(--s-5);
+  background: var(--surface-0); border-radius: var(--r-xl); box-shadow: var(--shadow-card);
 }
-.evp-lead-art { border-radius: var(--r-lg); overflow: hidden; background: var(--surface-0); box-shadow: var(--shadow-card); }
-.evp-lead-art img { display: block; width: 100%; height: auto; }
-.evp-lead-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
-.evp-lead-title { margin: 0; color: var(--ink); text-wrap: pretty; }
-.evp-lead-blurb { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); max-width: var(--measure-copy); }
+/* On the tinted In-Person band the white card does the separating, so it keeps its shadow;
+   on white the hairline in --shadow-card is what draws the edge. */
+.evp-card-art { border-radius: var(--r-lg); overflow: hidden; background: var(--surface-1); }
+.evp-card-art img { display: block; width: 100%; height: auto; }
+.evp-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+.evp-card-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
+.evp-card-blurb { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); max-width: var(--measure-copy); }
+.evp-card-act { margin-top: var(--s-1); }
 
 /* The three facts, as a definition list: the icon is the term, the value is the
    data. Spoken out, that reads "Date, Thursday 11 February 2027". */
@@ -2375,9 +2401,6 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
 .evp-facts dd { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink); }
 .evp-ico { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.evp-lead-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
-.evp-note { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
-
 /* Registration closed is a STATE, not a disabled button: a button that looks dead
    but still navigates is worse than a line of text that says what is true. */
 .evp-closed {
@@ -2386,46 +2409,49 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   color: var(--pending-ink); background: var(--pending-bg); border: 1px solid var(--pending-border);
 }
 
-/* ---- the rest, as rows ---- */
-.evp-grid { grid-template-columns: repeat(2, 1fr); margin-top: var(--s-8); }
-.evp-card { display: grid; grid-template-columns: 132px 1fr; gap: var(--s-5); padding: var(--s-5); align-items: center; }
-.evp-card-art { border-radius: var(--r-md); overflow: hidden; background: var(--surface-1); box-shadow: var(--shadow-sm); }
-.evp-card-art img { display: block; width: 100%; height: auto; }
-.evp-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
-.evp-card-title { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
-.evp-card-meta { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
-.evp-card-act { margin-top: var(--s-2); }
-.evp-empty { margin: 0; padding: var(--s-6) 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
+/* A section between sessions is the normal state, so the empty line is a sentence with the
+   calendar in it rather than a hole where cards were. */
+.evp-empty { margin: var(--s-7) 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
 
 @media (max-width: 1024px) {
-  .evp-lead { grid-template-columns: 240px 1fr; gap: var(--s-6); }
-  .evp-grid { grid-template-columns: 1fr; }
+  .evp-card { grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-5); }
 }
 @media (max-width: 600px) {
-  .evp-lead { grid-template-columns: 1fr; gap: var(--s-5); padding: var(--s-4); }
-  .evp-lead-art { max-width: 220px; }
-  .evp-card { grid-template-columns: 96px 1fr; gap: var(--s-4); }
+  .evp-card { grid-template-columns: 1fr; gap: var(--s-5); padding: var(--s-4); }
+  .evp-card-art { max-width: 220px; }
   .evp-facts { gap: var(--s-2) var(--s-5); }
 }
 
-/* ═══════ ASSESSMENTS — the second shelf on /resources ═══════════════════════
-   Deliberately NOT the guide plate. A guide has a cover and is downloaded; an
-   assessment has neither, and what a visitor needs from the card is how long it
-   takes and what comes back. So: an icon instead of a thumbnail, and a verb
-   instead of a read-more. ════════════════════════════════════════════════ */
-.rsa-grid { grid-template-columns: repeat(2, 1fr); }
-.rsa-card { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); padding: var(--s-6); align-items: start; }
-.rsa-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-md); background: color-mix(in srgb, var(--teal) 10%, #fff); }
-.rsa-ico svg { width: 24px; height: 24px; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.rsa-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); min-height: 100%; }
-.rsa-title { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
-.rsa-sum { font-size: var(--fs-ui); line-height: 24px; color: var(--ink-2); }
-.rsa-meta { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
-@media (max-width: 900px) { .rsa-grid { grid-template-columns: 1fr; } }
+/* ═══════ VIDEOS — playlist cards on /videos ══════════════════════════
+   A playlist is a shelf, not a video, so it carries a count rather than a duration and the
+   thumbnail is its first video's. Same .si-card plate as every other grid card on the site;
+   the only additions are the 16:9 thumb and the count. The play glyph is .res-play, exactly
+   as the single-video cards above use it, so a playlist and a video read as the same family.
+   ════════════════════════════════════════════════════════════════════════ */
+.vid-pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vid-pl { display: flex; flex-direction: column; overflow: hidden; }
+.vid-pl-thumb {
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--surface-2); border-bottom: 1px solid var(--hairline);
+}
+.vid-pl-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The count sits ON the thumbnail, bottom-right, where a duration sits on a video thumb
+   everywhere else on the web. Dark plate because it lands on arbitrary artwork. */
+.vid-pl-count {
+  position: absolute; right: var(--s-2); bottom: var(--s-2);
+  padding: 2px var(--s-2); border-radius: var(--r-sm);
+  font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: 600;
+  color: #fff; background: rgba(10,37,64,.82);
+}
+.vid-pl-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-5); }
+.vid-pl-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+@media (max-width: 1024px) { .vid-pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px)  { .vid-pl-grid { grid-template-columns: 1fr; } }
 
-/* The chip row sits BELOW the featured card now, because it filters the grid under
-   it and not the card above it. Nothing else about it changed. */
-.rsl-section .rsl-chips { margin-top: var(--s-7); }
+/* ASSESSMENTS and the FILTER CHIPS used to be styled here. Both are gone with the markup:
+   /resources carries one shelf of guides and no filter row, and data-maturity is not in
+   RESOURCES. The rules are in git if either comes back; a stylesheet carrying selectors
+   nothing emits is how app.css grew the last time. */
 
 /* Mobile drawer: the Resources accordion carries the two subsection labels, so the
    split survives the nav collapsing. */
@@ -2440,6 +2466,25 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
    edge at 1240 and up; below that it hangs off the right of the trigger instead.
    The nav collapses to the drawer at 1024, so this covers the whole range. */
 @media (max-width: 1240px) { #nav-dd-resources { left: auto; right: 0; } }
+
+
+/* ---- Education Hub capture flow + guide explainer -------------------------------------
+   Ported from the capture-flow preview (stuti/education-hub-capture-flow) on 7 Dec 2026 so
+   localhost renders the same /resources the team has been reviewing. The mint panel on the
+   thumbs and covers above is part of the same port: the covers are drawn on Mint soft
+   #F4FBF9, the exact value of --surface-1, so on a flat --surface-1 panel the artwork had no
+   edge at all and the title on it stopped reading. The two mint tints sit deeper than the
+   cover — a mint panel holding lighter cards, which is the Lead Magnet system's own
+   container rule.
+   ---------------------------------------------------------------------------------------- */
+.rsd-explain { margin: 0 0 32px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.rsf-req { margin-left: 4px; color: var(--error); font-weight: 600; }
+.rsf.rsf-embed { padding: 0; background: none; box-shadow: none; border-radius: 0; gap: 16px; }
+.rsf-embed-frame { border-radius: var(--r-lg); box-shadow: var(--shadow-card); background: var(--surface-0); overflow: hidden; }
+.rsf-embed-frame iframe { display: block; width: calc(100% + 36px); max-width: none; margin-left: -18px; border: 0; }
+.rsf-deadend { padding: 16px; border: 1px dashed var(--hairline); border-radius: var(--r-md); background: var(--surface-1); }
+.rsf-deadend p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.rsf-deadend .rsf-deadend-h { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
 
 /* ============================================================================
    PHASE 1 — VISUAL SYSTEM (Sep 2026)

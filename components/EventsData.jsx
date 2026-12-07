@@ -66,16 +66,6 @@ function upcomingEvents(now) {
                .sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
 }
 
-// The one event that leads the page. NOT simply the soonest: the soonest can be closed to
-// registration, and a card nobody can act on is the wrong thing to give the largest slot.
-// The first event a visitor can still join wins; if none can, the soonest leads.
-function leadEvent(now) {
-  const up = upcomingEvents(now);
-  if (!up.length) return null;
-  for (let i = 0; i < up.length; i++) if (up[i].reg !== 'closed') return up[i];
-  return up[0];
-}
-
 const IST = 'Asia/Kolkata';
 const fmt = function (iso, opts) {
   try { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: IST }, opts)).format(new Date(iso)); }
@@ -105,22 +95,6 @@ function eventCta(e) {
 window.EVENTS = EVENTS;
 window.eventIsUpcoming = eventIsUpcoming;
 window.upcomingEvents = upcomingEvents;
-window.leadEvent = leadEvent;
 window.eventDateLine = eventDateLine;
 window.eventTimeLine = eventTimeLine;
 window.eventCta = eventCta;
-
-// ---- Past sessions ----------------------------------------------------------------------
-// The recordings strip. Lives here rather than inside PageCommunity.jsx because two surfaces
-// now show it — /events and /community — and a second hand-kept copy is how the old event
-// slots drifted. PageCommunity reads this list and falls back to its own if it is absent.
-const EVENT_RECORDINGS = [
-  // Data Lifecycle leads — strongest educational asset, so it is the first card.
-  { id: 'gY1Gif7Jh5w', title: 'Understanding the data lifecycle — a practical guide for NGOs', img: 'assets/videos/data-lifecycle.webp' },
-  { id: 'I04SqPYQHIs', title: 'Making decisions, driving impact: building effective data systems with Dalgo', img: 'assets/videos/making-decisions.webp' },
-  { id: 'xc1WwUU94wg', title: 'Enabling data ownership: SHOFCO’s journey with Dalgo', img: 'assets/videos/shofco-ownership.webp' }
-];
-const EVENT_PLAYLIST = 'https://www.youtube.com/playlist?list=PLiBzunQ0ociM0qDfAYJ4Slx1boV03fovU';
-
-window.EVENT_RECORDINGS = EVENT_RECORDINGS;
-window.EVENT_PLAYLIST = EVENT_PLAYLIST;

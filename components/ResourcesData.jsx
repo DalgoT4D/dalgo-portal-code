@@ -29,11 +29,24 @@ const RESOURCES = [
     stage: ['Planning', 'Collecting', 'Storing', 'Transforming', 'Visualising', 'Acting'],
     track: 'Data Lifecycle and Data to Decision',
     cover: 'assets/resources/data-lifecycle-cover.webp',
+    card: 'assets/resources/data-lifecycle-card.webp',
     file: '/files/resources/data-lifecycle.pdf',
-    pages: 8,
-    readTime: '10 min read',
+    pages: 5,
+    readTime: '8 min read',
     featured: true,
     summary: 'The six stages your data moves through, and how to find the one where yours breaks.',
+    // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
+    // exists only so <title> clears Google's ~60-char display limit once the sitewide
+    // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
+    seoTitle: 'The data lifecycle',
+    // Written for the search snippet, 120-155 chars; `summary` is too short to survive
+    // Google's rewrite threshold on its own. Falls back to `summary` when absent.
+    metaDesc: 'The six stages your data moves through, from deciding what to collect to the decision it informs — and how to find the one where yours breaks.',
+    // The guide's OWN definition, lifted from its opening section in
+    // 3-design/brochure-build/ — nothing here is drafted. Renders above "What you'll
+    // learn" so the page says what the stage IS before it lists what the guide covers.
+    explainerH: 'What is the nonprofit data lifecycle?',
+    explainer: 'The data lifecycle is the set of stages a nonprofit’s data moves through, from deciding what to collect to the decision the data informs. There are six: Planning, Collecting, Storing, Transforming, Visualising and Acting with Data. Each stage hands its work to the next, so your weakest stage sets the ceiling for every stage after it.',
     learn: [
       'Why your data system is only as strong as its weakest stage',
       'What each of the six stages is actually for, in one page each',
@@ -51,17 +64,30 @@ const RESOURCES = [
     stage: ['Planning'],
     track: 'Data Lifecycle and Data to Decision',
     cover: 'assets/resources/planning-cover.webp',
+    card: 'assets/resources/planning-card.webp',
     file: '/files/resources/planning.pdf',
     pages: 4,
     readTime: '6 min read',
     summary: 'Planning decides what the other five stages have to work with.',
+    // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
+    // exists only so <title> clears Google's ~60-char display limit once the sitewide
+    // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
+    seoTitle: 'Planning your data',
+    // Written for the search snippet, 120-155 chars; `summary` is too short to survive
+    // Google's rewrite threshold on its own. Falls back to `summary` when absent.
+    metaDesc: 'Planning is working out who needs what, before anyone opens a form. A short guide to the five audiences an indicator list has to serve.',
+    // The guide's OWN definition, lifted from its opening section in
+    // 3-design/brochure-build/ — nothing here is drafted. Renders above "What you'll
+    // learn" so the page says what the stage IS before it lists what the guide covers.
+    explainerH: 'What is planning?',
+    explainer: 'Planning is working out who needs what, before anyone opens a form. It is the first stage of the data lifecycle, and it decides what the other five stages have to work with. Every field needs a decision behind it: if you cannot name the decision an indicator informs, it stays off the form.',
     learn: [
       'Why the form only ever grows, and what that costs the people filling it in',
       'The five audiences a single indicator list has to serve, and where they disagree',
       'A thirty-second test for whether a field belongs on the form at all'
     ],
     forWho: 'M&E leads, programme managers and executive directors.',
-    related: ['collecting', 'storing', 'data-maturity']
+    related: ['collecting', 'storing']
   },
 
   {
@@ -72,17 +98,30 @@ const RESOURCES = [
     stage: ['Collecting'],
     track: 'Data Lifecycle and Data to Decision',
     cover: 'assets/resources/collecting-cover.webp',
+    card: 'assets/resources/collecting-card.webp',
     file: '/files/resources/collecting.pdf',
     pages: 4,
     readTime: '6 min read',
     summary: 'Collection quality decides what every later stage inherits.',
+    // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
+    // exists only so <title> clears Google's ~60-char display limit once the sitewide
+    // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
+    seoTitle: 'Collecting data',
+    // Written for the search snippet, 120-155 chars; `summary` is too short to survive
+    // Google's rewrite threshold on its own. Falls back to `summary` when absent.
+    metaDesc: 'Collecting is getting information out of the field and into a tool the next stage can use. A short guide to stopping errors at the form.',
+    // The guide's OWN definition, lifted from its opening section in
+    // 3-design/brochure-build/ — nothing here is drafted. Renders above "What you'll
+    // learn" so the page says what the stage IS before it lists what the guide covers.
+    explainerH: 'What is collecting?',
+    explainer: 'Collecting is getting information out of the field and into a tool, in a shape the next stage can use. It is the second stage of the data lifecycle, and its quality decides what every later stage inherits. A validation rule set once at the form saves a cleaning step repeated every month.',
     learn: [
       'Four questions worth asking before the form is built',
       'Why more answer options can make your data worse',
       'How one question about your field conditions decides which tool you need'
     ],
     forWho: 'M&E leads, programme managers and field team leads.',
-    related: ['planning', 'storing', 'data-maturity']
+    related: ['planning', 'storing']
   },
 
   {
@@ -93,107 +132,79 @@ const RESOURCES = [
     stage: ['Storing'],
     track: 'Data Lifecycle and Data to Decision',
     cover: 'assets/resources/storing-cover.webp',
+    card: 'assets/resources/storing-card.webp',
     file: '/files/resources/storing.pdf',
     pages: 4,
     readTime: '6 min read',
     summary: 'Storage is an access problem before it is a capacity problem.',
+    // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
+    // exists only so <title> clears Google's ~60-char display limit once the sitewide
+    // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
+    seoTitle: 'Storing data',
+    // Written for the search snippet, 120-155 chars; `summary` is too short to survive
+    // Google's rewrite threshold on its own. Falls back to `summary` when absent.
+    metaDesc: 'Storing brings every source into one place, so there is one current version and one agreed meaning for each column. A guide to access and ownership.',
+    // The guide's OWN definition, lifted from its opening section in
+    // 3-design/brochure-build/ — nothing here is drafted. Renders above "What you'll
+    // learn" so the page says what the stage IS before it lists what the guide covers.
+    explainerH: 'What is storing?',
+    explainer: 'Storing brings every source into one place, so there is one current version and one agreed meaning for each column. It is the third stage of the data lifecycle. Most storage problems begin with access: who can open it, what does it mean, and is it current?',
     learn: [
       'Why "what is the latest data?" sounds like one question and is three',
       'What a warehouse is, in plain words, and when ten sheets on a drive is still fine',
       'Why you keep one version of the raw data and delete the rest'
     ],
     forWho: 'M&E leads, data managers and operations heads.',
-    related: ['planning', 'collecting', 'data-maturity']
+    related: ['planning', 'collecting']
   },
 
-  // ⚑ DRAFT CONTENT, flagged in the UI. The brief is explicit: build the assessment template
-  // with the Data Maturity Self Assessment as placeholder content; the real questions arrive in
-  // December. `draft: true` prints the notice on the page and keeps the card marked, so nobody
-  // mistakes these ten questions for the vetted set. Replacing them is an edit to `questions`
-  // and `bands` below and a deletion of this flag.
+  // Added 27 Nov 2026 with the rebuilt library set. Title, summary and the `learn` bullets are
+  // the guide's own words, taken from its cover and section headings in
+  // 3-design/brochure-build/choosing-tools.html, per the copy provenance rule above. The one
+  // line drafted rather than lifted is `forWho` — flagged to Stuti for approval.
   {
-    slug: 'data-maturity',
-    title: 'Data Maturity Self Assessment',
-    shelf: 'quiz',
-    format: 'Self assessment',
-    stage: ['Planning', 'Collecting', 'Storing'],
+    slug: 'choosing-tools',
+    title: 'Choosing the right data tool',
+    shelf: 'ebook',
+    format: 'Brochure',
+    stage: ['Storing', 'Transforming', 'Visualising'],
     track: 'Data Lifecycle and Data to Decision',
-    cover: 'assets/resources/data-lifecycle-cover.webp',
-    questionCount: 10,
-    readTime: '5 min',
-    draft: true,
-    summary: 'Ten questions on how your organisation plans, collects and stores its data.',
+    cover: 'assets/resources/choosing-tools-cover.webp',
+    card: 'assets/resources/choosing-tools-card.webp',
+    file: '/files/resources/choosing-tools.pdf',
+    pages: 6,
+    readTime: '8 min read',
+    summary: 'Move up a level when your current setup costs more time than it saves.',
+    // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
+    // exists only so <title> clears Google's ~60-char display limit once the sitewide
+    // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
+    seoTitle: 'Choosing a data tool',
+    // Written for the search snippet, 120-155 chars; `summary` is too short to survive
+    // Google's rewrite threshold on its own. Falls back to `summary` when absent.
+    metaDesc: 'Most stages of the data lifecycle can be run at three levels. A short guide to which level you need, and when the one you are on costs more than it saves.',
+    // The guide's OWN definition, lifted from its opening section in
+    // 3-design/brochure-build/ — nothing here is drafted. Renders above "What you'll
+    // learn" so the page says what the stage IS before it lists what the guide covers.
+    explainerH: 'What are the three levels?',
+    explainer: 'Most stages of the data lifecycle can be run at three levels. Level 1 works with the tools most teams already have, usually Google Forms and Sheets. Level 2 adds structure: a database, scripts, a dashboard tool. Move up a level when your current setup costs more time than it saves.',
     learn: [
-      'Where your data practice sits today across planning, collecting and storing',
-      'The gaps worth closing first, with one recommendation for each',
-      'Which guide to read next for the stage where your data breaks'
+      'One question decides the kind of tool you need',
+      'Move beyond spreadsheets when the same manual work recurs',
+      'Move up a level when preparing the report takes longer than discussing it'
     ],
-    forWho: 'M&E leads, data managers and executive directors.',
-    related: ['data-lifecycle', 'planning', 'storing'],
-
-    // Each option carries a score 0–3. The band is decided by the percentage of the maximum,
-    // so adding or removing a question needs no change to the bands below.
-    questions: [
-      { q: 'How do you decide what to put on a data collection form?',
-        a: ['Fields get added when someone asks for them', 'We review the form once a year',
-            'Each field maps to a report we produce', 'Each field maps to a decision someone makes'] },
-      { q: 'Can you name the decision each indicator informs?',
-        a: ['Not for most of them', 'For the headline indicators only',
-            'For most of them', 'For all of them, and we remove the ones we cannot'] },
-      { q: 'How do you check data quality before a report goes out?',
-        a: ["We don't, yet", 'Someone eyeballs it', 'A checklist each time', 'Automated checks in the pipeline'] },
-      { q: 'Where do validation rules live?',
-        a: ['Nowhere; we fix errors later', 'In a cleaning step we repeat each month',
-            'In some of the forms', 'In the form itself, at the point of entry'] },
-      { q: 'How many places does programme data live?',
-        a: ['More than we can count', 'One per programme, roughly', 'A handful, and we know which', 'One place'] },
-      { q: 'If someone asks for the latest data, how long does it take?',
-        a: ['Days, and we have to ask around', 'Hours', 'Minutes, from a file we trust', 'It is already on a dashboard'] },
-      { q: 'Who owns each dataset?',
-        a: ['Nobody in particular', 'Whoever built it', 'Named per programme', 'Named, documented and known to the team'] },
-      { q: 'How often does your reporting data refresh?',
-        a: ['When someone rebuilds it by hand', 'Monthly', 'Weekly', 'Daily or faster, on its own'] },
-      { q: 'Who can look at the numbers without asking someone first?',
-        a: ['Only the person who prepares them', 'Leadership', 'Leadership and programme managers', 'Every team, through a view that suits them'] },
-      { q: 'What happens to a number that looks wrong on a dashboard?',
-        a: ['It usually goes unnoticed', 'Someone mentions it eventually',
-            'We trace it back when we have time', 'It is flagged and sent back to whoever entered it'] }
-    ],
-
-    // Bands are inclusive lower bounds on the percentage score.
-    bands: [
-      { min: 0,  label: 'Starting out',
-        text: 'Your data is doing less work than it could. Start with Planning: deciding what to measure costs nothing and sets the shape of everything after it.' },
-      { min: 35, label: 'Building',
-        text: 'The basics are in place and the strain is in the middle of the lifecycle. Collecting and Storing are where the repeated effort usually hides.' },
-      { min: 60, label: 'Established',
-        text: 'Your data holds up. The gains now come from shortening the distance between a number changing and someone acting on it.' },
-      { min: 85, label: 'Advanced',
-        text: 'You run a strong practice. The next step is usually breadth — bringing the programmes still outside the system into it.' }
-    ],
-
-    // One recommendation per gap, chosen by which question was answered weakly.
-    gaps: [
-      { q: 0, text: 'Tie every field on your form to a decision someone makes.', read: 'planning' },
-      { q: 1, text: 'List your indicators and strike the ones with no decision behind them.', read: 'planning' },
-      { q: 2, text: 'Write down the checks you do by eye, then move them into the form.', read: 'collecting' },
-      { q: 3, text: 'Set validation at the point of entry instead of cleaning it monthly.', read: 'collecting' },
-      { q: 4, text: 'Bring your sources into one place with one current version.', read: 'storing' },
-      { q: 5, text: 'Agree where the current version lives, and say so in writing.', read: 'storing' },
-      { q: 6, text: 'Name an owner for each dataset and write it down.', read: 'storing' },
-      { q: 7, text: 'Automate the refresh so nobody rebuilds a report by hand.', read: 'storing' },
-      { q: 8, text: 'Give each team a view of the data it actually needs.', read: 'data-lifecycle' },
-      { q: 9, text: 'Route questionable values back to whoever entered them.', read: 'collecting' }
-    ]
-  }
+    forWho: 'M&E leads, data managers and programme managers.',
+    related: ['storing', 'collecting']
+  },
 ];
 
 // ---- Derived helpers. The library's chips and the generator both read these, so the set of
 // stages and shelves can never drift from the data. ----------------------------------------
+// Kept as the data's own vocabulary even though the library no longer renders a filter row:
+// gen-resources.mjs and the breadcrumb still read `shelf`, and a future second shelf is one
+// entry here rather than a reinstated component.
 const RESOURCE_SHELVES = [
   { id: 'all',   label: 'All' },
-  { id: 'ebook', label: 'Ebooks' },
-  { id: 'quiz',  label: 'Quizzes' }
+  { id: 'ebook', label: 'Ebooks' }
 ];
 
 // Lifecycle order is the lifecycle's own, never alphabetical: the stages are a sequence and
@@ -215,8 +226,12 @@ function resourceStagesInUse() {
 // the sitewide "{Page} — Dalgo | Data Insights for Nonprofits" pattern; the description is
 // capped at the 158 chars scripts/seo-meta.mjs enforces everywhere else.
 function resourceMeta(r) {
-  const title = r.title + ' — Dalgo | Data Insights for Nonprofits';
-  let desc = r.summary || '';
+  // seoTitle / metaDesc are the search-result strings; title / summary are what the PAGE shows.
+  // They were one and the same until 27 Nov 2026, which is why every <title> ran 69-90 chars
+  // (Google truncates near 60) and every description 59-83 (Google rewrites under ~120). Both
+  // fall back to the visible copy, so an entry without them behaves exactly as before.
+  const title = (r.seoTitle || r.title) + ' — Dalgo | Data Insights for Nonprofits';
+  let desc = r.metaDesc || r.summary || '';
   if (desc.length > 158) desc = desc.slice(0, 155).replace(/\s+\S*$/, '') + '…';
   return { title: title, desc: desc };
 }

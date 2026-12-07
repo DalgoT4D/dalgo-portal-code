@@ -38,7 +38,7 @@ const Nav = () => {
   // 'resources' covers both the library and every /resources/<slug> page, which stamps
   // window.__currentPage='resources'. Without it no nav item highlighted anywhere in the
   // hub, so a visitor three pages deep had no sense of place.
-  const resourcesActive = is('community') || is('faq') || is('resources') || is('events');
+  const resourcesActive = is('community') || is('faq') || is('resources') || is('events') || is('videos');
   // BM-337 (resolved 30 Jul): nav label renamed "Case Studies", href stays case-studies.html
   // BM-335/346 (resolved 30 Jul): About moved out of Resources into footer-only; Learn + FAQ stay under Resources
   // Primary nav CTA: the free trial once there is a real trial URL, otherwise consultation.
@@ -55,10 +55,11 @@ const Nav = () => {
   // made both of those look like the same kind of thing.
   const resourceGroups = [
     {
-      label: 'Upcoming events',
+      // ONE promoted link, no group label: it is the only thing in this group and a heading
+      // over a single item is furniture.
+      lead: true,
       links: [
-        { href: '/events', label: 'Events', desc: 'Masterclasses and city meetups, plus recordings' },
-        { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network' },
+        { href: '/events', label: 'Upcoming events', desc: 'Masterclasses and in-person meetups' },
       ],
     },
     {
@@ -67,10 +68,12 @@ const Nav = () => {
         // The hub leads this column: it is the only place on the site a visitor can take
         // something away, and it is the hub's main route in (Stuti, 16 Nov).
         { href: '/resources', label: 'Guides & assessments', desc: 'Free downloads and self assessments' },
+        { href: '/videos', label: 'Videos', desc: 'Webinars, tutorials and partner stories' },
         { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },
         // BM-392: product documentation belongs in Resources. External, so it opens in a new
         // tab — docs live on their own subdomain and we don't want to drop people out of the site.
         { href: 'https://docs.dalgo.org/intro', label: 'Documentation', desc: 'Setup guides and reference for using Dalgo', ext: true },
+        { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network' },
       ],
     },
   ];
@@ -159,9 +162,9 @@ const Nav = () => {
                   if (e.key === 'ArrowDown') { e.preventDefault(); (links[at + 1] || links[0]).focus(); }
                   else if (e.key === 'ArrowUp') { e.preventDefault(); (links[at - 1] || links[links.length - 1]).focus(); }
                 }}>
-                {resourceGroups.map((g) => (
-                  <div className="nav-dd-col" key={g.label}>
-                    <div className="nav-dd-col-label" aria-hidden="true">{g.label}</div>
+                {resourceGroups.map((g, gi) => (
+                  <div className={'nav-dd-col' + (g.lead ? ' is-lead' : '')} key={g.label || 'lead-' + gi}>
+                    {g.label && <div className="nav-dd-col-label" aria-hidden="true">{g.label}</div>}
                     {g.links.map((l) => (
                       <a key={l.href} href={l.href} role="menuitem" className="nav-dd-item"
                          target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>
@@ -210,9 +213,9 @@ const Nav = () => {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
           </button>
           <div className="nav-m-sub" id="nav-m-resources" hidden={!resOpen}>
-            {resourceGroups.map((g) => (
-              <React.Fragment key={g.label}>
-                <span className="nav-m-sub-label" aria-hidden="true">{g.label}</span>
+            {resourceGroups.map((g, gi) => (
+              <React.Fragment key={g.label || 'lead-' + gi}>
+                {g.label && <span className="nav-m-sub-label" aria-hidden="true">{g.label}</span>}
                 {g.links.map((l) => (
                   <a key={l.href} href={l.href} onClick={closeMenu}
                      target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>{l.label}</a>

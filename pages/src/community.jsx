@@ -1,11 +1,10 @@
-// The Education Hub band was removed from this page on 3 Dec 2026, together with the
-// Resource Library entries in the nav and the footer. The whole section goes, not just its
-// button: a heading reading "Take the guides with you" above a dead end is worse than no
-// band at all. CommunityLibraryBand is still defined in components/PageCommunity.jsx, so
-// putting <CommunityLibraryBand /> back below restores it.
+// The recordings band moved to /videos on 7 Dec 2026, with the Education Hub band removed
+// on 3 Dec. What is left is what the page is actually for: the people, the newsletters they
+// get and the blogs the team writes. CommunityVideos is still defined in
+// components/PageCommunity.jsx if it is ever needed here again.
 const App = () => (
   <React.Fragment>
-    <Nav /><main><CommunityHero /><CommunityVideos /><CommunityNewsletters /><CommunityBlogs /><CommunityWhatsApp /></main><FooterV2 />
+    <Nav /><main><CommunityHero /><CommunityNewsletters /><CommunityBlogs /><CommunityWhatsApp /></main><FooterV2 /><EventPopup />
   </React.Fragment>
 );
 ReactDOM.createRoot(document.getElementById("app")).render(<App />);

@@ -5,7 +5,6 @@
 // other page (10 Aug 2026).
 const CommunityHero = () => (
   <SiteHero
-    id="events"
     eyebrow="Community"
     headline={<>Join Dalgo's <span className="cvh-hl">Data Community</span></>}
     body="A place for nonprofits, funders, researchers, and data practitioners to work out how data and AI can do more for social impact."
@@ -15,7 +14,7 @@ const CommunityHero = () => (
         Join WhatsApp Community
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
-      <a className="cmh-btn cmh-btn-ghost" href="#past-videos">Browse Recordings</a>
+      <a className="cmh-btn cmh-btn-ghost" href="/videos">Browse Recordings</a>
     </>}
   />
 );
@@ -38,7 +37,7 @@ const CommunityNewsletters = () => {
     },
   ];
   return (
-    <section className="pg-section alt cmh-section" id="newsletters">
+    <section className="pg-section alt cmh-section cmh-section-first" id="newsletters">
       <div className="container">
         <div className="cmh-head section-head-center">
           <div className="pg-eyebrow">Newsletters</div>

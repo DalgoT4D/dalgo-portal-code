@@ -1,25 +1,16 @@
-// The hub's front door at /resources — now "Guides & assessments".
+// The resource library at /resources — the Education Hub's front door.
 //
-// RESTRUCTURED Dec 2026 against the team's November decision. The page used to be ONE mixed
-// grid behind a chip row that ran "All · Ebooks · Quizzes · Planning · Collecting · …" — nine
-// controls, two of which (Ebooks, Quizzes) answered "what kind of thing is this?" while the
-// other seven answered "what is it about?". Two different questions in one row of identical
-// pills, which is why nothing on the page told a visitor where to start.
+// Structure is the brief's wireframe, in order: hero with a search field, filter chips, one
+// featured resource, the card grid, newsletter band. Nothing here invents a layout: the hero
+// is SiteHero, the cards are the system's .si-card plate, and the band reuses .final-cta's
+// shape. Where a named component existed it is used.
 //
-// Now the two questions are answered by two different parts of the page:
-//   WHAT KIND  → sections. Guides on white, Assessments on the tint below them. A guide is
-//                something you download and read; an assessment is something you answer and
-//                get a result from. They are not the same object and no longer share a grid.
-//   WHAT ABOUT → the chips, which now filter the guides ONLY and carry nothing but lifecycle
-//                stages. One row, one question.
-//
-// Live sessions have left this page for /events, which is the other half of the same
-// decision: Resources now means what you can take away, Events means what you can come to.
-//
-// FILTERING IS CLIENT-SIDE and intentionally dumb: the whole shelf is a handful of entries,
-// so it filters an array in memory rather than reaching for a route or a request.
+// FILTERING IS CLIENT-SIDE and intentionally dumb: the whole library is a handful of entries,
+// so it filters an array in memory rather than reaching for a route or a request. Search
+// matches title, summary and format, because a visitor typing "template" or "quiz" means the
+// format, and one typing "storing" means the stage.
 
-// ---- Guide card -----------------------------------------------------------------------
+// ---- Card -----------------------------------------------------------------------------
 // The cover is shown AS IT IS, never cropped: the brochure covers already follow the Dalgo
 // Lead Magnet Design System and the brief says not to restyle them. They are A4 portrait, so
 // the thumb holds the portrait ratio and sits the cover on the tint rather than cover-cropping
@@ -32,35 +23,11 @@ const ResourceCard = ({ r }) => (
     <span className="rsl-body">
       <span className="rsl-tags">
         <span className="rsl-tag">{r.format}</span>
-        {r.draft && <span className="rsl-tag rsl-tag-draft">Draft</span>}
+        {r.draft && <span className="rsl-tag rsl-tag-draft">Coming soon</span>}
       </span>
-      <span className="rsl-title">{r.title}</span>
+      <h3 className="rsl-title">{r.title}</h3>
       <span className="rsl-sum">{r.summary}</span>
       <span className="rsl-meta">{window.resourceMetaLine(r)}</span>
-    </span>
-  </a>
-);
-
-// ---- Assessment card --------------------------------------------------------------------
-// Deliberately NOT the guide plate. An assessment has no cover to show and nothing to
-// download; what a visitor needs to know is how long it takes and what comes back. So the
-// card leads with the title, carries the two facts, and ends in a verb.
-const AssessmentCard = ({ r }) => (
-  <a className="si-card rsa-card" href={'/resources/' + r.slug} data-cta-location="assessment_card">
-    <span className="rsa-ico" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4" /><rect x="3" y="4" width="18" height="17" rx="2.5" /><path d="M8 2v4M16 2v4" /></svg>
-    </span>
-    <span className="rsa-body">
-      <span className="rsl-tags">
-        <span className="rsl-tag">{r.format}</span>
-        {r.draft && <span className="rsl-tag rsl-tag-draft">Draft</span>}
-      </span>
-      <span className="rsa-title">{r.title}</span>
-      <span className="rsa-sum">{r.summary}</span>
-      <span className="rsa-meta">{window.resourceMetaLine(r)}</span>
-      <span className="si-readmore">Start the assessment
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-      </span>
     </span>
   </a>
 );
@@ -75,7 +42,7 @@ const FeaturedResource = ({ r }) => (
     </span>
     <span className="rsl-feat-body">
       <span className="rsl-feat-kicker">Featured</span>
-      <span className="rsl-feat-title">{r.title}</span>
+      <h3 className="rsl-feat-title">{r.title}</h3>
       <span className="rsl-feat-sum">{r.summary}</span>
       <span className="rsl-feat-meta">{window.resourceMetaLine(r)}</span>
       <span className="si-readmore">Get the guide
@@ -86,36 +53,23 @@ const FeaturedResource = ({ r }) => (
 );
 
 // ---- Library --------------------------------------------------------------------------
+// NO FILTER ROW. It went from nine chips to three and now to none: with one shelf and four
+// guides there is nothing to filter, and a control that only ever returns the same list is
+// furniture. The data keeps its `shelf` vocabulary (RESOURCE_SHELVES, LIFECYCLE_STAGES,
+// resourceStagesInUse) so a filter can come back when there is a second shelf to choose.
 const ResourceLibrary = () => {
   const all = window.RESOURCES || [];
-  const [chip, setChip] = React.useState('all');
+  const featured = all.find(function (r) { return r.featured; });
 
-  const guides = all.filter(function (r) { return r.shelf !== 'quiz'; });
-  const quizzes = all.filter(function (r) { return r.shelf === 'quiz'; });
-  const featured = guides.find(function (r) { return r.featured; });
-
-  // Chips carry lifecycle stages only now — the shelf chips were doing the job the two
-  // sections do. 'All' plus the stages actually present in the guides.
-  const stages = window.LIFECYCLE_STAGES.filter(function (s) {
-    return guides.some(function (r) { return (r.stage || []).indexOf(s) > -1; });
-  });
-  const chips = [{ id: 'all', label: 'All guides' }].concat(stages.map(function (s) { return { id: s, label: s }; }));
-
-  const matches = guides.filter(function (r) {
-    return chip === 'all' || (r.stage || []).indexOf(chip) > -1;
-  });
-
-  // The featured card repeats the first grid card when no filter is on, so it is pulled out
-  // of the grid in that one case rather than printed twice.
-  const unfiltered = chip === 'all';
-  const grid = unfiltered && featured ? matches.filter(function (r) { return r.slug !== featured.slug; }) : matches;
+  // The featured entry is pulled out of the grid rather than printed twice.
+  const grid = featured ? all.filter(function (r) { return r.slug !== featured.slug; }) : all;
 
   return (
     <React.Fragment>
       <SiteHero
-        eyebrow="Guides & assessments"
+        eyebrow="Resource library"
         headline={<>Practical data guides for <span className="cvh-hl">nonprofits</span></>}
-        body="Short, plain guides and self assessments on planning, collecting and using programme data. Free to download."
+        body="For M&E and programme teams with no data team behind them. Each guide is one short read on a decision worth getting right."
         /* Authored at 1440x960 with the mint ground baked in, which is what kind:'illustration'
            expects — the frame then adds no background of its own. The subject is the six
            lifecycle stages resolving into one guide, so the hero and the brochure covers in the
@@ -125,59 +79,20 @@ const ResourceLibrary = () => {
                  kind: 'illustration' }}
       />
 
-      {/* ---- Guides ---- */}
-      <section className="pg-section rsl-section" id="guides">
+      <section className="pg-section rsl-section">
         <div className="container">
-          <div className="pg-section-head left">
-            <div className="pg-eyebrow">Guides</div>
-            <h2 className="section-title">Read one, <span className="hl-underline">fix one thing</span></h2>
-          </div>
-
-          {unfiltered && featured && <FeaturedResource r={featured} />}
-
-          <div className="rsl-chips" role="group" aria-label="Filter guides by lifecycle stage">
-            {chips.map(function (c) {
-              const on = chip === c.id;
-              return (
-                <button key={c.id} type="button"
-                        className={'rsl-chip' + (on ? ' is-on' : '')}
-                        aria-pressed={on}
-                        onClick={function () { setChip(c.id); }}>{c.label}</button>
-              );
-            })}
-          </div>
+          {featured && <FeaturedResource r={featured} />}
 
           {grid.length > 0 ? (
             <div className="si-grid rsl-grid">
               {grid.map(function (r) { return <ResourceCard key={r.slug} r={r} />; })}
             </div>
           ) : (
-            <p className="rsl-empty">Nothing matches that stage yet. Try another, or clear the filter.</p>
+            <p className="rsl-empty">No guides to show yet.</p>
           )}
+
         </div>
       </section>
-
-      {/* ---- Assessments ---- */}
-      {quizzes.length > 0 && (
-        <section className="pg-section alt rsa-section" id="assessments">
-          <div className="container">
-            <div className="pg-section-head left">
-              <div className="pg-eyebrow">Assessments</div>
-              <h2 className="section-title">Find out where <span className="hl-underline">you stand</span></h2>
-            </div>
-            <div className="si-grid rsa-grid">
-              {quizzes.map(function (r) { return <AssessmentCard key={r.slug} r={r} />; })}
-            </div>
-
-            {/* Back to the live side of the hub, which now has its own page. One line rather
-                than a second band: the newsletter band below is the hub's primary call to
-                action and two bands competing at the foot of the page would blunt it. */}
-            <p className="rsl-live">
-              Prefer a live session? <a href="/events">Browse upcoming masterclasses and meetups</a>.
-            </p>
-          </div>
-        </section>
-      )}
 
       <NewsletterBand />
     </React.Fragment>
@@ -218,7 +133,6 @@ const NewsletterBand = () => {
 };
 
 window.ResourceCard = ResourceCard;
-window.AssessmentCard = AssessmentCard;
 window.FeaturedResource = FeaturedResource;
 window.ResourceLibrary = ResourceLibrary;
 window.NewsletterBand = NewsletterBand;

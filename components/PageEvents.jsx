@@ -5,9 +5,17 @@
 // in EventsData.jsx and has not finished yet; nothing is hand-promoted and nothing has to
 // be hand-retired, which is what left the old bar advertising dates that had passed.
 //
-// ⚑ DRAFT COPY. The hero headline and body, the section heads and the closing band are my
-// drafting and need Stuti's sign-off before this ships. Every event's own title, date,
-// place, blurb and limits are the event's own words from Luma, not written copy.
+// TWO SECTIONS, ONE CARD. Online and In-Person Meetups is Databricks' own split (its /events
+// filter leads on In-Person Event and Virtual Event), and with the sections doing the
+// ranking there is no case for a second card shape. It had a large lead card and a smaller
+// row card for the same object, which is a real part of why the page read as stitched.
+//
+// PAST RECORDINGS ARE NOT HERE. They live at /videos. This page is strictly what is ahead,
+// which is what its name promises.
+//
+// ⚑ DRAFT COPY awaiting Stuti: the hero, the two section heads, the monthly-cadence line
+// under Online, and the closing band. Every event's own title, date, place, blurb and
+// limits are the event's own words from Luma.
 
 // ---- icons -------------------------------------------------------------------------------
 // Drawn, 2px stroke, matching the sheet's other inline icons. Not emoji: an emoji renders in
@@ -22,76 +30,55 @@ const EvIcon = ({ name }) => (
 
 // A registration state the visitor can act on gets a button; one they cannot gets a plain
 // line. A disabled-looking button that still navigates is the worse of the two.
-const EventCta = ({ e, big }) => {
+const EventCta = ({ e }) => {
   const cta = window.eventCta(e);
   if (cta.disabled) return <span className="evp-closed">{cta.label}</span>;
   return (
-    <a className={'cmh-btn ' + (big ? 'cmh-btn-primary' : 'cmh-btn-ghost')}
-       href={window.withUtm(e.href, big ? 'events_lead' : 'events_card')}
-       target="_blank" rel="noopener" data-cta-location={big ? 'events_lead' : 'events_card'}>
+    <a className="cmh-btn cmh-btn-primary"
+       href={window.withUtm(e.href, 'events_card')}
+       target="_blank" rel="noopener" data-cta-location="events_card">
       {cta.label}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
     </a>
   );
 };
 
-// ---- the lead event ------------------------------------------------------------------------
-// One event gets the large slot. The eye should land on its TITLE first, so the title is the
-// only thing at the card tier — the kind, the date and the place are all a step below it.
-const LeadEvent = ({ e }) => {
-  return (
-    <div className="evp-lead">
-      {/* NO date badge over the artwork. Dalgo's event artwork prints the date itself —
-          both current covers do — and the facts row below carries it a third time. A
-          calendar leaf here put the same date on screen three times in one card, which is
-          the furniture problem the resource cards were pulled up on. */}
-      <div className="evp-lead-art">
-        <img src={e.img} alt={e.alt} width="900" height="900" loading="eager" decoding="async" />
-      </div>
-      <div className="evp-lead-body">
-        <div className="evp-tags">
-          <span className="evp-tag">{e.kind}</span>
-          <span className="evp-tag evp-tag-mode">{e.online ? 'Online' : 'In person'}</span>
-        </div>
-        <h3 className="evp-lead-title">{e.title}</h3>
-        <p className="evp-lead-blurb">{e.blurb}</p>
-        <dl className="evp-facts">
-          <div><dt><EvIcon name="cal" /><span className="x-sr-only">Date</span></dt><dd>{window.eventDateLine(e)}</dd></div>
-          <div><dt><EvIcon name="time" /><span className="x-sr-only">Time</span></dt><dd>{window.eventTimeLine(e)}</dd></div>
-          <div><dt><EvIcon name="pin" /><span className="x-sr-only">Place</span></dt><dd>{e.where}</dd></div>
-        </dl>
-        <div className="evp-lead-act">
-          <EventCta e={e} big />
-          {e.applyBy && <p className="evp-note">Applications close {e.applyBy}. Ten organisations only.</p>}
-        </div>
-      </div>
+// ONE event card. A full-width row rather than a tile: with one to three events in a section
+// this reads as a schedule, which is what it is, and nothing changes shape as the list grows.
+// NO date badge over the artwork — Dalgo's event covers print the date themselves and the
+// facts row carries it again, so a badge put the same date on screen three times.
+const EventRow = ({ e }) => (
+  <div className="evp-card">
+    <div className="evp-card-art">
+      <img src={e.img} alt={e.alt} width="900" height="900" loading="lazy" decoding="async" />
     </div>
-  );
-};
-
-// ---- one of the rest -----------------------------------------------------------------------
-// A row, not a tall card: the artwork is square, and three square covers in a row would put
-// 370px of picture above every title.
-const EventCard = ({ e }) => {
-  return (
-    <div className="si-card evp-card">
-      <div className="evp-card-art">
-        <img src={e.img} alt={e.alt} width="900" height="900" loading="lazy" decoding="async" />
+    <div className="evp-card-body">
+      <div className="evp-tags">
+        <span className="evp-tag">{e.kind}</span>
+        {e.applyBy && <span className="evp-tag evp-tag-mode">Applications close {e.applyBy}</span>}
       </div>
-      <div className="evp-card-body">
-        <div className="evp-tags">
-          <span className="evp-tag">{e.kind}</span>
-          <span className="evp-tag evp-tag-mode">{e.online ? 'Online' : 'In person'}</span>
-        </div>
-        <h3 className="evp-card-title">{e.title}</h3>
-        <p className="evp-card-meta">{window.eventDateLine(e)} &middot; {e.where}</p>
-        <div className="evp-card-act"><EventCta e={e} /></div>
-      </div>
+      <h3 className="evp-card-title">{e.title}</h3>
+      <p className="evp-card-blurb">{e.blurb}</p>
+      <dl className="evp-facts">
+        <div><dt><EvIcon name="cal" /><span className="x-sr-only">Date</span></dt><dd>{window.eventDateLine(e)}</dd></div>
+        <div><dt><EvIcon name="time" /><span className="x-sr-only">Time</span></dt><dd>{window.eventTimeLine(e)}</dd></div>
+        <div><dt><EvIcon name="pin" /><span className="x-sr-only">Place</span></dt><dd>{e.where}</dd></div>
+      </dl>
+      <div className="evp-card-act"><EventCta e={e} /></div>
     </div>
-  );
-};
+  </div>
+);
 
-// ---- the page ------------------------------------------------------------------------------
+// A section with no event in it is the normal state between sessions, so it says what the
+// cadence is and offers the calendar rather than showing a hole.
+const EventList = ({ events, empty }) => (
+  events.length > 0
+    ? <div className="evp-list">{events.map(function (e) { return <EventRow key={e.slug} e={e} />; })}</div>
+    : <p className="evp-empty">
+        {empty} <a href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_empty')} target="_blank" rel="noopener">Follow the calendar</a> and the next one finds you.
+      </p>
+);
+
 const EventsHero = () => (
   <SiteHero
     eyebrow="Events"
@@ -102,67 +89,38 @@ const EventsHero = () => (
         Follow the events calendar
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
       </a>
-      <a className="cmh-btn cmh-btn-ghost" href="#past-sessions">Watch past sessions</a>
+      <a className="cmh-btn cmh-btn-ghost" href="/videos">Watch past sessions</a>
     </>}
   />
 );
 
-const UpcomingEvents = () => {
-  const up = window.upcomingEvents();
-  const lead = window.leadEvent();
-  const rest = up.filter(function (e) { return !lead || e.slug !== lead.slug; });
+const EventsOnline = () => {
+  const up = window.upcomingEvents().filter(function (e) { return e.online; });
   return (
-    <section className="pg-section evp-section" id="upcoming">
+    <section className="pg-section evp-section" id="online">
       <div className="container">
         <div className="pg-section-head left">
-          <div className="pg-eyebrow">Upcoming</div>
-          <h2 className="section-title">What&rsquo;s <span className="hl-underline">coming up</span></h2>
+          <div className="pg-eyebrow">Online</div>
+          <h2 className="section-title">Masterclasses and <span className="hl-underline">webinars</span></h2>
+          <p className="pg-section-sub">A free session most months, run on Zoom with the Dalgo consulting team.</p>
         </div>
-        {lead ? <LeadEvent e={lead} /> : (
-          <p className="evp-empty">
-            Nothing on the calendar this minute. <a href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_empty')} target="_blank" rel="noopener">Follow the calendar</a> and the next one finds you.
-          </p>
-        )}
-        {rest.length > 0 && (
-          <div className="si-grid evp-grid">
-            {rest.map(function (e) { return <EventCard key={e.slug} e={e} />; })}
-          </div>
-        )}
+        <EventList events={up} empty="No online session is scheduled this minute." />
       </div>
     </section>
   );
 };
 
-// Past sessions. Reuses the .res-card-video plate the community page already uses, so a
-// recording looks the same wherever it appears.
-const PastSessions = () => {
-  const videos = window.EVENT_RECORDINGS || [];
+const EventsInPerson = () => {
+  const up = window.upcomingEvents().filter(function (e) { return !e.online; });
   return (
-    <section className="pg-section alt evp-section" id="past-sessions">
+    <section className="pg-section alt evp-section" id="in-person">
       <div className="container">
         <div className="pg-section-head left">
-          <div className="pg-eyebrow">Recordings</div>
-          <h2 className="section-title">Missed one? <span className="hl-underline">Watch it back</span></h2>
+          <div className="pg-eyebrow">In-Person Meetups</div>
+          <h2 className="section-title">A full day in <span className="hl-underline">your city</span></h2>
+          <p className="pg-section-sub">Data Decoded brings the consulting team to one city at a time, for a small room of organisations.</p>
         </div>
-        <div className="res-grid">
-          {videos.map((v) => (
-            <a key={v.id} className="res-card res-card-video" href={`https://www.youtube.com/watch?v=${v.id}&list=PLiBzunQ0ociM0qDfAYJ4Slx1boV03fovU`} target="_blank" rel="noopener">
-              <span className="res-thumb">
-                <img src={v.img} alt="" loading="lazy" decoding="async" width="1280" height="720" />
-                <span className="res-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
-              </span>
-              <span className="res-kind">Webinar</span>
-              <h3>{v.title}</h3>
-              <span className="res-link">Watch on YouTube &rarr;</span>
-            </a>
-          ))}
-        </div>
-        <p className="cmh-more">
-          <a className="cmh-btn cmh-btn-ghost" href={window.EVENT_PLAYLIST} target="_blank" rel="noopener">
-            Browse all recordings
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-          </a>
-        </p>
+        <EventList events={up} empty="No meetup is scheduled this minute." />
       </div>
     </section>
   );
@@ -186,6 +144,6 @@ const EventsCTA = () => (
 );
 
 window.EventsHero = EventsHero;
-window.UpcomingEvents = UpcomingEvents;
-window.PastSessions = PastSessions;
+window.EventsOnline = EventsOnline;
+window.EventsInPerson = EventsInPerson;
 window.EventsCTA = EventsCTA;
