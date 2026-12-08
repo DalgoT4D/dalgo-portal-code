@@ -2671,7 +2671,16 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
 .cvh-grid { gap: clamp(40px, 5vw, 64px); }
 @media (min-width: 1025px) {
   .cvh-grid { align-items: stretch; }
-  .cvh-copy { display: flex; flex-direction: column; justify-content: center; }
+  /* flex-start, NOT center (8 Dec 2026). This said `center` from Phase 1, when --hero-h was 0:
+     the copy column's height equalled its content height, so centring inside it was a no-op and
+     nobody noticed. The 456px floor of 7 Dec made it live, and it then pushed the whole copy
+     stack down by half the leftover air — measured at 1440: +49px on /, +54 /pricing, +65
+     /resources, +72 /contact, +3 /consulting. A 69px spread in where the eyebrow and H1 start,
+     which is the first thing the eye lands on, and it contradicts this system's own invariant
+     at the top of the HERO SYSTEM block: "the eyebrow and the frame's top edge share one line
+     (delta 0)". The floor's job is to hold the seam under the band steady, and it still does —
+     the air it creates belongs BELOW the CTA, not split above and below the headline. */
+  .cvh-copy { display: flex; flex-direction: column; justify-content: flex-start; }
   .cvh-visual { align-self: stretch; display: flex; }
   .cvh-figure:not(.cvh-figure-illus):not(.cvh-figure-video) { height: 100%; aspect-ratio: auto; flex: 1; }
   /* The :not() above says illustrations keep their own 3/2 — but .cvh-visual is a flex row,
