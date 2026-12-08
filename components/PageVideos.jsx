@@ -72,8 +72,11 @@ const PlaylistCard = ({ p }) => (
 const VideosHero = () => (
   <SiteHero
     eyebrow="Videos"
-    headline={<>Every session we have run, <span className="cvh-hl">on the record</span></>}
-    body="Webinars with partner organisations, platform tutorials, and nonprofit teams describing their own work."
+    /* Stuti, 8 Dec 2026, verbatim. Replaces "Every session we have run, on the record" on two
+       counts she named: the slogan register, and the absolute claim — the page shows a curated
+       row and three playlists, so "every session" was not true of what is on it. */
+    headline={<>Learn how nonprofits are <span className="cvh-hl">putting data to work</span></>}
+    body="Explore conversations with nonprofit practitioners, expert led webinars and workshops on building better data systems, improving reporting and using data to inform decisions."
     /* The hero of a page about recordings is a recording. Click-to-play, so the page still
        sets no third-party cookie on load and the LCP element stays a local image — the same
        contract the product hero works under. */
@@ -108,9 +111,11 @@ const VideosPlaylists = () => (
     <div className="container">
       <div className="pg-section-head left">
         <div className="pg-eyebrow">Playlists</div>
-        {/* "All of it, sorted" was mine and it is not how Dalgo talks — it is a slogan where a
-            label belongs. Stuti's replacement, verbatim. */}
-        <h2 className="section-title">Browse resources by <span className="hl-underline">playlist</span></h2>
+        {/* Stuti, 8 Dec 2026, verbatim. "All of it, sorted" was mine and read as a slogan;
+            "Browse resources by playlist" was the interim and named the mechanism rather
+            than what a visitor gets from it. */}
+        <h2 className="section-title">Explore by <span className="hl-underline">topic</span></h2>
+        <p className="pg-section-sub">Find insights, practical approaches and experiences from across the social sector.</p>
       </div>
       <div className="si-grid vid-pl-grid">
         {(window.VIDEO_PLAYLISTS || []).map(function (p) { return <PlaylistCard key={p.id} p={p} />; })}

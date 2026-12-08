@@ -2519,9 +2519,17 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   color: var(--pending-ink); background: var(--pending-bg); border: 1px solid var(--pending-border);
 }
 
-/* A section between sessions is the normal state, so the empty line is a sentence with the
-   calendar in it rather than a hole where cards were. */
-.evp-empty { margin: var(--s-7) 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
+/* A section between sessions is the normal state, so it gets a proper block — heading,
+   sentence, button — on the same white card plate the events sit on, rather than a line of
+   grey text where cards were. Sized one step under an event title so an empty column never
+   out-ranks a column that has something in it. */
+.evp-empty {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3);
+  padding: var(--s-6) var(--s-5);
+  background: var(--surface-0); border-radius: var(--r-xl); box-shadow: var(--shadow-card);
+}
+.evp-empty-h { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.evp-empty-p { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink-2); }
 
 /* The two stacks become one below 900: side by side, each column is narrower than the
    card's own copy wants and the facts row breaks onto three lines. Stacked, the explicit

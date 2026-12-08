@@ -72,7 +72,15 @@ const PAGES = {
   // the playlist kinds, because that is what someone searching "Dalgo webinar" is after.
   videos: {
     title: 'Videos — Dalgo | Data Insights for Nonprofits',
-    desc: 'Every Dalgo session on the record — webinars, tutorials, workshops and nonprofit testimonials, grouped into playlists and free to watch.',
+    // Stuti, 8 Dec 2026. Her line in full was 177 chars and the validator caps at 158, which is
+    // where Google truncates — past that the second sentence is cut mid-clause in the result.
+    // Her text, whole, for when she picks the trim herself:
+    //   "Explore Dalgo's collection of webinars, workshops and conversations with nonprofit
+    //    teams. Learn how organisations are solving data challenges and building better data
+    //    practices."
+    // ⛔ UNAPPROVED TRIM: "solving data challenges and" dropped to fit. Both her sentences and
+    // her framing survive; she has the call on which clause goes.
+    desc: 'Explore Dalgo\u2019s collection of webinars, workshops and conversations with nonprofit teams. Learn how organisations are building better data practices.',
   },
   pricing: {
     title: 'Pricing — Dalgo | Data Insights for Nonprofits',

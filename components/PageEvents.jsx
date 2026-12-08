@@ -81,21 +81,29 @@ const EventRow = ({ e }) => (
   </article>
 );
 
-// A section with no event in it is the normal state between sessions, so it says what the
-// cadence is and offers the calendar rather than showing a hole.
-const EventList = ({ events, empty }) => (
+// A section with no event in it is the normal state between sessions, so it offers the
+// calendar rather than showing a hole. One empty state, not a per-column sentence: Stuti's
+// copy (8 Dec 2026, verbatim) reads the same whichever stack is empty, and a heading plus a
+// real button is easier to act on than a link buried in a sentence.
+const EventList = ({ events }) => (
   events.length > 0
     ? <div className="evp-list">{events.map(function (e) { return <EventRow key={e.slug} e={e} />; })}</div>
-    : <p className="evp-empty">
-        {empty} <a href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_empty')} target="_blank" rel="noopener">Follow the calendar</a> and the next one finds you.
-      </p>
+    : <div className="evp-empty">
+        <h3 className="evp-empty-h">More sessions coming soon</h3>
+        <p className="evp-empty-p">Follow our events calendar to discover upcoming workshops, masterclasses and learning opportunities.</p>
+        <a className="cmh-btn cmh-btn-ghost" href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_empty')}
+           target="_blank" rel="noopener" data-cta-location="events_empty">Follow our events calendar</a>
+      </div>
 );
 
 const EventsHero = () => (
   <SiteHero
     eyebrow="Events"
-    headline={<>Bring a real data problem to a <span className="cvh-hl">room of peers</span></>}
-    body="Free online masterclasses and in-person strategy days for nonprofit teams. You leave with one thing to do next."
+    /* Stuti, 8 Dec 2026, verbatim. "Free online masterclasses..." led on price; her standing
+       rule now is that free access is a logistical detail, not a value proposition — the copy
+       says what a team can learn and apply. */
+    headline={<>Build your organisation's <span className="cvh-hl">data capabilities</span></>}
+    body="Explore upcoming masterclasses, workshops and conversations designed to help nonprofit teams strengthen their data practices. Join us online or in person."
     /* A photograph of the people this page describes, per the design system. Cropped to the
        1440x960 the hero frame is authored at, from assets/people-1.jpg — a 6720px original
        that was sitting unused in the repo. Using it keeps /community's own photograph to
@@ -140,16 +148,19 @@ const EventsUpcoming = () => {
         <div className="evp-cols">
           <div className="evp-col-head" id="online">
             <h2 className="evp-col-title">Monthly masterclasses and <span className="hl-underline">webinars</span></h2>
+            {/* Stuti picked this line on 8 Dec 2026, from three proposed. It restores the
+                parity with the in-person column that the removed Zoom line used to carry. */}
+            <p className="evp-col-sub">One session a month, run by the Dalgo consulting team.</p>
           </div>
           <div className="evp-col-body">
-            <EventList events={online} empty="No online session is scheduled this minute." />
+            <EventList events={online} />
           </div>
           <div className="evp-col-head" id="in-person">
             <h2 className="evp-col-title">In-person <span className="hl-underline">meetups</span></h2>
             <p className="evp-col-sub">Data Decoded brings the consulting team to one city at a time, for a small room of organisations.</p>
           </div>
           <div className="evp-col-body">
-            <EventList events={inPerson} empty="No meetup is scheduled this minute." />
+            <EventList events={inPerson} />
           </div>
         </div>
       </div>
@@ -164,9 +175,12 @@ const EventsCTA = () => (
     <div className="container">
       <div className="final-cta-inner">
         <div className="final-cta-eyebrow">Stay in the loop</div>
-        <h2 className="final-cta-h">Hear about the next one <span className="hl-underline">first</span></h2>
+        {/* Stuti, 8 Dec 2026, verbatim. "Hear about the next one first" manufactured scarcity;
+            this band now says what the updates are for. */}
+        <h2 className="final-cta-h">Make time for <span className="hl-underline">learning</span></h2>
+        <p className="final-cta-sub">Get updates on upcoming learning opportunities, expert conversations and practical workshops for nonprofit teams.</p>
         <div className="final-cta-actions">
-          <a className="final-cta-btn" href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_footer')} target="_blank" rel="noopener" data-cta-location="events_footer">Follow the calendar</a>
+          <a className="final-cta-btn" href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_footer')} target="_blank" rel="noopener" data-cta-location="events_footer">Subscribe to event updates</a>
           <a className="final-cta-btn-ghost" href="https://chat.whatsapp.com/GWXbfC0fXKf2RVfKiCaOEy?s=cl&p=i&ilr=4" target="_blank" rel="noopener" data-cta-location="events_footer_wa">Join the WhatsApp community</a>
         </div>
       </div>
