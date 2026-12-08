@@ -12,7 +12,11 @@ const Nurture = () => {
     title: 'Monthly Webinars',
     body: 'Live product sessions and nonprofit data education — learn alongside peers across the sector.',
     cta: 'Register',
-    href: 'https://luma.com/calendar/manage/cal-VTXoLOLr5aY3hfM' },
+    // WAS https://luma.com/calendar/manage/cal-VTXoLOLr5aY3hfM — Luma's ADMIN screen for the
+    // calendar, not a page a visitor can use. Clicking "Register" on the homepage put them on
+    // a sign-in wall for a management console. It is the public calendar, through withUtm so
+    // the click is attributable like every other Luma link (Stuti, 8 Dec 2026).
+    href: window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'community_webinars') },
   { img: 'assets/community-cards/whatsapp-community.webp',
     label: 'Peer network',
     title: 'WhatsApp Community',

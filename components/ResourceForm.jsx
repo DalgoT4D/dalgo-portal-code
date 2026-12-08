@@ -246,7 +246,15 @@ const NativeResourceForm = ({ resource, heading, submitLabel, onDone, quiz }) =>
   const [sent, setSent] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
-  const [started, setStarted] = React.useState(false);
+  // A REF, NOT STATE. The form carries both onInput and onChange, and React synthesises
+  // onChange on a text input from the same input event — so one real keystroke calls
+  // markStart twice in the same batch. With useState the second call still reads the stale
+  // `false`, because setStarted has not flushed yet, and resource_form_start fired TWICE for
+  // every visitor who touched the form (measured 8 Dec 2026). That halves the apparent
+  // form_start -> resource_download rate in GA4. A ref updates synchronously, so the second
+  // call sees true. `started` was never read during render, so nothing needs to re-render
+  // when it flips.
+  const started = React.useRef(false);
   const [lead, setLead] = React.useState(null);
 
   React.useEffect(captureLeadSource, []);
@@ -254,8 +262,8 @@ const NativeResourceForm = ({ resource, heading, submitLabel, onDone, quiz }) =>
   // resource_form_start fires once, on the first keystroke or change — not on render, which
   // would count everyone who merely scrolled past the form.
   const markStart = () => {
-    if (started) return;
-    setStarted(true);
+    if (started.current) return;
+    started.current = true;
     if (window.dalgoTrack) window.dalgoTrack('resource_form_start', { asset_slug: resource.slug, shelf: resource.shelf });
   };
 
