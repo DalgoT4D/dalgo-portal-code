@@ -36,11 +36,17 @@ const HeroFigure = ({ src, alt, kind }) => (
 // The frame takes the POSTER's shape rather than a fixed 3/2 — see .cvh-figure-video in app.css
 // for why. Nothing is cropped and nothing is letterboxed, on either page, whatever ratio a future
 // poster arrives at. Pass w/h with the video so the reserved box matches the real image.
-const HeroVideo = ({ id, poster, title, w, h }) => {
+// `ground` names what the poster is DRAWN ON, which is what decides whether the frame can be
+// extended past the artwork without a seam. 'mint' means the poster is one of the mint-ground
+// illustrations (/product's data-pipeline.webp): its top and bottom edge rows are a single
+// uniform colour each, measured 8 Dec 2026, so the frame can carry those two colours and fill
+// the hero container with no visible join. A YouTube still (/videos) has a mixed edge and gets
+// no such treatment — it keeps its own height on navy.
+const HeroVideo = ({ id, poster, title, w, h, ground }) => {
   const [playing, setPlaying] = React.useState(false);
   return (
     <div className="cvh-visual">
-      <figure className="cvh-figure cvh-figure-video">
+      <figure className={'cvh-figure cvh-figure-video' + (ground === 'mint' ? ' cvh-figure-mint' : '')}>
         {playing ? (
           <div className="cvh-video-inner">
             <iframe
@@ -82,7 +88,7 @@ const SiteHero = ({ eyebrow, headline, body, ctas, help, image, video, children,
           : <div className="cvh-ctas cvh-ctas-reserved" aria-hidden="true"></div>}
         {help && <p className="cvh-help">{help}</p>}
       </div>
-      {video ? <HeroVideo id={video.id} poster={video.poster} title={video.title} w={video.w} h={video.h} />
+      {video ? <HeroVideo id={video.id} poster={video.poster} title={video.title} w={video.w} h={video.h} ground={video.ground} />
         : image ? <HeroFigure src={image.src} alt={image.alt} kind={image.kind} /> : children}
     </div>
   </section>

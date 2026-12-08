@@ -2683,19 +2683,48 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
   .cvh-copy { display: flex; flex-direction: column; justify-content: flex-start; }
   .cvh-visual { align-self: stretch; display: flex; }
   .cvh-figure:not(.cvh-figure-illus):not(.cvh-figure-video) { height: 100%; aspect-ratio: auto; flex: 1; }
-  /* The :not() above says illustrations keep their own 3/2 — but .cvh-visual is a flex row,
-     and a flex item stretches on the cross axis by default, so the figure was pulled to the
-     full 456px band height anyway and its aspect-ratio ignored. Harmless while the band took
-     its content height; once --hero-h put a 456px floor under it (7 Dec 2026) the illustration
-     lost 31% of its WIDTH to object-fit:cover — on /pricing that cut the left-hand chart card
-     clean in half. Centring the item restores the ratio the rule above already asked for.
-     Photos are untouched: cropping a photograph to fill the column is correct and intended. */
-  .cvh-figure-illus { align-self: center; }
-  /* Same reason as the line above, for the same reason it was needed: .cvh-visual is a flex
-     row and a flex item stretches on the cross axis, so the video figure was pulled to the
-     full 456px band whatever its own content measured. Centring it lets the poster set the
-     height, which is the whole point of the ratio-less frame. */
-  .cvh-figure-video { align-self: center; }
+  /* ── Mint-ground artwork fills the hero container (Stuti, 8 Dec 2026) ──────────────────
+     Her report: the hero image on /product is visibly smaller than the one on /consulting.
+     Measured at 1440 — photo heroes (/, /consulting, /events) render 472x456 and fill the
+     column; /product, /pricing and /resources rendered 472x314 and floated centred, 142px
+     short, starting 71px below the eyebrow.
+
+     The 7 Dec fix for that gap was `align-self: center`, because the alternative at the time
+     was object-fit:cover scaling the artwork up until 31% of its WIDTH was cropped — on
+     /pricing that cut the left-hand chart card clean in half. Centring avoided the crop by
+     giving up on the container.
+
+     There is a third option, and it is the one here, because these assets allow it: sampling
+     the full top and bottom edge rows of all three returns exactly ONE colour per edge
+     (#B7EAE0 / #E7FBEF — see --illus-ground-* in tokens.css). So the frame fills the
+     container, the artwork sits inside it uncropped at `contain`, and the frame paints the
+     two colours the artwork itself ends on. The join is invisible: the picture does not stop,
+     the ground carries on. The hard stop at 50% is what keeps each band its own flat colour
+     rather than a gradient running at a different rate from the artwork's.
+
+     Frame size now matches the photo heroes and the top edge is back on the eyebrow's line,
+     which is this system's stated invariant. The ARTWORK is still 472x314 — a 3:2 asset
+     cannot fill a 472x456 box without being cropped or distorted. Making the picture itself
+     bigger needs the illustrations re-authored nearer the container's ratio; that is an asset
+     job, not a CSS one. */
+  .cvh-figure-illus, .cvh-figure-mint {
+    align-self: stretch; height: 100%; flex: 1; aspect-ratio: auto;
+    background: linear-gradient(to bottom,
+      var(--illus-ground-top) 0 50%, var(--illus-ground-bottom) 50% 100%);
+  }
+  /* contain, so nothing is cropped. Overrides .cvh-figure img (cover) and .cvh-video-play img
+     (fill) — both are single-class selectors, and these two are as well, so SOURCE ORDER is
+     what decides it and this block loads last. */
+  .cvh-figure-illus img, .cvh-figure-mint .cvh-video-play img { object-fit: contain; }
+  /* .cvh-video-play is the button holding the poster. It has to stretch too, or the figure
+     fills the container while the button inside it keeps the poster's height and the gradient
+     shows above the artwork instead of around it. */
+  .cvh-figure-mint .cvh-video-play { height: 100%; display: flex; }
+  /* A YouTube still is NOT mint-ground artwork: /videos' poster has a mixed edge (white, navy
+     and grey along one row), so there is no colour the frame could carry on in. It keeps its
+     own height, centred on navy. Only a figure explicitly marked ground:'mint' gets the
+     treatment above. */
+  .cvh-figure-video:not(.cvh-figure-mint) { align-self: center; }
 }
 .cvh-eyebrow { margin-bottom: var(--s-4); }
 .cvh-h1      { margin: 0 0 var(--s-5); }

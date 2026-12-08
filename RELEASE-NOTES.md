@@ -9,6 +9,7 @@ establish.
 | Area | Shape of the change |
 |---|---|
 | Resource Library | `/resources` rebuilt as one shelf of five guides, each with its own page and capture form |
+| Second round | Nav reads "Guides", the `/events` hero drops its second button, and the illustration hero frames fill the same container as the photo ones |
 | Site restructure | Two new pages (`/events`, `/videos`), the Resources menu rewritten, `/community` narrowed |
 | Careers | One link in the footer to the Tech4Dev job board |
 | Analytics | `case_study_view` added, `asset_slug` on every card click, 5 GA4 dimensions registered |
@@ -43,8 +44,10 @@ Five PDFs ship under `files/resources/`, 396KB–511KB each.
 **Removed:** `resources/data-maturity.html`, the self-assessment page. It was draft content with
 placeholder questions.
 
-**Known gap:** the nav item reads "Guides & assessments" and no assessment ships. The label
-promises something the hub does not yet have.
+**The nav item reads "Guides"** — and the description under it, "Free resources around data
+and AI." It said "Guides & assessments" with "Free downloads and self assessments" under it,
+which named a thing the hub does not have. Changed in the nav, the mobile drawer and the footer,
+so the word "assessments" no longer appears anywhere in the site chrome.
 
 ---
 
@@ -53,7 +56,10 @@ promises something the hub does not yet have.
 ### Two new pages
 
 **`/events`** — upcoming sessions behind a tab bar, cover-led cards, Online and In-Person
-Meetups in one grid. Event data lives in `components/EventsData.jsx`.
+Meetups in one grid. Event data lives in `components/EventsData.jsx`. The hero carries one
+button, "Follow the events calendar"; the "Watch past sessions" ghost button beside it was
+removed, because recordings have their own page and their own nav item and the second button
+sent people away from the thing the page exists to do.
 
 **`/videos`** — curated recordings plus five YouTube playlists, built the way YouTube builds a
 playlist tile: a panel down the right of the thumbnail carrying the count and a stack glyph.
@@ -63,7 +69,7 @@ playlist tile: a panel down the right of the thumbnail carrying the count and a 
 | Before (live) | After (this build) |
 |---|---|
 | Resource Library | **Upcoming Events** |
-| Community | Guides & assessments |
+| Community | Guides |
 | FAQs | **Videos** |
 | Documentation → docs.dalgo.org | Community |
 | | FAQs |
@@ -99,6 +105,28 @@ every page. The copy stack inside it now top-aligns. Before this change the floo
 was split above and below the copy, which pushed the eyebrow and headline down by 3px on
 `/consulting` and 72px on `/contact` — a 69px spread in where the headline starts, depending on
 which tab you were on. Measured after: 0px on all 13 pages, band uniform at 585px.
+
+**The hero frames are now one size.** Photo heroes rendered 472×456 and filled the column;
+`/product`, `/pricing` and `/resources` rendered 472×314 and floated centred, 142px short and
+starting 71px below the eyebrow. That gap was the 7 Dec `align-self: center`, which avoided a
+worse problem — filling the frame meant `object-fit: cover` scaling the artwork up until 31% of
+its width was cropped, and on `/pricing` that cut the left-hand chart card in half.
+
+There was a third option, and these assets allow it. Sampling the full top and bottom edge rows
+of all three illustrations returns exactly one colour per edge: `#B7EAE0` at the top, `#E7FBEF`
+at the bottom, held as `--illus-ground-top` and `--illus-ground-bottom`. So the frame fills the
+container, the artwork sits inside it uncropped, and the frame paints the two colours the artwork
+itself ends on. Verified by comparing the frame's painted band against the artwork's own edge
+pixel: exact match on both edges, so the join does not read.
+
+`/product`'s hero is a video poster, but the poster is one of those mint-ground illustrations, so
+it gets the same treatment through a `ground: 'mint'` flag. `/videos` does not: its poster is a
+real YouTube still whose edge row carries white, navy and grey at once, so there is no colour the
+frame could carry on in. It keeps its own height, centred on navy.
+
+The frames match. The artwork inside them is still 472×314, because a 3:2 asset cannot fill a
+472×456 box without being cropped or stretched. Making the pictures themselves bigger needs the
+illustrations re-authored nearer the container's ratio, which is an asset job.
 
 ---
 
@@ -247,10 +275,9 @@ No blockers.
 
 | Item | Note |
 |---|---|
-| Hero frame alignment | Illustration and video frames sit below the eyebrow: `/product`, `/pricing`, `/resources` +71px, `/videos` +95px. Photos align at 0. Two `align-self: center` lines, added 7 Dec to stop the frames stretching; `start` stops it equally well and restores the alignment |
+| `/videos` hero frame | The one frame still centred, at 472×265 and 95px below the eyebrow. Its poster has a mixed edge so it cannot be extended the way the mint-ground ones were. Options are a re-authored poster on the mint ground, or accepting 95px navy bands |
 | Documentation link | Dropped from the nav and footer. Still on `/product`. Needs a decision |
 | `/resources` heading order | `h1` → five `h3` card titles with no `h2` between. The card class is shared with "Related reads", where `h3` is right, so the fix is a hidden `h2` on `/resources` only |
-| "Guides & assessments" | Promises assessments that do not ship |
 | `/events` meta description | Says "free online sessions" — one of the three outstanding "free" claims |
 | Image dimensions | Images carry no `width`/`height`. CLS measures 0 today |
 | GA4 `purchase` | Default key event, has never fired |

@@ -18,7 +18,10 @@ const AboutHero = () => {
       eyebrow="Product"
       headline={<>One platform for all your <span className="cvh-hl">nonprofit data needs</span></>}
       body="Surveys, spreadsheets, CRMs and case tools — brought together, cleaned, and connected in one place your whole team can trust."
-      video={{ id: 'R-JJNgp8xYM', poster: 'assets/illus/data-pipeline.webp', w:1440, h:960, title: 'Introducing Dalgo — Data Insights Platform for Social Impact' }}
+      /* ground:'mint' — this poster is one of the mint-ground illustrations rather than a video
+         still, so the frame fills the hero container the way the photo heroes do, and extends
+         past the artwork in the artwork's own edge colours. See .cvh-figure-mint in app.css. */
+      video={{ id: 'R-JJNgp8xYM', poster: 'assets/illus/data-pipeline.webp', w:1440, h:960, ground: 'mint', title: 'Introducing Dalgo — Data Insights Platform for Social Impact' }}
       ctas={<>
         <a className="cmh-btn cmh-btn-primary" href={t.href} target={t.ext ? '_blank' : undefined} rel={window.ctaRel(t)}>
           Start Your Free Trial

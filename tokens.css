@@ -24,6 +24,17 @@
   --mint: #E4F5EF;
   --mint-deep: #D9F4EE;
 
+  /* Hero illustration ground — the two colours the mint-ground hero artwork actually ends on,
+     MEASURED off the assets (8 Dec 2026), not picked by eye. Sampling the full top and bottom
+     edge rows of assets/illus/data-pipeline.webp, assets/illus/dashboard-charts.webp and
+     assets/hero/resources.webp returns exactly one colour per edge on each: #B7EAE0 at the top,
+     #E7FBEF at the bottom. That is what lets .cvh-figure-mint extend past the artwork and fill
+     the hero container with no visible join — the frame carries on in the colour the picture
+     stopped in. If a hero illustration is ever re-authored on a different ground, re-sample it
+     and change these two, or the frame will show a seam. Not for use anywhere else. */
+  --illus-ground-top: #B7EAE0;
+  --illus-ground-bottom: #E7FBEF;
+
   /* Teal */
   --teal: #00BFA6;
   --teal-hover: #00A892;

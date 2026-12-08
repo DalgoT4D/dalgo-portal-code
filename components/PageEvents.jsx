@@ -114,7 +114,10 @@ const EventsHero = () => (
         Follow the events calendar
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
       </a>
-      <a className="cmh-btn cmh-btn-ghost" href="/videos">Watch past sessions</a>
+      {/* "Watch past sessions" removed 8 Dec 2026 (Stuti). The hero's job is the calendar;
+          recordings have their own page and their own nav item, and the second button sent
+          people away from the thing this page exists to do. One CTA now — .cvh-ctas keeps
+          the row's 44px height either way, so the copy stack does not change shape. */}
     </>}
   />
 );

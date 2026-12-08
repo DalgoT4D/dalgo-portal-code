@@ -88,7 +88,9 @@ const Nav = () => {
      re-plated. */
   const resourceLinks = [
     { href: '/events', label: 'Upcoming Events', desc: 'Masterclasses, webinars and city meetups' },
-    { href: '/resources', label: 'Guides & assessments', desc: 'Free downloads and self assessments' },
+    // "Guides", not "Guides & assessments" (Stuti, 8 Dec 2026). No assessment ships — the hub
+    // is five guides — so the old label promised a thing the page does not have. Her copy.
+    { href: '/resources', label: 'Guides', desc: 'Free resources around data and AI.' },
     { href: '/videos', label: 'Videos', desc: 'Webinars, tutorials and partner stories' },
     { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network' },
     { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },

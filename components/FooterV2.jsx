@@ -34,10 +34,11 @@ const FooterV2 = () =>
         <nav className="fx-col" aria-label="Resources">
           <h2 className="fx-h">Resources</h2>
           {/* Order mirrors the nav's two subsections — events first, then what you can take
-              away. The Resource Library link, pulled on 3 Dec while the capture flow was in
-              review, comes back here as "Guides & Assessments". */}
+              away. The Resource Library link was pulled on 3 Dec while the capture flow was in
+              review. It reads "Guides" from 8 Dec 2026, matching the nav: no assessment ships,
+              so the longer label named something the page does not have. */}
           <a href="/events">Upcoming Events</a>
-          <a href="/resources">Guides &amp; Assessments</a>
+          <a href="/resources">Guides</a>
           <a href="/videos">Videos</a>
           <a href="/community">Community</a>
           <a href="/meet-the-team">Meet the Team</a>
