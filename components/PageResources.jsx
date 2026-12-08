@@ -16,7 +16,7 @@
 // the thumb holds the portrait ratio and sits the cover on the tint rather than cover-cropping
 // it to a landscape box, which would slice the stage pill off the top.
 const ResourceCard = ({ r }) => (
-  <a className="si-card rsl-card" href={'/resources/' + r.slug} data-cta-location="resource_card">
+  <a className="si-card rsl-card" href={'/resources/' + r.slug} data-cta-location="resource_card" data-cta-asset={r.slug}>
     <span className="rsl-thumb">
       <img src={r.cover} alt="" loading="lazy" decoding="async" />
     </span>
@@ -36,7 +36,7 @@ const ResourceCard = ({ r }) => (
 // One, set by marketing through `featured: true` in the data file. If more than one entry
 // carries the flag the first wins, so the page can never grow a second featured slot.
 const FeaturedResource = ({ r }) => (
-  <a className="rsl-feat" href={'/resources/' + r.slug} data-cta-location="resource_featured">
+  <a className="rsl-feat" href={'/resources/' + r.slug} data-cta-location="resource_featured" data-cta-asset={r.slug}>
     <span className="rsl-feat-thumb">
       <img src={r.cover} alt="" loading="eager" decoding="async" />
     </span>

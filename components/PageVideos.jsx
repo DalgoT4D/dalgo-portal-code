@@ -18,7 +18,7 @@
 // used for exactly these three videos — so a recording looks the same wherever it appears.
 const VideoCard = ({ v }) => (
   <a className="res-card res-card-video" href={window.videoHref(v)} target="_blank" rel="noopener"
-     data-cta-location="video_card">
+     data-cta-location="video_card" data-cta-asset={v.id}>
     <span className="res-thumb">
       <img src={v.img} alt="" loading="lazy" decoding="async" width="1280" height="720" />
       <span className="res-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
@@ -37,7 +37,7 @@ const VideoCard = ({ v }) => (
 // tile the right panel IS the affordance, and two overlays on one 16:9 thumb was the clutter.
 const PlaylistCard = ({ p }) => (
   <a className="si-card vid-pl" href={window.playlistHref(p)} target="_blank" rel="noopener"
-     data-cta-location="video_playlist">
+     data-cta-location="video_playlist" data-cta-asset={p.id}>
     <span className="vid-pl-thumb">
       <img src={p.img} alt="" loading="lazy" decoding="async" width="1280" height="720" />
       {/* aria-hidden: the count is decorative chrome here because .vid-pl-title names the

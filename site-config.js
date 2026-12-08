@@ -341,6 +341,16 @@ window.consultCta = function () {
     // event ticker vs. the home-page pop-up both say "Register now" and link to the same event.
     var location = el.getAttribute('data-cta-location');
     if (location) params.cta_location = location;
+    // WHICH guide, case study or video the card points at (8 Dec 2026). Until now the ONLY
+    // identifier a card click carried was cta_name, which is the card's heading — a string that
+    // changes whenever the title is edited, and that GA4 truncates at 100 characters. That made
+    // the funnel unjoinable: a click on the SHOFCO card and the SHOFCO page's own case_study_view
+    // shared no field, and the same was true of a /resources card click and the resource_view,
+    // resource_form_start and resource_download it leads to. asset_slug is the SAME parameter
+    // those events already send, so one registered dimension now stitches card → page → download
+    // end to end, and it survives a retitle because a slug is a URL, not copy.
+    var asset = el.getAttribute('data-cta-asset');
+    if (asset) params.asset_slug = asset;
     // TODO(BM-356): gate on Consent Mode v2 once it lands, defaulting to denied under DPDP.
     window.gtag('event', 'cta_click', params);
   }, true);

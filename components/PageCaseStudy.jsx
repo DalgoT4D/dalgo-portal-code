@@ -237,14 +237,15 @@ const CaseStudyResultTable = ({ cs }) => {
 //
 // ONE BUTTON ONLY. "All case studies" was removed on 18 Nov (Stuti): the doc's call to action
 // is a single question and a single button, and nothing that is not in the doc belongs here.
-const CaseStudyCTA = () => (
+const CaseStudyCTA = ({ slug }) => (
   <section className="final-cta csd-cta">
     <div className="container">
       <div className="final-cta-inner">
         <h2 className="final-cta-h">Are you facing a similar challenge in your organisation&rsquo;s data journey?</h2>
         <div className="final-cta-actions">
           <a className="btn btn-primary" href={window.withUtm(window.SITE_CONFIG.CONSULT_FORM, 'case_study_cta')}
-             target="_blank" rel={window.relForHref(window.SITE_CONFIG.CONSULT_FORM)} data-cta-location="case_study_cta">Book a Free Consultation</a>
+             target="_blank" rel={window.relForHref(window.SITE_CONFIG.CONSULT_FORM)}
+             data-cta-location="case_study_cta" data-cta-asset={slug}>Book a Free Consultation</a>
         </div>
       </div>
     </div>
@@ -257,6 +258,29 @@ const CaseStudyCTA = () => (
 const PageCaseStudy = () => {
   const slug = window.__caseStudySlug;
   const cs = window.caseStudyBySlug ? window.caseStudyBySlug(slug) : null;
+  // case_study_view (8 Dec 2026). Until now a case study page fired page_view and nothing else,
+  // so in GA4 the eight partner pages were eight paths and nothing joined them to the card click
+  // that arrived or the consult click that left. The parameter names are deliberately the SAME
+  // three the Guide Hub already sends — asset_slug / asset_title / shelf — so one set of
+  // registered dimensions covers both libraries and a single report can rank "most-read asset"
+  // across guides and case studies together. shelf is 'case_study', which is what separates them
+  // again when that is what you want. sector is the one case-study-only field, because "which
+  // sectors read us" is the question this page exists to answer.
+  //
+  // BEFORE the !cs early return: a hook cannot sit behind a conditional, and React would throw
+  // on the not-found path if it did. The effect no-ops on that path via its own guard.
+  React.useEffect(function () {
+    if (!cs) return;
+    if (window.captureLeadSource) window.captureLeadSource();
+    if (window.dalgoTrack) {
+      window.dalgoTrack('case_study_view', {
+        asset_slug: cs.slug,
+        asset_title: cs.org + ': ' + cs.title,
+        shelf: 'case_study',
+        sector: cs.sector || ''
+      });
+    }
+  }, []);
   if (!cs) {
     return (
       <section className="cvh">
@@ -315,7 +339,7 @@ const PageCaseStudy = () => {
           </div>
         </div>
       </section>
-      <CaseStudyCTA />
+      <CaseStudyCTA slug={cs.slug} />
     </div>
   );
 };
