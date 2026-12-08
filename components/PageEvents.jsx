@@ -28,72 +28,72 @@ const EvIcon = ({ name }) => (
   </svg>
 );
 
-// A registration state the visitor can act on gets a button; one they cannot gets a plain
-// line. A disabled-looking button that still navigates is the worse of the two.
-const EventCta = ({ e }) => {
+// ONE event card — cover first, the facts, and the way in. No description, no button.
+//
+// The INFORMATION HIERARCHY is borrowed from how Databricks carves up its events index
+// (Stuti, 8 Dec 2026): the cover does the selling, and under it sits only what a visitor
+// needs to decide. The DESIGN is entirely Dalgo's — the .si-card plate every grid card on
+// this site already uses, Inter on the 9-step scale, --s-* spacing, the teal .si-readmore
+// link. Nothing of Databricks' own visual system comes across; it was a reference for how
+// the page is carved up, not for how it looks.
+//
+// WHY THE BUTTON IS GONE. Stuti asked whether the card could work without one. It can, and
+// the system already answers it: .res-card and .vid-pl are anchors wrapping a whole tile
+// with a text affordance at the foot. Doing the same here drops the heavy pill, makes the
+// cover itself clickable, and gives an event the same interaction as every other card on
+// the site. A 350px target beats a 150px one.
+//
+// NO BLURB. The cover carries the pitch and the facts carry the specifics; three more
+// sentences under them was the "text-heavy" Stuti kept naming. e.blurb stays in the data —
+// the events pop-up and the Event JSON-LD both still read it.
+const EventCardInner = ({ e, cta }) => (
+  <React.Fragment>
+    {/* Hairline under the cover rather than a mint mat around it. Luma reports #ecf6f5 as
+        these posters' dominant colour, so full-bleed onto a white card their edge would
+        dissolve into the plate. Same fix .vid-pl-thumb already uses for the same reason. */}
+    <span className="evp-cover">
+      <img src={e.img} alt={e.alt} width="900" height="900" loading="lazy" decoding="async" />
+    </span>
+    <span className="evp-body">
+      <span className="evp-tag">{e.kind}</span>
+      <h3 className="evp-card-title">{e.title}</h3>
+      <span className="evp-facts">
+        <span className="evp-fact"><EvIcon name="cal" />{window.eventDateLine(e)}</span>
+        <span className="evp-fact"><EvIcon name="time" />{window.eventTimeLine(e)}</span>
+        <span className="evp-fact"><EvIcon name="pin" />{e.where}</span>
+      </span>
+      {e.applyBy && <span className="evp-deadline">Applications close {e.applyBy}</span>}
+      {cta.disabled
+        ? <span className="evp-closed">{cta.label}</span>
+        : <span className="si-readmore evp-go">{cta.label}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </span>}
+    </span>
+  </React.Fragment>
+);
+
+const EventCard = ({ e }) => {
   const cta = window.eventCta(e);
-  if (cta.disabled) return <span className="evp-closed">{cta.label}</span>;
+  // A closed event is not a link. It still appears — someone looking for it should find it
+  // rather than wonder — but nothing about it invites a click.
+  if (cta.disabled) return <div className="si-card evp-card is-closed"><EventCardInner e={e} cta={cta} /></div>;
   return (
-    <a className="cmh-btn cmh-btn-primary"
-       href={window.withUtm(e.href, 'events_card')}
+    <a className="si-card evp-card" href={window.withUtm(e.href, 'events_card')}
        target="_blank" rel="noopener" data-cta-location="events_card">
-      {cta.label}
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+      <EventCardInner e={e} cta={cta} />
     </a>
   );
 };
 
-// ONE event card. A full-width row rather than a tile: with one to three events in a section
-// this reads as a schedule, which is what it is, and nothing changes shape as the list grows.
-// NO date badge over the artwork — Dalgo's event covers print the date themselves and the
-// facts row carries it again, so a badge put the same date on screen three times.
-const EventRow = ({ e }) => (
-  <article className="evp-card">
-    {/* ART BESIDE THE COPY, at the poster's own size (Stuti, 7 Dec 2026).
-        It was art-on-top, full card width. The posters are SQUARE and carry their own type,
-        so they cannot be cropped to a wide band — contained in one instead, a 900x900 cover
-        left ~95px of bare mint down each side of the card and pushed everything below it,
-        which is the "too much empty space on both sides" and the reason Apply sat near the
-        card's floor. A square mat exactly the size of the square poster has no dead space in
-        it at all, and the card loses about 160px of height. */}
-    <div className="evp-card-art">
-      <img src={e.img} alt={e.alt} width="900" height="900" loading="lazy" decoding="async" />
-    </div>
-    <div className="evp-card-body">
-      {/* ONE tag, not two. "MASTERCLASS" and "APPLICATIONS CLOSE 8 JANUARY 2027" were both
-          uppercase micro pills of equal weight, so neither ranked and the row read as a
-          label soup. The kind of session is the classification and keeps the pill; the
-          deadline is a fact about registering, so it moves down next to the button it
-          actually qualifies, in sentence case. */}
-      <span className="evp-tag">{e.kind}</span>
-      <h3 className="evp-card-title">{e.title}</h3>
-      <p className="evp-card-blurb">{e.blurb}</p>
-      <dl className="evp-facts">
-        <div><dt><EvIcon name="cal" /><span className="x-sr-only">Date</span></dt><dd>{window.eventDateLine(e)}</dd></div>
-        <div><dt><EvIcon name="time" /><span className="x-sr-only">Time</span></dt><dd>{window.eventTimeLine(e)}</dd></div>
-        <div><dt><EvIcon name="pin" /><span className="x-sr-only">Place</span></dt><dd>{e.where}</dd></div>
-      </dl>
-      <div className="evp-card-act">
-        <EventCta e={e} />
-        {e.applyBy && <span className="evp-deadline">Applications close {e.applyBy}</span>}
-      </div>
-    </div>
-  </article>
-);
-
-// A section with no event in it is the normal state between sessions, so it offers the
-// calendar rather than showing a hole. One empty state, not a per-column sentence: Stuti's
-// copy (8 Dec 2026, verbatim) reads the same whichever stack is empty, and a heading plus a
-// real button is easier to act on than a link buried in a sentence.
-const EventList = ({ events }) => (
-  events.length > 0
-    ? <div className="evp-list">{events.map(function (e) { return <EventRow key={e.slug} e={e} />; })}</div>
-    : <div className="evp-empty">
-        <h3 className="evp-empty-h">More sessions coming soon</h3>
-        <p className="evp-empty-p">Follow our events calendar to discover upcoming workshops, masterclasses and learning opportunities.</p>
-        <a className="cmh-btn cmh-btn-ghost" href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_empty')}
-           target="_blank" rel="noopener" data-cta-location="events_empty">Follow our events calendar</a>
-      </div>
+// A tab with no event in it is the normal state between sessions, so it offers the calendar
+// rather than showing a hole. Stuti's copy, 8 Dec 2026, verbatim.
+const EventsEmpty = () => (
+  <div className="evp-empty">
+    <h3 className="evp-empty-h">More sessions coming soon</h3>
+    <p className="evp-empty-p">Follow our events calendar to discover upcoming workshops, masterclasses and learning opportunities.</p>
+    <a className="cmh-btn cmh-btn-ghost" href={window.withUtm(window.SITE_CONFIG.EVENTS_CALENDAR, 'events_empty')}
+       target="_blank" rel="noopener" data-cta-location="events_empty">Follow our events calendar</a>
+  </div>
 );
 
 const EventsHero = () => (
@@ -118,51 +118,85 @@ const EventsHero = () => (
     </>}
   />
 );
-// TWO STACKS SIDE BY SIDE, one band (Stuti, 7 Dec 2026).
+// ONE GRID BEHIND A TAB BAR (Stuti, 8 Dec 2026).
 //
-// It was two full-width bands, each with an eyebrow, a 36px section title, a supporting line
-// and a full-width row card. Stacked down the page that read as heavy and blocked, and the
-// furniture above each card took more room than the event it introduced. One band, two
-// columns, a 28px title over each: the heading stops competing with the card and the whole
-// page fits where one of the old bands used to.
+// It has been two full-width bands, then two stacks side by side. Both split the page down
+// the middle and made a visitor read two headings to work out where one programme ended.
+// Databricks files its whole index under one grid and puts the type on a horizontal control
+// above it; that is the structure Stuti asked for, and it is the only thing taken from
+// there — the tab itself is this site's own nav underline, in Inter, on the --s-* ladder.
 //
-// Explicit grid rows, not two independent columns: the heads share row 1 and the cards share
-// row 2, so the cards start on the same line whether or not a column carries a supporting
-// sentence. No min-height guess.
+// EVERY LINE OF COPY SURVIVES THE CHANGE. The two column headings and their supporting
+// sentences — including the one Stuti chose on 8 Dec — become each tab's own heading and
+// sub, so nothing she approved had to be thrown away to get a single grid.
 //
-// The Online band's supporting line ("A free session most months, run on Zoom with the Dalgo
-// consulting team") is gone at Stuti's instruction — it was my draft copy, and "Monthly" in
-// the heading now carries what it said. The Data Decoded line is hers and stays.
+// BOTH PANELS ARE IN THE DOM, the inactive one `hidden`. The page is prerendered, so if the
+// inactive tab were only mounted on click, half the events would be missing from the static
+// HTML a crawler and a no-JS reader see. Hidden costs nothing and keeps both in the markup,
+// the sitemap's Event JSON-LD, and llms.txt.
+const EVENT_TABS = [
+  { id: 'online', tab: 'Online',
+    title: <>Monthly masterclasses and <span className="hl-underline">webinars</span></>,
+    sub: 'One session a month, run by the Dalgo consulting team.',
+    pick: function (e) { return e.online; } },
+  { id: 'in-person', tab: 'In person',
+    title: <>In-person <span className="hl-underline">meetups</span></>,
+    sub: 'Data Decoded brings the consulting team to one city at a time, for a small room of organisations.',
+    pick: function (e) { return !e.online; } },
+];
+
 const EventsUpcoming = () => {
   const up = window.upcomingEvents();
-  const online = up.filter(function (e) { return e.online; });
-  const inPerson = up.filter(function (e) { return !e.online; });
+  const groups = EVENT_TABS.map(function (g) { return Object.assign({}, g, { events: up.filter(g.pick) }); });
+  const [active, setActive] = React.useState(0);
+  const tabRefs = React.useRef([]);
+
+  // Arrow keys move between tabs, which is what a tablist owes a keyboard user (APG). Only
+  // the selected tab is in the tab order, so Tab moves past the control into the panel
+  // rather than through every tab in it.
+  const onKeyDown = function (ev) {
+    const n = groups.length;
+    let next = null;
+    if (ev.key === 'ArrowRight') next = (active + 1) % n;
+    else if (ev.key === 'ArrowLeft') next = (active - 1 + n) % n;
+    else if (ev.key === 'Home') next = 0;
+    else if (ev.key === 'End') next = n - 1;
+    if (next === null) return;
+    ev.preventDefault();
+    setActive(next);
+    if (tabRefs.current[next]) tabRefs.current[next].focus();
+  };
+
   return (
     <section className="pg-section evp-section" id="upcoming">
       <div className="container">
-        {/* DOM order is READING order: heading, its cards, next heading, its cards. Desktop
-            lifts them into a 2x2 grid by explicit placement (see .evp-cols), so stacking on
-            mobile needs no `order` and never puts a screen reader's sequence out of step
-            with the visual one. Written head-head-body-body first, it stacked as two
-            headings followed by two cards — caught at 375px. */}
-        <div className="evp-cols">
-          <div className="evp-col-head" id="online">
-            <h2 className="evp-col-title">Monthly masterclasses and <span className="hl-underline">webinars</span></h2>
-            {/* Stuti picked this line on 8 Dec 2026, from three proposed. It restores the
-                parity with the in-person column that the removed Zoom line used to carry. */}
-            <p className="evp-col-sub">One session a month, run by the Dalgo consulting team.</p>
-          </div>
-          <div className="evp-col-body">
-            <EventList events={online} />
-          </div>
-          <div className="evp-col-head" id="in-person">
-            <h2 className="evp-col-title">In-person <span className="hl-underline">meetups</span></h2>
-            <p className="evp-col-sub">Data Decoded brings the consulting team to one city at a time, for a small room of organisations.</p>
-          </div>
-          <div className="evp-col-body">
-            <EventList events={inPerson} />
-          </div>
+        <div className="evp-tabs" role="tablist" aria-label="Upcoming sessions by type">
+          {groups.map(function (g, i) {
+            return (
+              <button key={g.id} type="button" role="tab"
+                      id={'evtab-' + g.id} aria-controls={'evpanel-' + g.id}
+                      aria-selected={i === active} tabIndex={i === active ? 0 : -1}
+                      ref={function (el) { tabRefs.current[i] = el; }}
+                      className={'evp-tab' + (i === active ? ' is-active' : '')}
+                      onClick={function () { setActive(i); }} onKeyDown={onKeyDown}>
+                {g.tab}
+                <span className="evp-tab-n">{g.events.length}</span>
+              </button>
+            );
+          })}
         </div>
+        {groups.map(function (g, i) {
+          return (
+            <div key={g.id} role="tabpanel" id={'evpanel-' + g.id} aria-labelledby={'evtab-' + g.id}
+                 className="evp-panel" hidden={i !== active}>
+              <h2 className="evp-panel-title">{g.title}</h2>
+              <p className="evp-panel-sub">{g.sub}</p>
+              {g.events.length > 0
+                ? <div className="evp-grid">{g.events.map(function (e) { return <EventCard key={e.slug} e={e} />; })}</div>
+                : <EventsEmpty />}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

@@ -2425,91 +2425,65 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 10%, #fff);
   border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent);
 }
-/* .evp-tag-mode is gone with the second pill — the deadline it carried is now .evp-deadline,
-   next to the button. Nothing emits the class, so the rule does not ship. */
+/* .evp-tag-mode went with the second pill. The deadline it used to carry is .evp-deadline,
+   directly above the way in. Nothing emits the class, so no rule ships for it. */
 
-/* ---- TWO STACKS SIDE BY SIDE ----
-   Explicit grid rows so the two heads share row 1 and the two cards share row 2. Without
-   that, a column carrying a supporting sentence pushed its card lower than the column
-   without one, and the two cards no longer started on the same line. Placing the rows is
-   what makes them align — not a min-height guessed off the taller head. */
-.evp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-7); align-items: start; }
-/* Explicit 2x2 placement from a DOM that is already in reading order (head, cards, head,
-   cards). Both heads land in row 1 and both card lists in row 2, so the cards start on the
-   same line whether or not a column carries a supporting sentence — no min-height guessed
-   off the taller head. Stacked, these rules simply do not apply and the source order is
-   already right, so nothing needs `order` and the spoken sequence always matches the seen
-   one (WCAG 1.3.2). */
-@media (min-width: 901px) {
-  .evp-cols > :nth-child(1) { grid-column: 1; grid-row: 1; }
-  .evp-cols > :nth-child(2) { grid-column: 1; grid-row: 2; }
-  .evp-cols > :nth-child(3) { grid-column: 2; grid-row: 1; }
-  .evp-cols > :nth-child(4) { grid-column: 2; grid-row: 2; }
-  /* THE RULE BETWEEN THE STACKS (Stuti, 7 Dec 2026): side by side with nothing but a gap
-     between them, the two lists ran together and you had to read the headings to work out
-     where one ended. The border goes on the right-hand column's two cells rather than a
-     pseudo-element on the grid, so it is exactly as tall as the taller stack and needs no
-     height guess. row-gap is 0 and the head carries its own bottom padding instead, or the
-     gap would cut the rule in half between the head cell and the body cell. */
-  .evp-cols > :nth-child(1), .evp-cols > :nth-child(2) { padding-right: var(--s-7); }
-  .evp-cols > :nth-child(3), .evp-cols > :nth-child(4) {
-    border-left: 1px solid var(--hairline); padding-left: var(--s-7);
-  }
-  /* The gap is in the two paddings, not in column-gap. Split across the rule that way, the
-     two 1fr tracks lose the same amount to it and the cards come out the same width — with
-     the padding only on the right-hand side the left card measured 548 to the right's 507. */
-  .evp-cols { column-gap: 0; }
-  .evp-col-head { padding-bottom: var(--s-5); }
+/* ---- THE TAB BAR ----
+   The site's own nav underline, horizontal, 44px tall so it is a real target. Not a pill
+   row: the nav already teaches this reader that an underline means "where you are", and
+   reusing it costs no new vocabulary. */
+.evp-tabs {
+  display: flex; flex-wrap: wrap; gap: var(--s-6);
+  border-bottom: 1px solid var(--hairline); margin-bottom: var(--s-7);
 }
-/* 28px, not the 36px .section-title these columns replaced. Two headings sitting side by
-   side at section scale read as two pages jammed together; at --fs-sub they introduce the
-   card instead of competing with it, which is the whole point of the change. */
-.evp-col-title { margin: 0; font-size: var(--fs-sub); line-height: var(--lh-sub); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
-.evp-col-sub { margin: var(--s-3) 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); }
+.evp-tab {
+  position: relative; display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 0 var(--s-3); margin-bottom: -1px;
+  background: none; border: 0; cursor: pointer;
+  font-family: inherit; font-size: var(--fs-lede); line-height: var(--lh-lede);
+  font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.evp-tab:hover { color: var(--ink); }
+.evp-tab.is-active { color: var(--ink); border-bottom-color: var(--teal); }
+.evp-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--r-sm); }
+/* The count, so the tab says how much is behind it before it is opened. */
+.evp-tab-n {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px;
+  padding: 0 6px; border-radius: var(--r-pill);
+  font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: 700;
+  color: var(--ink-2); background: var(--surface-1);
+}
+.evp-tab.is-active .evp-tab-n { color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 12%, #fff); }
+.evp-panel[hidden] { display: none; }
+.evp-panel-title { margin: 0; font-size: var(--fs-sub); line-height: var(--lh-sub); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
+.evp-panel-sub { margin: var(--s-3) 0 var(--s-6); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); max-width: var(--measure-lede); }
 
-/* ---- ONE event card, now a vertical tile ----
-   It was a 220px-wide artwork beside the copy in a full-width row. In a half-width column
-   that leaves the poster about 160px across, which is smaller than the tag pill above it.
-   Art on top gives the event the presence Stuti asked for.
-   The posters are square (900x900) and carry their own type, so they are CONTAINED on a
-   mint mat rather than cropped to a landscape box: cropping a poster cuts its words. The
-   mat is the same treatment the guide covers use, for the same reason — the artwork's own
-   ground is near-white and disappears against a plain panel. */
-.evp-list { display: flex; flex-direction: column; gap: var(--s-5); }
-/* 180px of art, then the copy. The art column is a FIXED square because the poster is one:
-   mat and image are the same shape, so there is no mint showing anywhere, which is what the
-   full-width version could not avoid with a 900x900 source. */
-.evp-card {
-  display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-5);
-  align-items: start; padding: var(--s-5);
-  background: var(--surface-0); border-radius: var(--r-xl); box-shadow: var(--shadow-card);
+/* ---- THE CARD ----
+   One grid, three across, on the .si-card plate the rest of the site's grids use. The cover
+   is full-bleed to the card's top corners with a hairline under it — these posters are
+   near-white at the edge, so without the rule they bleed into the plate. Square because the
+   artwork is square: cropping a poster to a landscape band cuts its own words off. */
+.evp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
+.evp-card { border-radius: var(--r-xl); box-shadow: var(--shadow-card); }
+.evp-card.is-closed { cursor: default; }
+.evp-card.is-closed:hover { transform: none; box-shadow: var(--shadow-card); }
+.evp-cover {
+  display: block; aspect-ratio: 1; overflow: hidden;
+  background: var(--surface-1); border-bottom: 1px solid var(--hairline);
 }
-.evp-card-art {
-  aspect-ratio: 1; overflow: hidden; border-radius: var(--r-lg);
-  background: linear-gradient(140deg, var(--mint), var(--mint-deep));
-}
-.evp-card-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.evp-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+.evp-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.evp-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-5); }
 .evp-card-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
-/* ONE STEP DOWN FROM THE TITLE, not level with it. At --fs-body the blurb was 18px against a
-   22px heading — four points apart, so the card read as one undifferentiated block of text
-   and nothing told the eye where to land. --fs-ui puts seven points between them. */
-.evp-card-blurb { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink-2); }
-.evp-card-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-1); }
-/* The deadline, demoted out of the tag row to sit with the button it qualifies. Sentence
-   case and --fs-label: it is a condition on registering, not a classification. */
-.evp-deadline { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
-
-/* The three facts, as a definition list: the icon is the term, the value is the
-   data. Spoken out, that reads "Date, Thursday 11 February 2027". */
-.evp-facts { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
-.evp-facts > div { display: flex; align-items: center; gap: var(--s-2); }
-.evp-facts dt { margin: 0; display: flex; align-items: center; }
-/* --fs-label, below the blurb, which is below the title: three ranks the eye can actually
-   separate. These were 15px, the same size the blurb was reading at, so the lower half of
-   the card was one grey wall. */
-.evp-facts dd { margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+/* Three facts, one per line. Stacked rather than wrapped inline: in a third-width column an
+   inline run broke in the middle of a date, which is worse than three short lines. */
+.evp-facts { display: flex; flex-direction: column; gap: var(--s-1); }
+.evp-fact { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
 .evp-ico { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The deadline sits directly above the way in, because it is a condition on taking it. */
+.evp-deadline { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 600; color: var(--ink); }
+.evp-go { margin-top: var(--s-1); padding-top: 0; }
 
 /* Registration closed is a STATE, not a disabled button: a button that looks dead
    but still navigates is worse than a line of text that says what is true. */
@@ -2531,23 +2505,19 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
 .evp-empty-h { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 .evp-empty-p { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink-2); }
 
-/* The two stacks become one below 900: side by side, each column is narrower than the
-   card's own copy wants and the facts row breaks onto three lines. Stacked, the explicit
-   grid rows have to be released or both heads stay pinned to row 1. */
-/* One column below 900: side by side, each column is narrower than the card's own copy
-   wants and the facts row breaks onto three lines. */
-@media (max-width: 900px) {
-  .evp-cols { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
-  .evp-col-head + .evp-col-body { margin-bottom: var(--s-6); }
-  /* Stacked, the rule between the stacks turns into a rule ABOVE the second one — same job,
-     one axis round. It goes on the head because that is what starts the second stack. */
-  .evp-cols > :nth-child(3) {
-    border-top: 1px solid var(--hairline); padding-top: var(--s-7); margin-top: var(--s-2);
-  }
+/* The grid narrows with the viewport; nothing else about the card changes, because the
+   card is already the minimum it can be. The tab bar needs no breakpoint — two tabs of one
+   or two words wrap on their own flex row if they ever have to. */
+@media (max-width: 1024px) {
+  .evp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 600px) {
-  .evp-card { grid-template-columns: 112px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4); }
-  .evp-facts { gap: var(--s-1) var(--s-4); }
+@media (max-width: 680px) {
+  .evp-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  /* The cover stays SQUARE here too. Cropping it to 4/3 for height took the Dalgo logo off
+     the top of Dalgo's own poster, which is a worse trade than 340px of a phone screen —
+     and the artwork is the thing the card is selling. */
+  .evp-tabs { gap: var(--s-5); }
+  .evp-tab { font-size: var(--fs-body); }
 }
 
 /* ═══════ VIDEOS — playlist cards on /videos ══════════════════════════

@@ -27,7 +27,11 @@ const EVENTS = [
     start: '2027-01-21T15:00:00+05:30',
     end:   '2027-01-21T16:30:00+05:30',
     online: true,
-    where: 'Online, on Zoom',
+    // 'Online', not 'Online, on Zoom' (Stuti, 8 Dec 2026). Which videoconference tool it runs
+    // on is a joining detail the Luma page and the confirmation email both carry; on a card
+    // whose job is a yes/no it is one word of noise. Luma's own location_type for this event
+    // is 'zoom' and that is where it stays.
+    where: 'Online',
     blurb: 'You have the data. Now, make it work for you. A free 90-minute session on what stands between a nonprofit’s data and its decisions.',
     host: 'Project Tech4Dev with Anusha Ganapathi',
     // 'open' | 'approval' | 'closed' — decides the CTA label and which event is featured.
