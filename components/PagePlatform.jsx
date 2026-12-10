@@ -18,11 +18,22 @@ const AboutHero = () => {
       eyebrow="Product"
       headline={<>One platform for all your <span className="cvh-hl">nonprofit data needs</span></>}
       body="Surveys, spreadsheets, CRMs and case tools — brought together, cleaned, and connected in one place your whole team can trust."
-      video={{ id: 'R-JJNgp8xYM', poster: 'assets/illus/data-pipeline.webp', title: 'Introducing Dalgo — Data Insights Platform for Social Impact' }}
+      /* ground:'mint' — this poster is one of the mint-ground illustrations rather than a video
+         still, so the frame fills the hero container the way the photo heroes do, and extends
+         past the artwork in the artwork's own edge colours. See .cvh-figure-mint in app.css. */
+      video={{ id: 'R-JJNgp8xYM', poster: 'assets/illus/data-pipeline.webp', w:1440, h:960, ground: 'mint', title: 'Introducing Dalgo — Data Insights Platform for Social Impact' }}
       ctas={<>
         <a className="cmh-btn cmh-btn-primary" href={t.href} target={t.ext ? '_blank' : undefined} rel={window.ctaRel(t)}>
           Start Your Free Trial
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+        </a>
+        {/* DOCUMENTATION LIVES HERE NOW (Stuti, 7 Dec 2026), not in the Resources menu. The
+            question it answers — what does running this actually involve? — is asked on this
+            page, beside the trial, and almost never while browsing a menu of guides. Secondary
+            weight on purpose: it is the answer to a doubt, not the thing we want clicked.
+            External, so it opens in a new tab; docs are on their own subdomain. */}
+        <a className="cmh-btn cmh-btn-ghost" href={window.SITE_CONFIG.DOCS_URL} target="_blank" rel="noopener" data-cta-location="product_hero_docs">
+          Read the Documentation
         </a>
       </>}
     />

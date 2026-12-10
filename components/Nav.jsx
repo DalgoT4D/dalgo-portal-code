@@ -16,18 +16,34 @@ const Nav = () => {
     return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', onKey); };
   }, [menuOpen]);
   const closeMenu = () => { setMenuOpen(false); setResOpen(false); };
+  // THE MENU OPENS ON HOVER *OR* CLICK, AND ONLY ONE OF THEM AT A TIME (fixed 7 Dec 2026).
+  // It used to do both at once: CSS opened it on :hover while this state pinned it open on
+  // click. Hover it and the menu appeared; click it and it stayed stuck open after the pointer
+  // left, until you clicked somewhere else; click while already hovering and it opened and shut
+  // in the same gesture. That is the misfire. Hover is now tracked in React too, so the panel
+  // has exactly one source of truth and the CSS :hover rule is gone.
   const ddRef = React.useRef(null);
   const [ddOpen, setDdOpen] = React.useState(false);
+  const [ddHover, setDdHover] = React.useState(false);
+  const ddShown = ddOpen || ddHover;
+  // Pointer only. A touch device fires a synthetic mouseenter on tap, which would open the
+  // panel and then the click would immediately close it again.
+  // On a mouse, leaving clears BOTH states, so the panel always follows the pointer and can
+  // never be left hanging over the page after a click. On touch there is no hover at all and
+  // the click toggle below is the only way in, which is why these handlers are gated.
+  const hoverProps = (window.matchMedia && window.matchMedia('(hover: hover)').matches)
+    ? { onMouseEnter: () => setDdHover(true), onMouseLeave: () => { setDdHover(false); setDdOpen(false); } }
+    : {};
   React.useEffect(() => {
-    if (!ddOpen) return;
-    const onDoc = (e) => { if (ddRef.current && !ddRef.current.contains(e.target)) setDdOpen(false); };
+    if (!ddShown) return;
+    const onDoc = (e) => { if (ddRef.current && !ddRef.current.contains(e.target)) { setDdOpen(false); setDdHover(false); } };
     const onKey = (e) => {
-      if (e.key === 'Escape') { setDdOpen(false); const t = ddRef.current && ddRef.current.querySelector('.nav-dd-trigger'); if (t) t.focus(); }
+      if (e.key === 'Escape') { setDdOpen(false); setDdHover(false); const t = ddRef.current && ddRef.current.querySelector('.nav-dd-trigger'); if (t) t.focus(); }
     };
     document.addEventListener('click', onDoc);
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('click', onDoc); document.removeEventListener('keydown', onKey); };
-  }, [ddOpen]);
+  }, [ddShown]);
   // Active page: supports "product.html" (preview) and "/product" (Vercel cleanUrls)
   let page = '';
   if (window.__currentPage !== undefined) page = window.__currentPage;
@@ -38,32 +54,54 @@ const Nav = () => {
   // 'resources' covers both the library and every /resources/<slug> page, which stamps
   // window.__currentPage='resources'. Without it no nav item highlighted anywhere in the
   // hub, so a visitor three pages deep had no sense of place.
-  const resourcesActive = is('community') || is('faq') || is('resources');
+  const resourcesActive = is('community') || is('faq') || is('resources') || is('videos') || is('events');
   // BM-337 (resolved 30 Jul): nav label renamed "Case Studies", href stays case-studies.html
   // BM-335/346 (resolved 30 Jul): About moved out of Resources into footer-only; Learn + FAQ stay under Resources
   // Primary nav CTA: the free trial once there is a real trial URL, otherwise consultation.
   // Driven entirely by SITE_CONFIG.TRIAL_READY + TRIAL_URL — see the switch in site-config.js.
   // Never renders a "Try Dalgo for Free" label pointing at a login screen (BM-307).
+  // THE NAV BUTTON SAYS "Try Platform", SHORTER THAN EVERYWHERE ELSE (Stuti, 7 Dec 2026).
+  // Scoped here rather than in trialCta(), on purpose: the same function feeds the home hero,
+  // the Blueprint band and the demo tour, and those are places where "for Free" is doing real
+  // work. In a nav bar that just gained a seventh link it was only taking up room.
   const navCta = (window.trialReady && window.trialReady())
-    ? window.trialCta()
+    ? Object.assign({}, window.trialCta(), { label: 'Try Platform' })
     : { label: 'Book Free Consultation', href: window.SITE_CONFIG.CONSULT_FORM, ext: true };
-  // BM-392: product documentation belongs in Resources. External, so it opens in a new tab —
-  // docs live on their own subdomain and we don't want to drop people out of the site.
+  // ONE FLAT LIST (Stuti, 7 Dec 2026). It was two labelled groups with "Upcoming events"
+  // alone in the left column under no heading at all, which is exactly what read as odd: two
+  // items at the same level, one with a heading over it and one without, look like they sit at
+  // different levels. Upcoming is a top-level nav item now, so the menu has one job again.
+  //
+  // DOCUMENTATION HAS LEFT THIS MENU (same decision). It is developer reference, not a thing
+  // to browse on the way in, and it now sits on the Product page beside the trial CTA — which
+  // is where somebody actually asks "what does setup involve?". See PagePlatform.jsx.
+  //
+  // Each row carries an icon, per the dbt menu Stuti pointed at: with four rows of title +
+  // description the icons are what let the eye pick a row without reading it.
+  /* ONE flat list, Upcoming Events leading it (Stuti, 7 Dec 2026). Upcoming was briefly a
+     top-level tab; it made the bar read as seven items and looked off, so it comes back into
+     the menu — but at the TOP, because it is the one time-bound thing here and everything
+     below it is evergreen.
+     NO ICONS. They were drawn from the dbt reference and are the only bare glyphs on the
+     site: every other pictogram in the sheet (.ll-ico, .we-row-ico, .trust-ico, .plan-ic,
+     .ctpf-ic, .pf-check-ic) sits inside a tinted plate. Off-system, so removed rather than
+     re-plated. */
   const resourceLinks = [
-    // The Education Hub leads this menu: it is the only place on the site a visitor can take
-    // something away, and it is the hub's main route in (Stuti, 16 Nov).
-    // Resource Library removed from this menu on 3 Dec 2026, Stuti's call. The hub's pages
-    // still exist and still answer at /resources; they are simply no longer advertised in
-    // the navigation while the rebuilt capture flow is in review. Put this line back to
-    // restore the menu item.
-    { href: '/community', label: 'Community', desc: 'Webinars, meetups, and the Dalgo network' },
+    { href: '/events', label: 'Upcoming Events', desc: 'Masterclasses, webinars and city meetups' },
+    // "Guides", not "Guides & assessments" (Stuti, 8 Dec 2026). No assessment ships — the hub
+    // is five guides — so the old label promised a thing the page does not have. Her copy.
+    { href: '/resources', label: 'Guides', desc: 'Free resources around data and AI.' },
+    { href: '/videos', label: 'Videos', desc: 'Webinars, tutorials and partner stories' },
+    { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network' },
     { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },
-    { href: 'https://docs.dalgo.org/intro', label: 'Documentation', desc: 'Setup guides and reference for using Dalgo', ext: true },
   ];
   // Featured slot (psychology #4 Von Restorff, #11 self-expiring): next webinar from site-config.
   const featured = window.featuredResource ? window.featuredResource() : null;
   // Site-wide event banner above the nav. window.SITE_CONFIG.EVENT_BANNER = null hides it.
   const eventBanner = window.SITE_CONFIG && window.SITE_CONFIG.EVENT_BANNER;
+  // Menu-row icons. Drawn at 2px stroke like every other inline icon in the sheet, never
+  // emoji: an emoji renders in another family at another optical weight and sits off Inter's
+  // baseline, which is visible at 18px beside a label.
   const NavLink = ({ href, active, extra, children }) => (
     <a href={href} className={'nav-link' + (active ? ' is-active' : '') + (extra ? ' ' + extra : '')} aria-current={active ? 'page' : undefined}>{children}</a>
   );
@@ -131,14 +169,14 @@ const Nav = () => {
             <NavLink href="/consulting" active={is('consulting')}>Consulting</NavLink>
             <NavLink href="/case-studies" active={is('case-studies')}>Case Studies</NavLink>
             <NavLink href="/pricing" active={is('pricing')}>Pricing</NavLink>
-            <div className="nav-dd" ref={ddRef}>
-              <button type="button" className={'nav-link nav-dd-trigger' + (resourcesActive ? ' is-active' : '') + (ddOpen ? ' is-open' : '')} aria-haspopup="true" aria-expanded={ddOpen} aria-controls="nav-dd-resources"
-                onClick={() => setDdOpen((o) => !o)}
+            <div className="nav-dd" ref={ddRef} {...hoverProps}>
+              <button type="button" className={'nav-link nav-dd-trigger' + (resourcesActive ? ' is-active' : '') + (ddShown ? ' is-open' : '')} aria-haspopup="true" aria-expanded={ddShown} aria-controls="nav-dd-resources"
+                onClick={() => { const shown = ddOpen || ddHover; setDdHover(false); setDdOpen(!shown); }}
                 onKeyDown={(e) => { if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDdOpen(true); requestAnimationFrame(() => { const a = ddRef.current && ddRef.current.querySelector('.nav-dd-menu a'); if (a) a.focus(); }); } }}>
                 Resources
                 <svg className="nav-dd-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
               </button>
-              <div className={'nav-dd-menu' + (ddOpen ? ' is-open' : '')} id="nav-dd-resources" role="menu"
+              <div className={'nav-dd-menu' + (ddShown ? ' is-open' : '')} id="nav-dd-resources" role="menu"
                 onKeyDown={(e) => {
                   const links = [...e.currentTarget.querySelectorAll('a')];
                   const at = links.indexOf(document.activeElement);
@@ -146,12 +184,13 @@ const Nav = () => {
                   else if (e.key === 'ArrowUp') { e.preventDefault(); (links[at - 1] || links[links.length - 1]).focus(); }
                 }}>
                 <div className="nav-dd-col">
-                  <div className="nav-dd-col-label" aria-hidden="true">Resources</div>
                   {resourceLinks.map((l) => (
                     <a key={l.href} href={l.href} role="menuitem" className="nav-dd-item"
                        target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener' : undefined}>
-                      <span className="nav-dd-item-t">{l.label}</span>
-                      <span className="nav-dd-item-d">{l.desc}</span>
+                      <span className="nav-dd-item-tx">
+                        <span className="nav-dd-item-t">{l.label}</span>
+                        <span className="nav-dd-item-d">{l.desc}</span>
+                      </span>
                     </a>
                   ))}
                 </div>

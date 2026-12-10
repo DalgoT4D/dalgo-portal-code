@@ -26,16 +26,22 @@ const FooterV2 = () =>
           <a href="/case-studies">Case Studies</a>
           <a href="/consulting">Consulting</a>
           <a href="/pricing">Pricing</a>
+          {/* Dalgo's own openings on the Tech4Dev job board, pre-filtered to the Dalgo
+              department. External, so it opens in a new tab. */}
+          <a className="fx-careers" href={window.SITE_CONFIG.CAREERS_URL} target="_blank" rel="noopener" data-cta-location="footer_careers">Careers</a>
           <a href={window.SITE_CONFIG.CONSULT_FORM} target="_blank" rel="noopener">Book Free Consultation</a>
         </nav>
         <nav className="fx-col" aria-label="Resources">
           <h2 className="fx-h">Resources</h2>
-          {/* Resource Library removed on 3 Dec 2026, Stuti's call, together with the entry in
-              the Resources dropdown. The hub's pages still exist and still answer at
-              /resources; nothing on the site links to them now. Restore this line and the
-              matching one in Nav.jsx to advertise it again. */}
-          <a href="/meet-the-team">Meet the Team</a>
+          {/* Order mirrors the nav's two subsections — events first, then what you can take
+              away. The Resource Library link was pulled on 3 Dec while the capture flow was in
+              review. It reads "Guides" from 8 Dec 2026, matching the nav: no assessment ships,
+              so the longer label named something the page does not have. */}
+          <a href="/events">Upcoming Events</a>
+          <a href="/resources">Guides</a>
+          <a href="/videos">Videos</a>
           <a href="/community">Community</a>
+          <a href="/meet-the-team">Meet the Team</a>
           <a href="/faq">Frequently Asked Questions</a>
         </nav>
         <div className="fx-col">
@@ -44,7 +50,7 @@ const FooterV2 = () =>
           <a href="mailto:support@dalgo.org">support@dalgo.org</a>
           <div className="fx-social">
             <a href="https://www.linkedin.com/company/project-tech4dev/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg></a>
-            <a href="https://www.youtube.com/@ProjectTech4Dev" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.8zM9.6 15.57V8.43L15.82 12 9.6 15.57z" /></svg></a>
+            <a href={window.YT_CHANNEL} target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.8zM9.6 15.57V8.43L15.82 12 9.6 15.57z" /></svg></a>
             
           </div>
         </div>

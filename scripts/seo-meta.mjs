@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ogImageMeta } from './lib/image-size.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -44,9 +45,42 @@ const PAGES = {
     title: 'Meet the Team — Dalgo | Data Insights for Nonprofits',
     desc: 'The people building and running Dalgo — product, consulting, data engineering, and community, alongside the nonprofits we serve.',
   },
+  // Brought under the gate on 23 Nov 2026. Title and description are UNCHANGED — they are the
+  // exact strings that were hand-written into resources.html, moved here rather than rewritten.
+  // Until now the Education Hub's own landing page was the one indexable page whose metadata
+  // nothing validated: no length check, no banned-claim check, and no og:image dimensions,
+  // because this map is what drives all three. The five /resources/<slug> pages and the eight
+  // case studies are generated and carry their own tags; this page is hand-written and was the
+  // only one left outside both systems.
+  resources: {
+    title: 'Resources — Dalgo | Data Insights for Nonprofits',
+    desc: 'Free, practical data guides and self assessments for nonprofit teams — planning, collecting and storing programme data.',
+  },
   community: {
     title: 'Community — Dalgo | Data Insights for Nonprofits',
     desc: 'Blogs, past session videos, newsletters, and a WhatsApp community for nonprofit data practitioners — practical data education.',
+  },
+  events: {
+    title: 'Events — Dalgo | Data Insights for Nonprofits',
+    // "plus past recordings" was in here until 7 Dec 2026 and became false the moment the
+    // recordings moved to /videos. A description that promises something the page does not
+    // have is a bounce in search, so it says only what /events now carries.
+    desc: 'Upcoming masterclasses and city meetups for nonprofit teams — free online sessions on Zoom and in-person strategy days in your city.',
+  },
+  // /videos. The channel holds 41 videos across five playlists and the site surfaced three
+  // of them, so this page exists to make the other thirty-eight findable. Description names
+  // the playlist kinds, because that is what someone searching "Dalgo webinar" is after.
+  videos: {
+    title: 'Videos — Dalgo | Data Insights for Nonprofits',
+    // Stuti, 8 Dec 2026. Her line in full was 177 chars and the validator caps at 158, which is
+    // where Google truncates — past that the second sentence is cut mid-clause in the result.
+    // Her text, whole, for when she picks the trim herself:
+    //   "Explore Dalgo's collection of webinars, workshops and conversations with nonprofit
+    //    teams. Learn how organisations are solving data challenges and building better data
+    //    practices."
+    // ⛔ UNAPPROVED TRIM: "solving data challenges and" dropped to fit. Both her sentences and
+    // her framing survive; she has the call on which clause goes.
+    desc: 'Explore Dalgo\u2019s collection of webinars, workshops and conversations with nonprofit teams. Learn how organisations are building better data practices.',
   },
   pricing: {
     title: 'Pricing — Dalgo | Data Insights for Nonprofits',
@@ -130,6 +164,18 @@ for (const [page, { title, desc }] of Object.entries(PAGES)) {
   for (const [re, rep] of subs) {
     if (!re.test(html)) { problems.push(`${page}: no tag matching ${re.source.slice(0, 44)}`); continue; }
     html = html.replace(re, rep);
+  }
+
+  // og:image:width / :height / :alt. INSERTED rather than substituted, because the ten
+  // hand-written pages have no such tags to replace — and left idempotent, since this script
+  // runs on every build over its own previous output. Dimensions come from the file itself
+  // (scripts/lib/image-size.mjs), so swapping the card changes the numbers without an edit
+  // here, and a file that cannot be measured emits nothing rather than a guess.
+  html = html.replace(/\n?<meta property="og:image:(?:width|height|alt)" content="[^"]*"\/>/g, '');
+  const extra = ogImageMeta(OG_IMAGE, root, title);
+  if (extra) {
+    html = html.replace(/(<meta property="og:image" content="[^"]*"\/>)/,
+                        `$1\n${extra.trimEnd()}`);
   }
 
   // The retired category phrase also sits in the hand-written JSON-LD (Organization and

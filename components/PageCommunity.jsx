@@ -5,7 +5,6 @@
 // other page (10 Aug 2026).
 const CommunityHero = () => (
   <SiteHero
-    id="events"
     eyebrow="Community"
     headline={<>Join Dalgo's <span className="cvh-hl">Data Community</span></>}
     body="A place for nonprofits, funders, researchers, and data practitioners to work out how data and AI can do more for social impact."
@@ -15,7 +14,7 @@ const CommunityHero = () => (
         Join WhatsApp Community
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
-      <a className="cmh-btn cmh-btn-ghost" href="#past-videos">Browse Recordings</a>
+      <a className="cmh-btn cmh-btn-ghost" href="/videos">Browse Recordings</a>
     </>}
   />
 );
@@ -38,7 +37,7 @@ const CommunityNewsletters = () => {
     },
   ];
   return (
-    <section className="pg-section alt cmh-section" id="newsletters">
+    <section className="pg-section alt cmh-section cmh-section-first" id="newsletters">
       <div className="container">
         <div className="cmh-head section-head-center">
           <div className="pg-eyebrow">Newsletters</div>
@@ -130,12 +129,9 @@ const CommunityBlogs = () => {
 // 4 — Past webinar recordings. Reuses the .res-card-video pattern (thumb + play badge)
 // that already exists in the design system. Thumbnails localised to assets/videos/.
 const CommunityVideos = () => {
-  const videos = [
-    // Data Lifecycle leads — strongest educational asset, so it is the first thing after the hero.
-    { id: 'gY1Gif7Jh5w', title: 'Understanding the data lifecycle — a practical guide for NGOs', img: 'assets/videos/data-lifecycle.webp' },
-    { id: 'I04SqPYQHIs', title: 'Making decisions, driving impact: building effective data systems with Dalgo', img: 'assets/videos/making-decisions.webp' },
-    { id: 'xc1WwUU94wg', title: 'Enabling data ownership: SHOFCO’s journey with Dalgo', img: 'assets/videos/shofco-ownership.webp' },
-  ];
+  // ONE list, in components/EventsData.jsx, because /events shows the same recordings. A
+  // second copy here is how the old promoted event slots drifted out of step.
+  const videos = window.EVENT_RECORDINGS || [];
   const PLAYLIST = 'https://www.youtube.com/playlist?list=PLiBzunQ0ociM0qDfAYJ4Slx1boV03fovU';
   return (
     <section className="pg-section cmh-section cmh-section-first" id="past-videos">

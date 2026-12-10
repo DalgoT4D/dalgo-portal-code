@@ -17,6 +17,11 @@ const PlatformFor = () => {
       // `trial: true` resolves the href through trialCta() at render, so it follows the one
       // switch in site-config.js and picks up the staging nofollow like every other trial link.
       cta: { label: 'Start Your Free Trial', trial: true },
+      // Secondary route beside the trial, added 7 Dec 2026 when Documentation came out of the
+      // Resources menu. Only this card carries it, because only this card carries the trial
+      // button it sits beside — the other three tabs have no action at all, and a lone
+      // Documentation link under them would read as the card's main point.
+      cta2: { label: 'Read the Documentation', docs: true },
     },
     {
       label: 'Dashboards & Charts',
@@ -145,12 +150,20 @@ const PlatformFor = () => {
               height and the whole panel jumps when you switch to Data Integration. */}
           <div className="pf-card-foot" key={`f${i}`}>
             {!c.cta ? <span className="pf-cta-spacer" aria-hidden="true"></span> : (c.cta.href || c.cta.trial) ? (
+              <React.Fragment>
               <a className="pf-cta" href={c.cta.trial ? window.trialCta().href : c.cta.href}
                  target={(c.cta.trial ? window.trialCta().ext : c.cta.ext) ? '_blank' : undefined}
                  rel={window.relForHref(c.cta.trial ? window.trialCta().href : c.cta.href)}>
                 {c.cta.label}
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </a>
+              {c.cta2 && (
+                <a className="pf-cta2" href={c.cta2.docs ? window.SITE_CONFIG.DOCS_URL : c.cta2.href}
+                   target="_blank" rel="noopener" data-cta-location="product_workflow_docs">
+                  {c.cta2.label}
+                </a>
+              )}
+              </React.Fragment>
             ) : (
               <span className="pf-cta-wrap">
                 <button type="button" className="pf-cta pf-cta-pending" aria-disabled="true">

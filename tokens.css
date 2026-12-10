@@ -15,6 +15,26 @@
   --on-dark: #EAF2F0;
   --hairline-on-dark: rgba(255,255,255,.45); /* ghost-button border on navy bands — 3.8:1 vs --navy */
 
+  /* Mint — from the Lead Magnet Design System V3, added 27 Nov 2026.
+     The guide covers are drawn on Mint soft #F4FBF9, which is the same value as --surface-1.
+     On a --surface-1 thumbnail panel the cover's ground and the panel's ground were therefore
+     identical, so the artwork had no edge and the title on it stopped reading. These two sit
+     deeper than the cover, which is the system's own container rule: a Mint panel holding
+     lighter cards. COMPONENT USE ONLY — neither is a sanctioned section background. */
+  --mint: #E4F5EF;
+  --mint-deep: #D9F4EE;
+
+  /* Hero illustration ground — the two colours the mint-ground hero artwork actually ends on,
+     MEASURED off the assets (8 Dec 2026), not picked by eye. Sampling the full top and bottom
+     edge rows of assets/illus/data-pipeline.webp, assets/illus/dashboard-charts.webp and
+     assets/hero/resources.webp returns exactly one colour per edge on each: #B7EAE0 at the top,
+     #E7FBEF at the bottom. That is what lets .cvh-figure-mint extend past the artwork and fill
+     the hero container with no visible join — the frame carries on in the colour the picture
+     stopped in. If a hero illustration is ever re-authored on a different ground, re-sample it
+     and change these two, or the frame will show a seam. Not for use anywhere else. */
+  --illus-ground-top: #B7EAE0;
+  --illus-ground-bottom: #E7FBEF;
+
   /* Teal */
   --teal: #00BFA6;
   --teal-hover: #00A892;
@@ -101,15 +121,27 @@
                                  image / 720 without, which changed the headline measure
                                  between tabs). Matches the 1.12fr column at 1440. */
 
-  /* Hero content height — this token on every page, never the copy, the CTA count, or the
-     image's intrinsic size. Set to the tallest real copy stack measured in place at
-     --measure-hero-copy with the reserved CTA row: /privacy at 343px, rounded up to the next
-     8pt step. Anything lower and privacy alone grows past the floor, which is exactly the
-     content-driven height this system exists to prevent. The 3:2 frame renders ~315px, so the
-     remainder below it is a uniform ~29px sitewide.
-     Phase 1 (F5): floor released to 0 — hero height is content-driven, as in the
-     v2 demo. Was 344px with a 392px mid-range tier. */
-  --hero-h: 0px;
+  /* Hero content height — ONE token on every page, never the copy, the CTA count, or the
+     image's intrinsic size.
+
+     BACK TO A FLOOR, 7 Dec 2026, on Stuti's report that clicking between tabs jumps.
+     Phase 1 (F5) had released this to 0 so each hero was the height its own copy needed.
+     Measured consequence of that, across the twelve pages at 1025 / 1100 / 1280 / 1440 /
+     1680: the hero band ran 311px (/contact) to 450px (/consulting) — a 139px spread, so
+     the seam under the hero, and everything below it, landed somewhere different on every
+     tab. The headline alone accounts for 119px of it: /contact and /pricing set one line,
+     /product, /consulting and /events set three. Widening the copy column does not fix it
+     (measured at 596 / 640 / 680 / 720 — the line counts do not move, because the headline
+     is capped in ch by --measure-heading, not by the column), and the copy is not mine to
+     shorten.
+
+     456px is the tallest real hero measured at any desktop width (/consulting, 450px at
+     1440 and up) rounded to the next 8pt step. No page is clipped; the shortest page
+     (/contact, 311px) carries 145px of air to hold the rhythm. That dead space is the
+     price of the floor and it is the thing Phase 1 removed — if it reads worse than the
+     jump did, this one number goes back to 0 and nothing else changes.
+     The floor is desktop only: at 1024 the hero stacks and app.css sets min-height: 0. */
+  --hero-h: 456px;
 
   /* ============================================================
      TYPE SCALE — 9 steps (visual-system Phase 1, Sep 2026).

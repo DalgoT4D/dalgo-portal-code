@@ -29,6 +29,13 @@ const PAGES = [
   { slug: 'faq',           name: 'FAQ' },
   { slug: 'contact',       name: 'Contact' },
   { slug: 'community',     name: 'Community' },
+  // Added 8 Dec 2026. Both pages shipped on this branch and both are in sitemap.xml, but this
+  // list is hand-kept and was not updated with them, so llms.txt — the file an answer engine
+  // reads to find out what the site holds — listed neither. Caught in QA by diffing the two
+  // generators' page lists. The description still comes from each page's own built
+  // <meta name="description">, so nothing new is written here.
+  { slug: 'events',        name: 'Events' },
+  { slug: 'videos',        name: 'Videos' },
   { slug: 'meet-the-team', name: 'Meet the team' },
   { slug: 'privacy',       name: 'Privacy' },
 ];
@@ -55,6 +62,16 @@ function caseStudies() {
     .map((cs) => ({ cs, headline: window.caseStudyHeadline(cs), summary: cs.standfirst || window.caseStudyMeta(cs).desc }));
 }
 
+// The Education Hub, read the same way: evaluate the data file in a sandbox so this lists
+// exactly what the site renders. These are the pages most worth citing — a guide answers a
+// question an answer engine is actually asked ("how do we decide what to measure") in a way
+// a product page never will — and until now llms.txt did not mention a single one of them.
+function resources() {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'components/ResourcesData.jsx'), 'utf8'), { window });
+  return window.RESOURCES.map((r) => ({ r, summary: r.summary || '' }));
+}
+
 const lines = [
   '# Dalgo',
   '',
@@ -68,7 +85,13 @@ const lines = [
   '',
   ...caseStudies().map(({ cs, headline, summary }) => `- [${headline}](${ORIGIN}/case-studies/${cs.slug}): ${summary}`),
   '',
+  '## Guides and self assessments',
+  '',
+  `Free to read and download at ${ORIGIN}/resources.`,
+  '',
+  ...resources().map(({ r, summary }) => `- [${r.title}](${ORIGIN}/resources/${r.slug}): ${summary}`),
+  '',
 ];
 
 fs.writeFileSync(path.join(root, 'llms.txt'), lines.join('\n'));
-console.log(`llms.mjs: wrote llms.txt (${PAGES.length} pages, ${caseStudies().length} case studies)`);
+console.log(`llms.mjs: wrote llms.txt (${PAGES.length} pages, ${caseStudies().length} case studies, ${resources().length} resources)`);

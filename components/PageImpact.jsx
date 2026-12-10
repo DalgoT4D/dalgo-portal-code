@@ -162,7 +162,7 @@ const BrowseCaseStudies = () => {
             return (
               <a key={s.slug || i} className="si-card cst-card" href={href}
                  target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}
-                 data-cta-location="case_study_card">
+                 data-cta-location="case_study_card" data-cta-asset={s.slug}>
                 {/* Logo, title, standfirst, action — see the .cst-card block in app.css for
                     why this is text-led rather than built around the 1200x630 artwork. The
                     logo is decorative here: the <h3> beside it already names the partner, so

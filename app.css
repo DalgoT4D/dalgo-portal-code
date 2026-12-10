@@ -159,7 +159,14 @@ p strong, li strong { font-weight: 600; color: inherit; }
    narrower measure so only the description gets the extra width. */
 .section-head-center { text-align: center; max-width: 1120px; margin: 0 auto var(--s-6); }
 .section-head-center .section-title { max-width: var(--measure-heading-wide); margin-left: auto; margin-right: auto; }
-.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1080px; }
+/* The cap is the container, not a number under it. At 1080 the home page's first section
+   description rendered THREE lines at 1440 — a hard-rule failure — while 40px of the
+   1120px container sat unused beside it. Measured 7 Dec 2026: 1080 and 1100 both give 3
+   lines, 1120 gives 2. Widening the container is the sanctioned fix; the copy is Stuti's.
+   The build gate missed this because its glyph-advance model runs about 1% light, which
+   is enough to matter on a line that lands within a word of the boundary — FUDGE raised
+   in scripts/check-copy-length.mjs in the same change. */
+.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1120px; }
 .section-head-center .se-sub { max-width: 1080px; }
 .cvc-section .section-head-center { max-width: none; }
 
@@ -236,7 +243,11 @@ p strong, li strong { font-weight: 600; color: inherit; }
 /* padding-top clears the close button (top: 18px + 32px tall = 50px) with air. The heading
    used to occupy this space; with it gone the X floated over the first row's top-right
    corner, overlapping it by 24px. */
-.evt-popup-card.is-list { max-width: 460px; text-align: left; padding: var(--s-5) var(--s-5) var(--s-4); }
+/* WIDER THAN IT WAS. The list used to hold two city names ("Delhi", "Bangalore") and
+   460px was plenty; it now holds the events' own Luma titles, which run to eight or nine
+   words, beside a chip that can read "Registration closed". At 460 the title column was
+   squeezed to about twelve characters and wrapped to five lines. */
+.evt-popup-card.is-list { max-width: 600px; text-align: left; padding: var(--s-5) var(--s-5) var(--s-4); }
 @media (max-width: 420px) {
   .evt-popup-card.is-list { padding: var(--s-4) var(--s-4) var(--s-4); }
   /* The action can sit under the city on the narrowest screens rather than being squeezed
@@ -270,25 +281,30 @@ p strong, li strong { font-weight: 600; color: inherit; }
 /* The row IS the registration link, so it names its action at its own trailing edge. Two
    parallel choices rather than two cards: no thumbnail, type does the separating, and
    space-between is what makes them read as parallel rather than as a stack of blocks. */
-.evt-popup-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); text-decoration: none; padding: var(--s-2) var(--s-3); border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface-0); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.evt-popup-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); text-decoration: none; padding: var(--s-3); border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface-0); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
 .evt-popup-row:hover { border-color: color-mix(in srgb, var(--teal) 40%, transparent); background: var(--surface-1); text-decoration: none; box-shadow: var(--shadow-sm); }
 .evt-popup-row:hover .evt-popup-rowcta { background: color-mix(in srgb, var(--teal) 20%, #fff); border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
 .evt-popup-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.evt-popup-rowtext { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.evt-popup-rowtext { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 /* The city leads, because the city is what the reader is choosing between. Both events share
    one title and it is in the heading; printing it per row gave two identical bold lines with
    the distinguishing word buried second in the meta line underneath. */
 /* Luma poster per row. 128px (not the old 92px) so the artwork reads as artwork; the row
    is a flex line of thumb | city+date | action, and only the middle one flexes. */
-.evt-popup-thumb { flex: 0 0 auto; width: 104px; aspect-ratio: 800 / 420; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-1); }
+/* SQUARE, because Dalgo's event artwork is square (900x900 from Luma). The 800/420 crop
+   this replaced was cut for the old landscape social cards and sliced the top and bottom
+   off every current cover, date included. */
+.evt-popup-thumb { flex: 0 0 auto; width: 88px; aspect-ratio: 1 / 1; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-1); }
 .evt-popup-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.evt-popup-rowtitle { font-size: 16px; font-weight: 650; line-height: 1.3; letter-spacing: -.005em; color: var(--ink); }
+.evt-popup-rowtitle { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.3; letter-spacing: -.005em; color: var(--ink); }
 .evt-popup-rowmeta { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 /* Named affordance, not a bare chevron: the row's action is legible without hovering. The arrow
    advances 2px on hover — the row's one authored movement. */
 /* The whole row is the anchor; this is the visible affordance, so it is styled as the button
    it stands in for. Teal-tinted chip + teal border is the sheet's existing chip treatment. */
-.evt-popup-rowcta { flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--s-1); padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); font-size: 13.5px; font-weight: 650; color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 12%, #fff); border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.evt-popup-rowcta { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; gap: var(--s-1); padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); font-size: 13.5px; font-weight: 650; color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 12%, #fff); border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.evt-popup-rowcta.is-closed { color: var(--pending-ink); background: var(--pending-bg); border-color: var(--pending-border); }
+.evt-popup-row:hover .evt-popup-rowcta.is-closed { background: var(--pending-bg); border-color: var(--pending-border); }
 .evt-popup-rowcta svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur) var(--ease); }
 .evt-popup-row:hover .evt-popup-rowcta svg { transform: translateX(2px); }
 @media (prefers-reduced-motion: reduce) {
@@ -304,17 +320,31 @@ p strong, li strong { font-weight: 600; color: inherit; }
    centred block, so they flowed onto one line with the link jammed against the button. */
 /* display:table shrink-wraps to the text, so auto margins centre it in the centred card and
    the list card's left alignment is untouched. */
-/* Narrow screens: keep all three on ONE line — the action wrapping to its own row cost ~50px
-   per card and, once Register became a chip, stretched it into a full-width tinted bar. Every
-   part gives up a little instead: artwork 84px, city 15px, chip on tighter padding. That is
-   ~64px per card against ~112px wrapped, so both cities stay comparable at a glance. */
-@media (max-width: 420px) {
-  .evt-popup-row { gap: var(--s-2); padding: var(--s-2); }
-  .evt-popup-thumb { width: 84px; }
+/* Narrow screens: the chip drops to its own row.
+   The rule this replaces kept artwork, text and chip on ONE line, which worked when a row
+   read "Delhi · 12 October" beside a "Register" chip. It does not work now. The rows carry
+   the events' real Luma titles and a chip that can read "Registration closed", and the
+   nowrap on the meta line pushed the card wider than a 375px screen — the date ran off the
+   right edge and the title wrapped to one word per line. So at 520 and below the row
+   becomes two rows: artwork and text, then the action full width beneath them. It costs
+   about 44px per event and nothing is cut off.
+   Font sizes here stay off the 9-step scale by design (CLAUDE.md: the event bar and pop-up
+   are a deliberate 14px exception). */
+@media (max-width: 520px) {
+  .evt-popup-card.is-list { padding: var(--s-4) var(--s-3) var(--s-3); }
+  .evt-popup-row {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--s-2) var(--s-3); padding: var(--s-3);
+  }
+  .evt-popup-thumb { width: 72px; }
   .evt-popup-rowtitle { font-size: 15px; }
-  .evt-popup-rowcta { padding: var(--s-1) var(--s-2); gap: var(--s-1); font-size: 13px; }
+  /* Row 2, spanning both columns, so the chip is a full-width target rather than a
+     44px-tall sliver beside a three-line title. */
+  .evt-popup-rowcta {
+    grid-column: 1 / -1; justify-content: center; min-height: 40px;
+    padding: var(--s-2) var(--s-3); font-size: 13px; white-space: normal;
+  }
   .evt-popup-rowcta svg { width: 14px; height: 14px; }
-  .evt-popup-rowmeta { white-space: nowrap; }
 }
 
 @keyframes evtPopupBgIn { to { opacity: 1; } }
@@ -335,9 +365,16 @@ p strong, li strong { font-weight: 600; color: inherit; }
 .nav-dd { position: relative; display: inline-flex; }
 .nav-dd-trigger { display: inline-flex; align-items: center; gap: var(--s-1); }
 .nav-dd-caret { width: 13px; height: 13px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; transition: transform var(--dur) var(--ease); }
-.nav-dd:hover .nav-dd-caret, .nav-dd-trigger.is-open .nav-dd-caret { transform: rotate(180deg); }
+.nav-dd-trigger.is-open .nav-dd-caret { transform: rotate(180deg); }
 .nav-dd-menu { position: absolute; top: 100%; left: 0; min-width: 210px; background: var(--surface-0); border-radius: var(--r-md); box-shadow: var(--shadow-lg); padding: var(--s-2); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), visibility var(--dur-fast) var(--ease); z-index: 60; }
-.nav-dd:hover .nav-dd-menu, .nav-dd-menu.is-open, .nav-dd:focus-within .nav-dd-menu { opacity: 1; visibility: visible; transform: translateY(4px); }
+/* REACT OWNS THE PANEL, AND ONLY REACT. The old rule also opened on :focus-within,
+   then on :has(:focus-visible) — both fought the component. A mouse click leaves focus
+   on the trigger, so :focus-within held the panel open over the page after it had been
+   clicked shut; :focus-visible fixed that but broke Escape, which clears React's state
+   while focus stays on the trigger, so the panel stayed painted open with
+   aria-expanded="false". Keyboard users lose nothing: Enter and Space on a <button>
+   fire the same click handler, so .is-open covers them already. */
+.nav-dd-menu.is-open { opacity: 1; visibility: visible; transform: translateY(4px); }
 .nav-dd-menu a { display: block; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); font-size: 14px; color: var(--ink); }
 .nav-dd-menu a:hover { background: var(--surface-1); color: var(--teal-ink); }
 /* Resources panel — grouped columns with descriptions + ONE featured card (psychology #3, #4, #10) */
@@ -347,11 +384,15 @@ p strong, li strong { font-weight: 600; color: inherit; }
    actually there, so refilling the slot restores the two-column width on its own.
    310px is the width the links column already occupied inside the old 480, so the item
    descriptions keep the single line they had rather than wrapping in a narrower panel. */
-#nav-dd-resources { display: flex; gap: var(--s-2); min-width: 310px; padding: var(--s-3); }
+/* ONE COLUMN since 7 Dec 2026. Four rows do not need two columns, and the two-column split
+   is what made the menu read as a hierarchy it did not have. Width is set by the longest
+   description, not guessed. */
+#nav-dd-resources { display: flex; gap: var(--s-2); min-width: 324px; padding: var(--s-2); }
 #nav-dd-resources:has(.nav-dd-featcard) { min-width: 480px; }
 .nav-dd-col { display: flex; flex-direction: column; gap: 2px; min-width: 220px; }
 .nav-dd-col-label { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: var(--s-1) var(--s-3) var(--s-2); }
-.nav-dd-menu a.nav-dd-item { display: flex; flex-direction: column; gap: 1px; padding: var(--s-2) var(--s-3); }
+.nav-dd-menu a.nav-dd-item { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); }
+.nav-dd-item-tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .nav-dd-item-t { font-weight: 600; font-size: 14px; color: var(--ink); }
 .nav-dd-item-d { font-size: 12.5px; color: var(--ink-2); }
 .nav-dd-menu a.nav-dd-featcard { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-2) var(--s-3); max-width: 264px; border-radius: var(--r-md); }
@@ -395,10 +436,11 @@ p strong, li strong { font-weight: 600; color: inherit; }
   display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(40px, 5vw, 72px);
   align-items: start; min-height: var(--hero-h);
 }
-/* --hero-h (336px) is the tallest real copy stack, measured at the 596px column with a
-   reserved CTA row on every page. Sizing the floor to that means no page is ever clipped
-   and no page carries a hole: the 3:2 frame is 312px, so the remainder is a uniform 24px
-   on all ten pages. Do not set a per-page hero height. */
+/* --hero-h is the tallest real hero measured across every page at every desktop width,
+   rounded up to the 8pt ladder (456px — see tokens.css for the measurements and the reason
+   it came back on 7 Dec 2026). Sizing the floor to that means no page is clipped and every
+   page's hero ends at the same height, so the seam under it does not move as you click
+   between tabs. Do not set a per-page hero height: change the one token or nothing. */
 .cvh-grid-solo { /* awaiting artwork — same grid and height so nothing jumps meanwhile */ }
 .cvh-copy { min-width: 0; max-width: var(--measure-hero-copy); }
 .cvh-eyebrow { margin-bottom: var(--s-4); }
@@ -424,10 +466,26 @@ p strong, li strong { font-weight: 600; color: inherit; }
    height is navy, so the frame reads as a product panel holding a screen rather than a grey
    letterbox. These img/iframe rules must stay AFTER .cvh-figure img above: same specificity, so
    source order is what stops the poster being stretched to 3/2 and cropped. */
-.cvh-figure-video { background: var(--navy); display: grid; place-items: center; }
+/* THE FRAME TAKES THE POSTER'S OWN SHAPE — no fixed ratio, no letterbox (Stuti, 7 Dec 2026).
+   History, so this is not "fixed" back: the frame was pinned to 3/2 and the poster was
+   object-fit:cover'd into it. That worked on live because /product's poster is itself 3/2.
+   Then --hero-h put a 456px floor under the band, the figure stretched to 472x456 (1.034),
+   and cover started cutting 31% off the poster's width. Switching the poster to `contain`
+   stopped the crop but paid for it in navy: 95px of bar above and below, which reads as a
+   black border around the thumbnail and is NOT what the live site shows.
+   Neither symptom is the problem. The problem is forcing one ratio on two different posters
+   (/product is 1440x960, /videos is 1280x720). So the figure is sized by its image: no
+   aspect-ratio, image at width:100% height:auto. Zero crop and zero bars on both, whatever
+   a future poster's shape is. The navy only shows once the iframe mounts, where
+   .cvh-video-inner holds the 16/9 YouTube needs. */
+.cvh-figure-video { background: var(--navy); display: block; aspect-ratio: auto; }
 .cvh-video-inner { position: relative; width: 100%; aspect-ratio: 16 / 9; }
 .cvh-video-inner iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-.cvh-video-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+/* Static, not inset:0 — it is what gives the ratio-less figure its height. Relative so the
+   play badge still has a positioned ancestor to sit in. */
+.cvh-video-play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+/* Overrides .cvh-figure img's width/height/object-fit by source order at equal specificity. */
+.cvh-video-play img { width: 100%; height: auto; object-fit: fill; }
 .cvh-video-play:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .cvh-video-play:hover .res-play { background: var(--teal-hover); }
 /* Illustration: the mint gradient is baked into the asset, full-bleed to all four edges,
@@ -1070,7 +1128,21 @@ p strong, li strong { font-weight: 600; color: inherit; }
 .pf-checks li { display: flex; align-items: flex-start; gap: var(--s-3); font-size: 15.5px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
 .pf-check-ic { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; margin-top: 1px; background: color-mix(in srgb, var(--teal) 12%, #fff); display: grid; place-items: center; }
 .pf-check-ic svg { width: 13px; height: 13px; fill: none; stroke: var(--teal-hover); stroke-width: 2.6; }
-.pf-card-foot { padding: var(--s-5) var(--s-5) var(--s-5); }
+/* The foot now holds two actions on the one card that has them, so it is a row rather than a
+   single block. align-items:center keeps the secondary link on the primary button's optical
+   centre; it wraps below on a narrow card instead of squeezing the button. */
+.pf-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); padding: var(--s-5); }
+/* SECONDARY, and deliberately not a second pill: two pills side by side read as a choice
+   between equals, and this is the answer to a doubt rather than the thing we want clicked.
+   Same uppercase label mechanics as .pf-cta so the pair sit on one line. */
+.pf-cta2 {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--teal-ink); border-bottom: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.pf-cta2:hover { color: var(--ink); border-bottom-color: var(--ink); text-decoration: none; }
+.pf-cta2:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .pf-cta-wrap { display: inline-flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
 .pf-cta { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: var(--s-4) var(--s-5); }
 .pf-cta-pending { background: var(--surface-2); color: var(--ink-2); cursor: default; box-shadow: none; }
@@ -1527,6 +1599,11 @@ html, body { max-width: 100%; overflow-x: clip; }
   }
 }
 
+/* The nav keeps its own breakpoint block, but back at 1024 — the same number as everything
+   else. It was briefly 1119: a seventh top-level tab (Upcoming) pushed the desktop row to
+   1100px and "Case Studies" wrapped below that. The tab moved back into the Resources menu
+   on 7 Dec 2026, so the row fits again and the raised breakpoint has no cause. Measured
+   after the revert, not assumed — see the nav QA note in the commit. */
 @media (max-width: 1024px) {
   .nav-links, .nav-right { display: none; }
   .nav-inner { padding: 0 var(--s-4); }
@@ -1551,6 +1628,9 @@ html, body { max-width: 100%; overflow-x: clip; }
   .nav-m-sub a:hover { color: var(--teal-ink); }
   .nav-m-ctas { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-4); }
   .nav-m-ctas .btn { width: 100%; justify-content: center; min-height: 48px; font-size: 16px; }
+}
+
+@media (max-width: 1024px) {
   /* Stacked hero. The height floor is released through --hero-h (tokens.css keys the same
      1024px breakpoint — keep them in step). The frame keeps its 3:2 ratio but needs a
      ceiling, or it spans the whole container once the 0.88fr column stops bounding it. */
@@ -2176,19 +2256,14 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
 /* --- Filter chips --------------------------------------------------------------------- */
 /* Real buttons with aria-pressed, not links: filtering changes nothing in the URL, so a link
    would promise navigation it does not perform. 44px min target on touch. */
-.rsl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
-.rsl-chip { min-height: 36px; padding: 8px 16px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--surface-0); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: var(--r-pill); cursor: pointer; transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
-.rsl-chip:hover { border-color: var(--teal); color: var(--ink); }
-.rsl-chip.is-on { color: #fff; background: var(--teal-ink); border-color: var(--teal-ink); }
-
 /* --- Featured ------------------------------------------------------------------------- */
 .rsl-feat { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; padding: 24px; margin: 0 0 32px; background: var(--surface-1); border-radius: var(--r-xl); text-decoration: none; transition: box-shadow var(--dur) var(--ease); }
 .rsl-feat:hover { box-shadow: var(--shadow-card); }
-.rsl-feat-thumb { display: block; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); }
-.rsl-feat-thumb img { width: 100%; height: auto; display: block; }
+.rsl-feat-thumb { display: block; padding: 16px; border-radius: var(--r-md); overflow: hidden; background: linear-gradient(160deg, var(--mint) 0%, var(--mint-deep) 100%); }
+.rsl-feat-thumb img { width: 100%; height: auto; display: block; border-radius: var(--r-sm); box-shadow: var(--shadow-card); }
 .rsl-feat-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .rsl-feat-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
-.rsl-feat-title { font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+.rsl-feat-title { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
 .rsl-feat-sum { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .rsl-feat-meta { font-size: 13.5px; color: var(--ink-2); }
 
@@ -2203,13 +2278,13 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
    is the identifying part — logo, stage pill, title, and the lifecycle panel — and the full
    cover is shown uncropped on the resource page, which is where it is actually read. The
    artwork itself is untouched; this is a frame, not a restyle. */
-.rsl-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-1); border-bottom: 1px solid var(--hairline); }
-.rsl-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+.rsl-thumb { display: flex; align-items: center; justify-content: center; height: 320px; padding: 24px; overflow: hidden; background: linear-gradient(160deg, var(--mint) 0%, var(--mint-deep) 100%); border-bottom: 1px solid var(--hairline); }
+.rsl-thumb img { max-height: 100%; max-width: 100%; width: auto; height: auto; display: block; border-radius: var(--r-sm); box-shadow: var(--shadow-card); }
 .rsl-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px 20px 22px; flex: 1; }
 .rsl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .rsl-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 3px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 10%, #fff); border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); }
 .rsl-tag-draft { color: var(--pending-ink); background: var(--pending-bg); border-color: var(--pending-border); }
-.rsl-title { font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.rsl-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
 .rsl-sum { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .rsl-meta { margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--ink-2); }
 .rsl-empty { margin: 0; padding: 32px 0; font-size: 16px; color: var(--ink-2); }
@@ -2231,8 +2306,8 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
    serve both layouts: side by side above 1024, stacked with the form last below it. */
 .rsd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; }
 .rsd-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; margin: 0 0 32px; }
-.rsd-cover { margin: 0; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); }
-.rsd-cover img { width: 100%; height: auto; display: block; }
+.rsd-cover { margin: 0; padding: 12px; border-radius: var(--r-md); overflow: hidden; background: linear-gradient(160deg, var(--mint) 0%, var(--mint-deep) 100%); }
+.rsd-cover img { width: 100%; height: auto; display: block; border-radius: var(--r-sm); box-shadow: var(--shadow-card); }
 .rsd-head-copy { display: flex; flex-direction: column; gap: 12px; }
 .rsd-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .rsd-h1 { margin: 0; }
@@ -2315,8 +2390,6 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
      rule above already says 16px, but it is a bare element selector (0,0,1) and loses to
      .cf-field input (0,1,1) — so the hub's own fields have to say it at class level. */
   .cf-field input, .cf-field select, .rsl-news-form input, .np-form input { font-size: 16px; }
-  /* Touch targets match the site's buttons rather than the 36px they take on the desktop row. */
-  .rsl-chip { min-height: 44px; padding: 10px 18px; }
   .asm-opt { min-height: 48px; }
   .rsl-news-form { flex-direction: column; }
   .rsl-news-form input { min-width: 0; width: 100%; }
@@ -2333,7 +2406,187 @@ main :is(.faq-a p, .legal p, .privacy-body p) { text-wrap: pretty; }
   .rsl-feat-title { font-size: 22px; }
   .rsf-thanks-h { font-size: 24px; }
 }
-.rsl-live { margin: 32px 0 0; font-size: 15px; color: var(--ink-2); }
+/* ═══════ EVENTS — /events ═══════════════════════════════════════════════════
+   The permanent home for sessions. Three pieces: the lead event (one, large),
+   the rest as rows, and the recordings strip, which reuses .res-card-video
+   exactly as the community page uses it.
+   Everything here sits on the --s-* ladder and the 9-step type scale; the only
+   fixed pixel values are the two artwork columns (320 / 132), which are image
+   widths rather than spacing. ═════════════════════════════════════════════ */
+
+/* Tag pills — the same plate as .rsl-tag so an event and a guide label alike.
+   The mode tag (Online / In person) is deliberately the quieter of the two: the
+   kind of session is the useful distinction, where it happens is a detail. */
+.evp-tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.evp-tag {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 3px 10px;
+  border-radius: var(--r-pill); font-size: var(--fs-micro); line-height: var(--lh-micro);
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 10%, #fff);
+  border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent);
+}
+/* .evp-tag-mode went with the second pill. The deadline it used to carry is .evp-deadline,
+   directly above the way in. Nothing emits the class, so no rule ships for it. */
+
+/* ---- THE TAB BAR ----
+   The site's own nav underline, horizontal, 44px tall so it is a real target. Not a pill
+   row: the nav already teaches this reader that an underline means "where you are", and
+   reusing it costs no new vocabulary. */
+.evp-tabs {
+  display: flex; flex-wrap: wrap; gap: var(--s-6);
+  border-bottom: 1px solid var(--hairline); margin-bottom: var(--s-7);
+}
+.evp-tab {
+  position: relative; display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 0 var(--s-3); margin-bottom: -1px;
+  background: none; border: 0; cursor: pointer;
+  font-family: inherit; font-size: var(--fs-lede); line-height: var(--lh-lede);
+  font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.evp-tab:hover { color: var(--ink); }
+.evp-tab.is-active { color: var(--ink); border-bottom-color: var(--teal); }
+.evp-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--r-sm); }
+/* The count, so the tab says how much is behind it before it is opened. */
+.evp-tab-n {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px;
+  padding: 0 6px; border-radius: var(--r-pill);
+  font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: 700;
+  color: var(--ink-2); background: var(--surface-1);
+}
+.evp-tab.is-active .evp-tab-n { color: var(--teal-ink); background: color-mix(in srgb, var(--teal) 12%, #fff); }
+.evp-panel[hidden] { display: none; }
+.evp-panel-title { margin: 0; font-size: var(--fs-sub); line-height: var(--lh-sub); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
+.evp-panel-sub { margin: var(--s-3) 0 var(--s-6); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); max-width: var(--measure-lede); }
+
+/* ---- THE CARD ----
+   One grid, three across, on the .si-card plate the rest of the site's grids use. The cover
+   is full-bleed to the card's top corners with a hairline under it — these posters are
+   near-white at the edge, so without the rule they bleed into the plate. Square because the
+   artwork is square: cropping a poster to a landscape band cuts its own words off. */
+.evp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
+.evp-card { border-radius: var(--r-xl); box-shadow: var(--shadow-card); }
+.evp-card.is-closed { cursor: default; }
+.evp-card.is-closed:hover { transform: none; box-shadow: var(--shadow-card); }
+.evp-cover {
+  display: block; aspect-ratio: 1; overflow: hidden;
+  background: var(--surface-1); border-bottom: 1px solid var(--hairline);
+}
+.evp-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.evp-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-5); }
+.evp-card-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
+/* Three facts, one per line. Stacked rather than wrapped inline: in a third-width column an
+   inline run broke in the middle of a date, which is worse than three short lines. */
+.evp-facts { display: flex; flex-direction: column; gap: var(--s-1); }
+.evp-fact { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.evp-ico { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The deadline sits directly above the way in, because it is a condition on taking it. */
+.evp-deadline { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 600; color: var(--ink); }
+.evp-go { margin-top: var(--s-1); padding-top: 0; }
+
+/* Registration closed is a STATE, not a disabled button: a button that looks dead
+   but still navigates is worse than a line of text that says what is true. */
+.evp-closed {
+  display: inline-flex; align-items: center; min-height: 40px; padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill); font-size: var(--fs-ui); line-height: var(--lh-ui); font-weight: 600;
+  color: var(--pending-ink); background: var(--pending-bg); border: 1px solid var(--pending-border);
+}
+
+/* A section between sessions is the normal state, so it gets a proper block — heading,
+   sentence, button — on the same white card plate the events sit on, rather than a line of
+   grey text where cards were. Sized one step under an event title so an empty column never
+   out-ranks a column that has something in it. */
+.evp-empty {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3);
+  padding: var(--s-6) var(--s-5);
+  background: var(--surface-0); border-radius: var(--r-xl); box-shadow: var(--shadow-card);
+}
+.evp-empty-h { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.evp-empty-p { margin: 0; font-size: var(--fs-ui); line-height: var(--lh-ui); color: var(--ink-2); }
+
+/* The grid narrows with the viewport; nothing else about the card changes, because the
+   card is already the minimum it can be. The tab bar needs no breakpoint — two tabs of one
+   or two words wrap on their own flex row if they ever have to. */
+@media (max-width: 1024px) {
+  .evp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .evp-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  /* The cover stays SQUARE here too. Cropping it to 4/3 for height took the Dalgo logo off
+     the top of Dalgo's own poster, which is a worse trade than 340px of a phone screen —
+     and the artwork is the thing the card is selling. */
+  .evp-tabs { gap: var(--s-5); }
+  .evp-tab { font-size: var(--fs-body); }
+}
+
+/* ═══════ VIDEOS — playlist cards on /videos ══════════════════════════
+   A playlist is a shelf, not a video, so it carries a count rather than a duration and the
+   thumbnail is its first video's. Same .si-card plate as every other grid card on the site;
+   the only additions are the 16:9 thumb and the count. The play glyph is .res-play, exactly
+   as the single-video cards above use it, so a playlist and a video read as the same family.
+   ════════════════════════════════════════════════════════════════════════ */
+.vid-pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vid-pl { display: flex; flex-direction: column; overflow: hidden; }
+.vid-pl-thumb {
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--surface-2); border-bottom: 1px solid var(--hairline);
+}
+.vid-pl-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* THE YOUTUBE STACK PANEL. Not a corner badge: a panel down the right of the thumbnail
+   carrying a stack glyph and the count, which is the shape YouTube has used for a playlist
+   tile for a decade and the one a visitor arriving from the channel already reads as "this
+   opens a list". Navy rather than YouTube's black so it belongs to this palette; 38% is the
+   proportion YouTube uses and it survives down to the one-column breakpoint.
+   The thumbnail under it is the playlist's first video, so the left 62% still shows real
+   artwork — the panel never covers the subject. */
+.vid-pl-stack {
+  position: absolute; inset: 0 0 0 auto; width: 38%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; background: rgba(10,37,64,.80); color: #fff;
+  backdrop-filter: saturate(140%) blur(1px);
+}
+.vid-pl-stack-ic { width: 22px; height: 22px; }
+.vid-pl-stack-ln  { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.vid-pl-stack-tri { fill: #fff; stroke: none; }
+.vid-pl-stack-n { font-size: var(--fs-card); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.vid-pl-stack-l { font-size: var(--fs-micro); line-height: var(--lh-micro); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .82; }
+.vid-pl:hover .vid-pl-stack, .vid-pl:focus-visible .vid-pl-stack { background: rgba(10,37,64,.88); }
+.vid-pl-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-5); }
+.vid-pl-title { margin: 0; font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+@media (max-width: 1024px) { .vid-pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px)  { .vid-pl-grid { grid-template-columns: 1fr; } }
+
+/* ASSESSMENTS and the FILTER CHIPS used to be styled here. Both are gone with the markup:
+   /resources carries one shelf of guides and no filter row, and data-maturity is not in
+   RESOURCES. The rules are in git if either comes back; a stylesheet carrying selectors
+   nothing emits is how app.css grew the last time. */
+
+/* .nav-m-sub-label was the drawer's group heading. The drawer list is flat now, so nothing
+   emits it. */
+
+/* The Resources menu is one narrow column again, so it no longer needs the right-anchor
+   override that kept the two-column version inside the viewport below 1240px. */
+
+
+/* ---- Education Hub capture flow + guide explainer -------------------------------------
+   Ported from the capture-flow preview (stuti/education-hub-capture-flow) on 7 Dec 2026 so
+   localhost renders the same /resources the team has been reviewing. The mint panel on the
+   thumbs and covers above is part of the same port: the covers are drawn on Mint soft
+   #F4FBF9, the exact value of --surface-1, so on a flat --surface-1 panel the artwork had no
+   edge at all and the title on it stopped reading. The two mint tints sit deeper than the
+   cover — a mint panel holding lighter cards, which is the Lead Magnet system's own
+   container rule.
+   ---------------------------------------------------------------------------------------- */
+.rsd-explain { margin: 0 0 32px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.rsf-req { margin-left: 4px; color: var(--error); font-weight: 600; }
+.rsf.rsf-embed { padding: 0; background: none; box-shadow: none; border-radius: 0; gap: 16px; }
+.rsf-embed-frame { border-radius: var(--r-lg); box-shadow: var(--shadow-card); background: var(--surface-0); overflow: hidden; }
+.rsf-embed-frame iframe { display: block; width: calc(100% + 36px); max-width: none; margin-left: -18px; border: 0; }
+.rsf-deadend { padding: 16px; border: 1px dashed var(--hairline); border-radius: var(--r-md); background: var(--surface-1); }
+.rsf-deadend p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.rsf-deadend .rsf-deadend-h { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+
 /* ============================================================================
    PHASE 1 — VISUAL SYSTEM (Sep 2026)
    Type scale, hero rhythm, buttons, section-head/grid spacing, logo band, shell.
@@ -2418,9 +2671,60 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
 .cvh-grid { gap: clamp(40px, 5vw, 64px); }
 @media (min-width: 1025px) {
   .cvh-grid { align-items: stretch; }
-  .cvh-copy { display: flex; flex-direction: column; justify-content: center; }
+  /* flex-start, NOT center (8 Dec 2026). This said `center` from Phase 1, when --hero-h was 0:
+     the copy column's height equalled its content height, so centring inside it was a no-op and
+     nobody noticed. The 456px floor of 7 Dec made it live, and it then pushed the whole copy
+     stack down by half the leftover air — measured at 1440: +49px on /, +54 /pricing, +65
+     /resources, +72 /contact, +3 /consulting. A 69px spread in where the eyebrow and H1 start,
+     which is the first thing the eye lands on, and it contradicts this system's own invariant
+     at the top of the HERO SYSTEM block: "the eyebrow and the frame's top edge share one line
+     (delta 0)". The floor's job is to hold the seam under the band steady, and it still does —
+     the air it creates belongs BELOW the CTA, not split above and below the headline. */
+  .cvh-copy { display: flex; flex-direction: column; justify-content: flex-start; }
   .cvh-visual { align-self: stretch; display: flex; }
   .cvh-figure:not(.cvh-figure-illus):not(.cvh-figure-video) { height: 100%; aspect-ratio: auto; flex: 1; }
+  /* ── Mint-ground artwork fills the hero container (Stuti, 8 Dec 2026) ──────────────────
+     Her report: the hero image on /product is visibly smaller than the one on /consulting.
+     Measured at 1440 — photo heroes (/, /consulting, /events) render 472x456 and fill the
+     column; /product, /pricing and /resources rendered 472x314 and floated centred, 142px
+     short, starting 71px below the eyebrow.
+
+     The 7 Dec fix for that gap was `align-self: center`, because the alternative at the time
+     was object-fit:cover scaling the artwork up until 31% of its WIDTH was cropped — on
+     /pricing that cut the left-hand chart card clean in half. Centring avoided the crop by
+     giving up on the container.
+
+     There is a third option, and it is the one here, because these assets allow it: sampling
+     the full top and bottom edge rows of all three returns exactly ONE colour per edge
+     (#B7EAE0 / #E7FBEF — see --illus-ground-* in tokens.css). So the frame fills the
+     container, the artwork sits inside it uncropped at `contain`, and the frame paints the
+     two colours the artwork itself ends on. The join is invisible: the picture does not stop,
+     the ground carries on. The hard stop at 50% is what keeps each band its own flat colour
+     rather than a gradient running at a different rate from the artwork's.
+
+     Frame size now matches the photo heroes and the top edge is back on the eyebrow's line,
+     which is this system's stated invariant. The ARTWORK is still 472x314 — a 3:2 asset
+     cannot fill a 472x456 box without being cropped or distorted. Making the picture itself
+     bigger needs the illustrations re-authored nearer the container's ratio; that is an asset
+     job, not a CSS one. */
+  .cvh-figure-illus, .cvh-figure-mint {
+    align-self: stretch; height: 100%; flex: 1; aspect-ratio: auto;
+    background: linear-gradient(to bottom,
+      var(--illus-ground-top) 0 50%, var(--illus-ground-bottom) 50% 100%);
+  }
+  /* contain, so nothing is cropped. Overrides .cvh-figure img (cover) and .cvh-video-play img
+     (fill) — both are single-class selectors, and these two are as well, so SOURCE ORDER is
+     what decides it and this block loads last. */
+  .cvh-figure-illus img, .cvh-figure-mint .cvh-video-play img { object-fit: contain; }
+  /* .cvh-video-play is the button holding the poster. It has to stretch too, or the figure
+     fills the container while the button inside it keeps the poster's height and the gradient
+     shows above the artwork instead of around it. */
+  .cvh-figure-mint .cvh-video-play { height: 100%; display: flex; }
+  /* A YouTube still is NOT mint-ground artwork: /videos' poster has a mixed edge (white, navy
+     and grey along one row), so there is no colour the frame could carry on in. It keeps its
+     own height, centred on navy. Only a figure explicitly marked ground:'mint' gets the
+     treatment above. */
+  .cvh-figure-video:not(.cvh-figure-mint) { align-self: center; }
 }
 .cvh-eyebrow { margin-bottom: var(--s-4); }
 .cvh-h1      { margin: 0 0 var(--s-5); }
@@ -2447,7 +2751,14 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
 
 /* ---- 6. SECTION HEADS + GRIDS ---- */
 .section-head, .section-head-center { margin: 0 auto var(--s-7); }
-.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1080px; }
+/* The cap is the container, not a number under it. At 1080 the home page's first section
+   description rendered THREE lines at 1440 — a hard-rule failure — while 40px of the
+   1120px container sat unused beside it. Measured 7 Dec 2026: 1080 and 1100 both give 3
+   lines, 1120 gives 2. Widening the container is the sanctioned fix; the copy is Stuti's.
+   The build gate missed this because its glyph-advance model runs about 1% light, which
+   is enough to matter on a line that lands within a word of the boundary — FUDGE raised
+   in scripts/check-copy-length.mjs in the same change. */
+.section-head-center .section-sub { margin: var(--s-4) auto 0; max-width: 1120px; }
 .section-head-center .section-title { max-width: var(--measure-heading); }
 .hdh-eyebrow { margin: 0 0 var(--s-3); }
 .hdh-grid    { gap: var(--s-5); margin-top: var(--s-7); }
