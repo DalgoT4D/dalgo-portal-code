@@ -158,6 +158,65 @@ const RESOURCES = [
     related: ['planning', 'collecting']
   },
 
+  // Added 15 Dec 2026 from the lead magnet track's handoff (5-publish/resources.json), which
+  // records Stuti's sign-off on both the words and the designed PDF on 7 Dec 2026. Every field
+  // below except `explainer`, `seoTitle` and `metaDesc` is copied from that registry entry
+  // rather than written here, so the guide and the page cannot drift apart. `explainer` is
+  // lifted from the PDF's own Introduction page, which is how the other five were done.
+  // `format: 'Guide'` is the registry's value — these two are the first 8-page long-form
+  // guides on the shelf; the five before them are 4-6pp brochures.
+  {
+    slug: 'transforming',
+    title: 'Transforming: write each rule once, run it on every file',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Transforming'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/transforming-cover.webp',
+    card: 'assets/resources/transforming-card.webp',
+    file: '/files/resources/transforming.pdf',
+    pages: 8,
+    readTime: '10 min read',
+    summary: 'How raw records become numbers a team can compare and trust: the order of work, six practices and three levels of automation.',
+    seoTitle: 'Transforming your data',
+    metaDesc: 'Transforming is where raw records become the numbers you report on. A guide to the order of the work, six practices, and when to automate.',
+    explainerH: 'What is transforming?',
+    explainer: 'Most nonprofit teams know this work, even if they call it something else: data cleaning, consolidation, or preparing the monthly report. In the data lifecycle it is called transforming, and it is the stage where raw records from forms and sheets become the numbers an organisation reports and decides on.',
+    learn: [
+      'Why the order matters: gather, define, clean, then aggregate',
+      'Six practices that keep the monthly numbers reproducible',
+      'Three levels of automation, and six questions to ask before you move up'
+    ],
+    forWho: 'M&E leads, data managers and programme teams.',
+    related: ['storing', 'visualising', 'choosing-tools']
+  },
+
+  {
+    slug: 'visualising',
+    title: 'Visualising: a view for each role',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Visualising'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/visualising-cover.webp',
+    card: 'assets/resources/visualising-card.webp',
+    file: '/files/resources/visualising.pdf',
+    pages: 8,
+    readTime: '10 min read',
+    summary: 'Who a dashboard is for, what each role should see, and when a static report is enough.',
+    seoTitle: 'Visualising your data',
+    metaDesc: 'A dashboard that nobody opens is a common outcome. A guide to building one view for each role, and knowing when a static report will do.',
+    explainerH: 'What is visualising?',
+    explainer: 'Dashboards are often the first thing an organisation asks for when they decide to invest in data. Many also find that a dashboard, once built, is opened less often than expected. In the data lifecycle, the stage that covers dashboards, charts and reports is called visualising. It is where clean data is presented to the people who need to read it.',
+    learn: [
+      'Why one dashboard usually becomes several, each built for a role',
+      'Five practices for a dashboard that gets opened',
+      'Two public dashboards powered by Dalgo to explore, and three checks for your own'
+    ],
+    forWho: 'M&E leads, programme managers and leaders.',
+    related: ['transforming', 'choosing-tools', 'data-lifecycle']
+  },
+
   // Added 27 Nov 2026 with the rebuilt library set. Title, summary and the `learn` bullets are
   // the guide's own words, taken from its cover and section headings in
   // 3-design/brochure-build/choosing-tools.html, per the copy provenance rule above. The one
@@ -193,7 +252,7 @@ const RESOURCES = [
       'Move up a level when preparing the report takes longer than discussing it'
     ],
     forWho: 'M&E leads, data managers and programme managers.',
-    related: ['storing', 'collecting']
+    related: ['storing', 'transforming', 'visualising']
   },
 ];
 
