@@ -2720,6 +2720,17 @@ h4 { font-size: var(--fs-card); line-height: calc(var(--lh-card) / var(--fs-card
      fills the container while the button inside it keeps the poster's height and the gradient
      shows above the artwork instead of around it. */
   .cvh-figure-mint .cvh-video-play { height: 100%; display: flex; }
+  /* THE PLAYING STATE (15 Dec 2026). The rules above stretch a mint figure to the 456px hero
+     floor and they handle the POSTER (.cvh-video-play). They never handled .cvh-video-inner,
+     the wrapper that REPLACES the poster when the play button is clicked. That wrapper keeps
+     its own 16/9, so the video sat at the TOP of a 456px frame with 191px of mint hanging
+     below it — measured on /product at 1440. Centring it turns the leftover ground into an
+     even frame above and below, and the figure is the same height before and after the
+     click, so pressing play shifts nothing on the page.
+     The video keeps its true 16/9 on purpose. Stretching .cvh-video-inner to height:100%
+     would only move the letterboxing inside YouTube's own player, which paints it BLACK —
+     black bars on a mint ground read worse than the mint frame does. */
+  .cvh-figure-mint { display: flex; flex-direction: column; justify-content: center; }
   /* A YouTube still is NOT mint-ground artwork: /videos' poster has a mixed edge (white, navy
      and grey along one row), so there is no colour the frame could carry on in. It keeps its
      own height, centred on navy. Only a figure explicitly marked ground:'mint' gets the
