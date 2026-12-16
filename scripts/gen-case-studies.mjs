@@ -19,6 +19,23 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import crypto from 'node:crypto';
 import { ogImageMeta } from './lib/image-size.mjs';
+import { execFileSync } from 'node:child_process';
+
+// datePublished / dateModified from git, the same source sitemap.mjs uses for lastmod.
+// Google's Article guidance asks for both, and a WRONG date is worse than none — it tells a
+// crawler the piece is older or fresher than it is. So these are the real first and last
+// commits that touched the page, never a build timestamp. A page that git has never seen (a
+// case study being generated for the first time, before its commit) falls back to today,
+// which is the truth for something publishing today.
+const TODAY = new Date().toISOString().slice(0, 10);
+const gitDates = (rel) => {
+  try {
+    const log = execFileSync('git', ['log', '--format=%cs', '--', rel], { cwd: root })
+      .toString().trim().split('\n').filter(Boolean);
+    if (!log.length) return { published: TODAY, modified: TODAY };
+    return { published: log[log.length - 1], modified: log[0] };
+  } catch { return { published: TODAY, modified: TODAY }; }
+};
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT_DIR = path.join(root, 'case-studies');
@@ -70,6 +87,7 @@ function head(cs, meta, versions) {
   // Same fallback as og:image. A partner without its own 1200x630 card would otherwise put
   // the literal string "undefined" into the Article JSON-LD image.
   const img = ogFor(cs);
+  const dates = gitDates('case-studies/' + cs.slug + '.html');
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -80,6 +98,10 @@ function head(cs, meta, versions) {
     url,
     isPartOf: { '@type': 'CollectionPage', name: 'Dalgo Case Studies', url: ORIGIN + '/case-studies' },
     about: { '@type': 'Organization', name: cs.org },
+    // Dalgo writes these up; the partner is the subject (`about`), not the author.
+    author: { '@type': 'Organization', name: 'Dalgo', url: ORIGIN + '/' },
+    datePublished: dates.published,
+    dateModified: dates.modified,
     publisher: {
       '@type': 'Organization', name: 'Dalgo', url: ORIGIN + '/',
       logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/dalgo-logo.png' }

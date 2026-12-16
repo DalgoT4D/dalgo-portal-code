@@ -337,7 +337,7 @@ const CASE_STUDIES = [
     // doc and the site now differ on -- a doc re-check should not quietly put the long
     // one back.
     cardTitle: 'Driving Beneficiary Impact from Data',
-    title: 'Driving Beneficiary Impact from Data',
+    title: 'Driving beneficiary impact from data',
     img: 'assets/cases/1000-days-fund-card.webp',
     hero: { src: 'assets/cases/1000-days-fund-hero.webp', alt: "A 1000 Days Fund community health worker sitting with mothers and their babies" },
     logo: 'assets/logos/TDF.webp',
@@ -400,7 +400,7 @@ const CASE_STUDIES = [
   // drop a `hero` in and it joins them with no other change. ----
   {
     slug: 'bhumi',
-    headline: { pre: '', hl: 'Bhumi', post: ': One source of truth for every child Bhumi reaches' },
+    headline: { pre: '', hl: 'Bhumi', post: ': one source of truth for every child Bhumi reaches' },
     docLayout: true,
     about: 'Bhumi runs education programs in India from grade 2 through graduation. In 2025–26, their programs reached more than 250 schools and nearly 110,000 children and youth, and engaged nearly 130,000 volunteers. They have worked with the Dalgo team since July 2025, on the platform plus consulting: data mapping, a redesigned schema, the first dashboard and a three-day bootcamp.',
     org: 'Bhumi',
@@ -459,13 +459,14 @@ const CASE_STUDIES = [
     // focus on the mission". The partner name is not in this headline, so the single teal
     // accent falls on "Strategic Insight" — the phrase the title turns on — rather than being
     // dropped, which would leave this the one H1 on the site with no accent at all.
-    headline: { pre: 'From Data Burden to ', hl: 'Strategic Insight', post: ': Transforming data across countries with Dalgo' },
+    headline: { pre: 'From data burden to ', hl: 'strategic insight', post: ': transforming data across countries with Dalgo' },
     docLayout: true,
     about: 'STiR Education works to improve learning outcomes for children by building intrinsic motivation in teachers and officials, and their programs have improved engagement and learning outcomes for over 12 million children. They worked with the Dalgo team on the platform plus consulting: 100 hours of consulting to understand their needs and build the solutions, then support. Their data came from POI Mapper and SurveyCTO (mobile data collection tools), with dashboards on Superset (an open-source dashboard tool).',
     org: 'STiR Education',
+    seoOrg: 'STiR',
     sector: 'Education',
     cardTitle: 'From Data Burden to Strategic Insight: Transforming data across countries with Dalgo',
-    title: 'From Data Burden to Strategic Insight: Transforming data across countries with Dalgo',
+    title: 'From data burden to strategic insight: transforming data across countries with Dalgo',
     hero: { src: 'assets/cases/stir-hero.webp', alt: 'A participant speaking into a microphone during a session, with others listening at tables' },
     logo: 'assets/logos/STiREducation.png',
     approachImg: { src: 'assets/cases/stir-approach.webp', alt: "How Dalgo and STiR Education worked together, in four steps: the problem, how we started, what we built and what changed" },
@@ -518,7 +519,7 @@ const CASE_STUDIES = [
 
   {
     slug: 'baala',
-    headline: { pre: '', hl: 'Baala', post: ': Scattered menstrual health data, brought into one place' },
+    headline: { pre: '', hl: 'Baala', post: ': scattered menstrual health data, brought into one place' },
     docLayout: true,
     about: 'Baala works to make menstrual health and sexual and reproductive health accessible and stigma-free in India. They build curriculums, train local champions in communities and organisations, and build evidence for advocacy on a subject people rarely talk about. They have worked with the Dalgo team since July 2025, on the platform plus consulting: a data warehouse, pipelines for 25 Kobo forms, and twice-weekly training in SQL, Python and dbt. Their data comes from Kobo Toolbox (mobile survey forms) and Google Sheets, with dashboards in Looker Studio (Google’s dashboard tool).',
     org: 'Baala',
@@ -574,7 +575,7 @@ const CASE_STUDIES = [
   // Excluded per the standing rule: Appendices, Open questions, Decision impact evidence.
   {
     slug: 'atecf',
-    headline: { pre: 'Lessons from ', hl: 'ATECF', post: ': Daily water body data for decision making' },
+    headline: { pre: 'Lessons from ', hl: 'ATECF', post: ': daily water body data for decision making' },
     docLayout: true,
     about: "ATECF is one of India's largest philanthropic foundations. They manage the social impact giving of Archana and Amit Chandra and the A.T.E. Group, across three verticals: water and agriculture, capacity building for the social sector, and goodwill. In their water and agriculture work, they rejuvenate water bodies by desilting them to create additional surface water capacity, working with government, other philanthropies and grassroots organisations. The programme started in 2013, after a severe drought in Maharashtra. Since 2024, the Dalgo team has managed their data, from the field sources to the dashboards their teams use.",
     org: 'ATECF',
@@ -630,10 +631,11 @@ const CASE_STUDIES = [
 
   {
     slug: 'inrem',
-    headline: { pre: 'Lessons from ', hl: 'INREM Foundation', post: ': Seeing progress on safe water over time' },
+    headline: { pre: 'Lessons from ', hl: 'INREM Foundation', post: ': seeing progress on safe water over time' },
     docLayout: true,
     about: 'INREM Foundation started in 1994 and work towards water-safe communities in India, where water for drinking, farming, livestock and the wider ecology is safe. As of 2025, their 40-member team works in water quality hotspots (areas where contaminants such as fluoride and arsenic occur naturally in groundwater) in eight states. They work closely with communities on the ground, and at scale through digital engagement and government partnerships in Assam and Rajasthan.',
     org: 'INREM Foundation',
+    seoOrg: 'INREM',
     sector: 'Water Quality',
     cardTitle: 'Seeing progress on safe water over time',
     title: 'Seeing progress on safe water over time',
@@ -680,10 +682,11 @@ const CASE_STUDIES = [
 
   {
     slug: 'mad',
-    headline: { pre: 'Lessons from ', hl: 'Make A Difference', post: ': Owning Their Data and Designing Dashboards Around People' },
+    headline: { pre: 'Lessons from ', hl: 'Make A Difference', post: ': owning their data and designing dashboards around people' },
     docLayout: true,
     about: "Make A Difference (MAD) works in India to help a child out of the poverty cycle within one generation, a change that usually takes five to seven generations. They run programmes at each stage of a child's life, from age 10 to 28, and build communities around each child; each class has five children, with two volunteers per subject.",
     org: 'Make A Difference',
+    seoOrg: 'MAD',
     sector: 'Education',
     cardTitle: 'Owning their data and designing dashboards around people',
     title: 'Owning their data and designing dashboards around people',
@@ -753,7 +756,12 @@ const CASE_STUDIES = [
 // Description is the opening of the standfirst, capped at the 158 chars scripts/seo-meta.mjs
 // enforces everywhere else.
 function caseStudyMeta(cs) {
-  const title = cs.org + ' case study — Dalgo | Data Insights for Nonprofits';
+  // seoOrg is the SHORT name for the <title> only — the page, the h1 and the JSON-LD all keep
+  // the full `org`. The suffix is a fixed 39 chars, so an org name over ~21 pushes the title
+  // past the ~60 Google renders: "Make A Difference" made 67 and "INREM Foundation" 66. Both
+  // of those are abbreviated throughout their own case study anyway, so the short form is the
+  // partner's own, not a rename. Absent, this falls back to `org` and nothing changes.
+  const title = (cs.seoOrg || cs.org) + ' case study — Dalgo | Data Insights for Nonprofits';
   let desc = '';
   const src = cs.standfirst || '';
   if (src) {
