@@ -238,7 +238,7 @@ const RESOURCES = [
     readTime: '9 min read',
     summary: 'How information reaches the people who decide: pull and push journeys, five practices, and three levels of delivery.',
     seoTitle: 'Acting with data',
-    metaDesc: 'Using data for decisions is the part of the work that most often goes unplanned. A guide to pull and push journeys, five practices and three levels of delivery.',
+    metaDesc: 'Using data for decisions is the part of the work that most often goes unplanned. A guide to pull and push journeys, five practices, three levels.',
     explainerH: 'What is acting with data?',
     explainer: 'Organisations collect data so that programmes can improve, yet using data for decision-making is the part of the work that most often goes unplanned. In the data lifecycle this stage is called acting with data. It covers how information reaches the people who make decisions, from a field worker planning the week\u2019s visits to a director reviewing a programme.',
     learn: [

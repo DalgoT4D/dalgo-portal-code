@@ -25,7 +25,12 @@ const ResourceCard = ({ r }) => (
         <span className="rsl-tag">{r.format}</span>
         {r.draft && <span className="rsl-tag rsl-tag-draft">Coming soon</span>}
       </span>
-      <h3 className="rsl-title">{r.title}</h3>
+      {/* h2, NOT h3 (16 Dec 2026). The hub's only h1 is the hero, and the guide cards are
+          the next level of content under it, so an h3 here left the outline going h1 -> h3
+          with nothing in between — the one heading-order skip on the site. Styling is all
+          class-based (.rsl-title / .rsl-feat-title in app.css), so nothing renders
+          differently; only the outline a screen reader and a crawler walk changes. */}
+      <h2 className="rsl-title">{r.title}</h2>
       <span className="rsl-sum">{r.summary}</span>
       <span className="rsl-meta">{window.resourceMetaLine(r)}</span>
     </span>
@@ -42,7 +47,7 @@ const FeaturedResource = ({ r }) => (
     </span>
     <span className="rsl-feat-body">
       <span className="rsl-feat-kicker">Featured</span>
-      <h3 className="rsl-feat-title">{r.title}</h3>
+      <h2 className="rsl-feat-title">{r.title}</h2>
       <span className="rsl-feat-sum">{r.summary}</span>
       <span className="rsl-feat-meta">{window.resourceMetaLine(r)}</span>
       <span className="si-readmore">Get the guide

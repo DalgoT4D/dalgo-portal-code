@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import crypto from 'node:crypto';
+import { ogImageMeta } from './lib/image-size.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT_DIR = path.join(root, 'case-studies');
@@ -26,6 +27,11 @@ const OG_IMAGE = ORIGIN + '/assets/og-card-v2.jpg';
 // Each case study ships its own 1200x630 card, which is exactly the OG/link-preview size,
 // so a shared fallback card would be a worse preview than the one that already exists.
 const ogFor = (cs) => (cs.img ? ORIGIN + '/' + String(cs.img).replace(/^\//, '') : OG_IMAGE);
+// og:image:width/height/alt come from ogImageMeta, which MEASURES the file on disk rather than
+// trusting the 1200x630 convention — a partner card that lands at the wrong size then reports
+// its real pixels instead of lying to the preview. Added 16 Dec 2026: the guides have had this
+// since the hub shipped (gen-resources.mjs) and the case studies had been going out without it,
+// which is what makes a card re-flow or get re-cropped on first share.
 
 let headlineOf;
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -123,7 +129,7 @@ function head(cs, meta, versions) {
 <meta property="og:url" content="${url}"/>
 <meta property="og:site_name" content="Dalgo"/>
 <meta property="og:image" content="${ogFor(cs)}"/>
-<meta name="twitter:card" content="summary_large_image"/>
+${ogImageMeta(ogFor(cs), root, headlineOf(cs))}<meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${esc(meta.title)}"/>
 <meta name="twitter:description" content="${esc(meta.desc)}"/>
 <meta name="twitter:image" content="${ogFor(cs)}"/>

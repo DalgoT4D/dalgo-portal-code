@@ -29,7 +29,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, svg, video, iframe, canvas { max-width: 100%; }
-img { display: block; }
+/* height:auto is what makes the width/height attributes scripts/img-dims.mjs stamps on every
+   <img> safe. Those attributes are presentational hints: any CSS height beats them, and with
+   this rule in place an image whose CSS sets only a width can never pick up a hard pixel
+   height from its attribute and squash. It changes nothing on its own — an <img> with no
+   height declared was already auto — so every existing rule that does set a height
+   (.logo-tile .logo-img, the object-fit boxes) still wins on specificity. 16 Dec 2026. */
+img { display: block; height: auto; }
 button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
 ul, ol { margin: 0; padding: 0; }
 :where(a) { color: var(--teal-ink); text-decoration: none; }
