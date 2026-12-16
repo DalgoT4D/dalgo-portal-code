@@ -296,6 +296,43 @@ const RESOURCES = [
     forWho: 'M&E leads, data managers and programme managers.',
     related: ['storing', 'transforming', 'visualising']
   },
+
+  // NINTH GUIDE, handed off 16 Dec 2026 from Data-lifecycle-intelligence. Every file came
+  // from 5-publish/website-handoff/ and its three sha256s were checked against the handoff
+  // manifest before copying. summary, learn, forWho and metaDesc are the manifest's own
+  // data_entry. explainerH and explainer were suggested in the handoff and verified against
+  // the PDF's text before use, so nothing here is drafted. This is NOT a lifecycle stage -
+  // it is a layer across all six - so it keeps its own name rather than the "<Stage> data"
+  // pattern, same as data-lifecycle and choosing-tools.
+  // NO seoTitle: the title is 35 chars and the sitewide suffix adds 39, so <title> runs to
+  // 74 and Google will clip it - but the clip lands inside the boilerplate suffix and the
+  // asset name survives whole. Adding a shorter seoTitle would put the page title out of
+  // step with the H1, which is the exact mismatch flagged on planning/transforming/
+  // visualising and is Stuti's call, not mine.
+  {
+    slug: 'ai-data-lifecycle',
+    title: 'AI in your nonprofit data lifecycle',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Planning', 'Collecting', 'Storing', 'Transforming', 'Visualising', 'Acting'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/ai-data-lifecycle-cover.webp',
+    card: 'assets/resources/ai-data-lifecycle-card.webp',
+    file: '/files/resources/ai-data-lifecycle.pdf',
+    pages: 8,
+    readTime: '10 min read',
+    summary: 'AI works across all six stages, and it amplifies whatever each stage already is.',
+    metaDesc: 'AI is a layer that runs across all six stages of the data lifecycle. A guide to AI readiness for nonprofits: where it helps, and what to have in place.',
+    explainerH: 'Where does AI sit in the data lifecycle?',
+    explainer: 'AI is a layer that runs across all six stages. It can take on part of the work at each one, and it works with whatever that stage already holds. For this reason we recommend reviewing the six stages first, and then deciding where AI can help.',
+    learn: [
+      'Where AI helps at each of the six stages, and what to watch for',
+      'How to use AI without sending it your data',
+      'Four questions that help decide whether a task suits AI'
+    ],
+    forWho: 'Leaders, M&E leads and data managers.',
+    related: ['data-lifecycle', 'transforming', 'choosing-tools']
+  },
 ];
 
 // ---- Derived helpers. The library's chips and the generator both read these, so the set of
