@@ -57,8 +57,17 @@ const RESOURCES = [
   },
 
   {
+    // TITLE STANDARDISED 16 Dec 2026 (Stuti). The six lifecycle-stage guides carry a single
+    // noun-phrase title and no colon subtitle: Planning with data / Collecting data / Storing
+    // data / Transforming data / Visualising data / Acting with data. The old pattern put the
+    // explanation in the title ("Planning: decide what to measure"), which made the H1 run to
+    // three lines beside the 180px cover and, on the hub, baked a 42px subtitle into artwork
+    // that .rsl-thumb renders at a quarter scale, so it came out as ~10px mush. The
+    // explanation is not lost: `summary` carries it on the card and `explainer` on the page.
+    // en-IN spelling is deliberate — Visualising, matching the slug and the stage chip.
+    // data-lifecycle and choosing-tools keep their own names; they are not stages.
     slug: 'planning',
-    title: 'Planning: decide what to measure',
+    title: 'Planning with data',
     shelf: 'ebook',
     format: 'Brochure',
     stage: ['Planning'],
@@ -92,7 +101,7 @@ const RESOURCES = [
 
   {
     slug: 'collecting',
-    title: 'Collecting: set the control at the point of entry',
+    title: 'Collecting data',
     shelf: 'ebook',
     format: 'Brochure',
     stage: ['Collecting'],
@@ -126,7 +135,7 @@ const RESOURCES = [
 
   {
     slug: 'storing',
-    title: 'Storing: one place, one current version',
+    title: 'Storing data',
     shelf: 'ebook',
     format: 'Brochure',
     stage: ['Storing'],
@@ -167,7 +176,7 @@ const RESOURCES = [
   // guides on the shelf; the five before them are 4-6pp brochures.
   {
     slug: 'transforming',
-    title: 'Transforming: write each rule once, run it on every file',
+    title: 'Transforming data',
     shelf: 'ebook',
     format: 'Guide',
     stage: ['Transforming'],
@@ -193,7 +202,7 @@ const RESOURCES = [
 
   {
     slug: 'visualising',
-    title: 'Visualising: a view for each role',
+    title: 'Visualising data',
     shelf: 'ebook',
     format: 'Guide',
     stage: ['Visualising'],
@@ -226,7 +235,7 @@ const RESOURCES = [
   // 4-review registry. handoff.py reports that on every run until she signs it off.
   {
     slug: 'acting-with-data',
-    title: 'Acting with data: where a number changes a decision',
+    title: 'Acting with data',
     shelf: 'ebook',
     format: 'Guide',
     stage: ['Acting'],
