@@ -689,6 +689,13 @@ const CASE_STUDIES = [
     title: 'Owning their data and designing dashboards around people',
     img: 'assets/cases/mad-card.webp',
     logo: 'assets/logos/MAD.png',
+    // MAD.png is a pale wordmark: measured on the listing card it has a MEAN luminance of 239
+    // and a DARKEST pixel of 238 against a white card, so every stroke sat within one step of
+    // the background and the tile read as an empty smudge. brightness(0) paints the opaque
+    // pixels black and keeps the letterforms, which is the fix the logo-visibility gate in
+    // CLAUDE.md prescribes for a pale wordmark (a solid filled emblem would need grayscale
+    // instead, because a silhouette turns one of those into a blob). 16 Dec 2026.
+    logoPale: true,
     approachImg: { src: 'assets/cases/mad-approach.webp', alt: 'How Dalgo and Make A Difference worked together, in four steps: the problem, how we started, what we built and what changed' },
     native: true,
     standfirst: 'Make A Difference (MAD) works to bring children in India out of the poverty cycle, and the Dalgo team helped them bring their data into their own warehouse. Their tech team now builds the same metrics differently for each team that uses them.',
