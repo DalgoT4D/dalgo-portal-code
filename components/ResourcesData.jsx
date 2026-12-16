@@ -217,6 +217,39 @@ const RESOURCES = [
     related: ['transforming', 'choosing-tools', 'data-lifecycle']
   },
 
+  // Added 16 Dec 2026 on Stuti's instruction ("add acting with data also over there").
+  // Title, summary, explainer and the three `learn` bullets are the guide's own words, taken
+  // from its cover line, its Introduction on p2 and its section headings on p4-p6
+  // (A pull journey / A push journey, Best practices, Three levels of delivery).
+  // `forWho` is the one drafted line — flagged to Stuti for approval.
+  // NOTE: no editorial review sign-off is recorded for this guide in the pipeline's
+  // 4-review registry. handoff.py reports that on every run until she signs it off.
+  {
+    slug: 'acting-with-data',
+    title: 'Acting with data: where a number changes a decision',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Acting'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/acting-with-data-cover.webp',
+    card: 'assets/resources/acting-with-data-card.webp',
+    file: '/files/resources/acting-with-data.pdf',
+    pages: 7,
+    readTime: '9 min read',
+    summary: 'How information reaches the people who decide: pull and push journeys, five practices, and three levels of delivery.',
+    seoTitle: 'Acting with data',
+    metaDesc: 'Using data for decisions is the part of the work that most often goes unplanned. A guide to pull and push journeys, five practices and three levels of delivery.',
+    explainerH: 'What is acting with data?',
+    explainer: 'Organisations collect data so that programmes can improve, yet using data for decision-making is the part of the work that most often goes unplanned. In the data lifecycle this stage is called acting with data. It covers how information reaches the people who make decisions, from a field worker planning the week\u2019s visits to a director reviewing a programme.',
+    learn: [
+      'The difference between a pull journey and a push journey, and when each one fits',
+      'Five practices for an alert or report that leads to a decision',
+      'Three levels of delivery, and how to start with a single decision'
+    ],
+    forWho: 'Programme leaders, M&E leads and anyone responsible for reviews and reporting.',
+    related: ['visualising', 'transforming', 'data-lifecycle']
+  },
+
   // Added 27 Nov 2026 with the rebuilt library set. Title, summary and the `learn` bullets are
   // the guide's own words, taken from its cover and section headings in
   // 3-design/brochure-build/choosing-tools.html, per the copy provenance rule above. The one

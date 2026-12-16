@@ -565,6 +565,171 @@ const CASE_STUDIES = [
     next: 'Baala will next refine their dashboards, starting with a menstrual health dashboard for policy makers, other organisations and their own team. The insights will flow back to their field teams, so they collect only the data they need. They also plan to share their data with partners across the menstrual health ecosystem and invite them to contribute.'
   },
 
+  // ADDED 16 Dec 2026 — ATECF, INREM and MAD, from the master doc's tab for the three new
+  // write-ups. Prose, headlines, results tables and every quote are the doc's own words.
+  // Three things in each entry are NOT in the doc and are drafted here, flagged to Stuti:
+  // `sector` (the listing filter has no equivalent in the doc), the `facts` table (assembled
+  // from the Key Highlights paragraph), and the approachImg alt text. No `hero`: it is unused
+  // by the current page template, and Baala already ships without one.
+  // Excluded per the standing rule: Appendices, Open questions, Decision impact evidence.
+  {
+    slug: 'atecf',
+    headline: { pre: 'Lessons from ', hl: 'ATECF', post: ': Daily water body data for decision making' },
+    docLayout: true,
+    about: "ATECF is one of India's largest philanthropic foundations. They manage the social impact giving of Archana and Amit Chandra and the A.T.E. Group, across three verticals: water and agriculture, capacity building for the social sector, and goodwill. In their water and agriculture work, they rejuvenate water bodies by desilting them to create additional surface water capacity, working with government, other philanthropies and grassroots organisations. The programme started in 2013, after a severe drought in Maharashtra. Since 2024, the Dalgo team has managed their data, from the field sources to the dashboards their teams use.",
+    org: 'ATECF',
+    sector: 'Water and Agriculture',
+    cardTitle: 'Daily water body data for decision making',
+    title: 'Daily water body data for decision making',
+    img: 'assets/cases/atecf-card.webp',
+    logo: 'assets/logos/ATECF.png',
+    approachImg: { src: 'assets/cases/atecf-approach.webp', alt: 'How Dalgo and ATECF worked together, in four steps: the problem, how we started, what we built and what changed' },
+    native: true,
+    standfirst: 'The Dalgo team worked with the A.T.E. Chandra Foundation (ATECF) in India to bring their water body rejuvenation data into one set of dashboards. Leaders now open them in meetings to see where the work stands and plan how to use their resources.',
+    facts: [
+      ['Partner', 'A.T.E. Chandra Foundation (ATECF), India'],
+      ['Work', 'Rejuvenating water bodies by desilting them to create additional surface water capacity, with government, other philanthropies and grassroots organisations'],
+      ['Tools', 'Avni Gramin field app, Glific WhatsApp chatbot, Vowel learning management system (LMS)'],
+      ['Engagement', 'The Dalgo team has managed their data as consultants since 2024; setup took 8 to 10 months across 15-20 data pipelines']
+    ],
+    results: [
+      { figure: 'Weekly → daily', label: 'Data refresh, from field data to dashboards' },
+      { figure: '10 hrs → 1–2 hrs a week', label: 'Time spent preparing data' },
+      { figure: 'Current status in leadership meetings', label: 'Leaders see where the work stands and plan the most efficient use of resources' },
+      { figure: 'Action on slow districts', label: 'The Water and Agriculture team follows progress by district and partner NGO during the peak season' }
+    ],
+    challenge: {
+      lead: 'Before Dalgo, ATECF read their field data through Jasper Reports, a reporting tool, as separate tables for silt, for farmers and for districts. The team downloaded these reports into Excel, consolidated the data and built charts by hand.',
+      bullets: [
+        ['Progress a week behind.', 'The data refreshed once a week, so the team could not follow day-to-day progress across districts and partner NGOs.'],
+        ['No consolidated view for leadership.', 'The Excel reports ran to thousands of pages. Leadership needed a consolidated view to decide quickly, and each review depended on someone downloading the data and working on it.'],
+        ['Errors that were hard to catch.', 'Keeping data accurate and consistent across reports was a challenge, and there was no single place to flag exceptions such as a district not recording as much data as it should, or a machine not working well.']
+      ],
+      quote: { text: 'In our rejuvenation of water bodies work, we have to complete everything before the monsoon hits, which means that we have to understand day-to-day progress, and then take action on districts or NGOs where work is slow or where work is going on at an appropriate pace.', name: 'Aditya Jain', role: 'Water and Agriculture team, ATECF' }
+    },
+    approach: {
+      heading: 'How we worked together',
+      bullets: [
+        ['Learning the model first.', 'The Dalgo team spent time with ATECF on how the rejuvenation work runs and what they needed to see. ATECF had expected a single pipeline from the Avni Gramin field app, where community resource persons record each water body, machine and farmer. Mapping the work showed it needed 15-20 data pipelines across their sources. Setup took 8 to 10 months.'],
+        ['One set of dashboards.', 'The Dalgo team connected data from the field app, the Glific WhatsApp chatbot and the Vowel learning management system (LMS) into dashboards that refresh every day, linked directly to the sources.'],
+        ['Ongoing consulting.', "The Dalgo team has run the data work as consultants. ATECF's team works from the dashboards and reports issues as they arise, and the Dalgo team builds new dashboards for the stakeholders ATECF works with."]
+      ],
+      quote: { text: '…that process of building the synergy with the Tech4Dev and Dalgo team, for them to understand our work, was extremely important to build out a great dashboard for us.', name: 'Aditya Jain', role: 'Water and Agriculture team, ATECF' }
+    },
+    transformation: {
+      lead: "ATECF's teams now make their calls on the rejuvenation work from one consolidated view.",
+      items: [
+        ['Leadership.', 'Leaders can bring the dashboards into important meetings and leadership discussions, see the current status of the work immediately, and decide how to go ahead with the most efficient use of their resources.'],
+        ['Partner organisations.', 'The Dalgo team replicates the dashboards for the organisations ATECF works with, each filtered to their own geography, so partners can follow the work they support.'],
+        ['Water and Agriculture team.', "During the peak season, the six-member team tracks progress in one place and filters down to geographies and partner NGOs, so they can act where work is slow. ATECF's data preparation has fallen from about 10 hours a week to 1 to 2 hours, spent checking that field data is accurate and that the data connections are running."]
+      ],
+      quote: { text: '…the Dalgo dashboard … has really helped us in keeping track of the progress which is happening on the ground, and also in planning for the next season what we as an organization can do better.', name: 'Aditya Jain', role: 'Water and Agriculture team, ATECF' }
+    },
+    next: 'Looking ahead, ATECF aim to deepen their use of technology and data analytics to drive systemic change across their focus areas.'
+  },
+
+  {
+    slug: 'inrem',
+    headline: { pre: 'Lessons from ', hl: 'INREM Foundation', post: ': Seeing progress on safe water over time' },
+    docLayout: true,
+    about: 'INREM Foundation started in 1994 and work towards water-safe communities in India, where water for drinking, farming, livestock and the wider ecology is safe. As of 2025, their 40-member team works in water quality hotspots (areas where contaminants such as fluoride and arsenic occur naturally in groundwater) in eight states. They work closely with communities on the ground, and at scale through digital engagement and government partnerships in Assam and Rajasthan.',
+    org: 'INREM Foundation',
+    sector: 'Water Quality',
+    cardTitle: 'Seeing progress on safe water over time',
+    title: 'Seeing progress on safe water over time',
+    img: 'assets/cases/inrem-card.webp',
+    logo: 'assets/logos/INREM.webp',
+    approachImg: { src: 'assets/cases/inrem-approach.webp', alt: 'How Dalgo and INREM Foundation worked together, in four steps: the problem, how we started, what we built and what changed' },
+    native: true,
+    standfirst: 'The Dalgo team worked with INREM Foundation, who work towards water-safe communities in eight states across India, to start bringing their data onto Dalgo. Their leadership and district teams are starting to use it to show funders progress on safe water and to compare how interventions are faring.',
+    facts: [
+      ['Partner', 'INREM Foundation, India'],
+      ['Work', 'Working towards water-safe communities in water quality hotspots across eight states, with communities on the ground and through digital engagement and government partnerships'],
+      ['Tools', 'Frappe ERPNext, Glific, Google Forms, Kobo'],
+      ['Engagement', 'Platform plus consulting: the Dalgo team worked with INREM to work out what to build and to set the platform up']
+    ],
+    results: [
+      { figure: 'A safe water trend shown to a funder', label: 'The ability to demonstrate safe water consumption over time' },
+      { figure: 'Programme dashboards for field teams, in progress', label: 'Field teams read programme data as simple charts, which INREM describe as achieved to a certain extent' }
+    ],
+    challenge: {
+      lead: 'INREM collected data on water resources, on how people use water, and on interventions already running in villages, to plan their actions and monitor them over time. That data was spread across five tools, each used for a different type of engagement like Frappe ERPNext, Glific, and the survey tools Google Forms and Kobo.',
+      bullets: [
+        ['No single place to draw insights.', 'New, existing and old data sat on separate platforms. INREM needed one place to consolidate it and analyse it so their teams could work efficiently.'],
+        ['No view of interventions over time.', 'Google Forms and Kobo were accessible to everyone, but could not track interventions over time. Without that longitudinal view, it was harder for INREM to understand their progress.']
+      ]
+    },
+    approach: {
+      heading: 'How we worked together',
+      bullets: [
+        ['Why INREM chose Dalgo.', 'INREM wanted to automate how they consolidated data and drew insights from it. They looked for an open-source tool with an existing community of users from the social impact sector, which could scale and apply across their programmes.'],
+        ['Working out what to build.', 'The Dalgo team worked closely with INREM to work out what the organisation needed and which visualisations would serve their teams.']
+      ],
+      quote: { text: 'So for us, we had a lot of help from the Dalgo team — a lot of consulting, and just being able to set up the platform for us.', name: 'Rashika Pullam Chetti', role: 'Program Lead – Monitoring and Evaluation, INREM Foundation' }
+    },
+    transformation: {
+      lead: 'INREM describe their data work as a journey still under way. Two uses are in place.',
+      items: [
+        ['Leadership.', 'Leadership can show funders the outcome they are working towards. When the team presented a funder with the rise in safe water consumption over time, INREM saw it as a success they had not recognised before.'],
+        ['District team leads.', 'District team leads can see how their interventions are faring and compare them across parameters, alongside what they already know from being on location.']
+      ],
+      quote: { text: "The program dashboards do become very important for our field teams to be able to look at the charts and to be able to consume data in a very simple form. That is something that we've been able to achieve to a certain extent with Dalgo currently, and we're continuously working on that as well.", name: 'Rashika Pullam Chetti', role: 'Program Lead – Monitoring and Evaluation, INREM Foundation' }
+    },
+    next: 'Over the next few months, INREM will look to use Dalgo to collate data from different sources into a meaningful story. They will also work on programme dashboards for each field team lead, data skills in-house starting with their monitoring and evaluation team, and a community registry for water-safe communities: a shared platform tracking interventions, behaviour change and impact for their teams, civil society organisations, government and funders.'
+  },
+
+  {
+    slug: 'mad',
+    headline: { pre: 'Lessons from ', hl: 'Make A Difference', post: ': Owning Their Data and Designing Dashboards Around People' },
+    docLayout: true,
+    about: "Make A Difference (MAD) works in India to help a child out of the poverty cycle within one generation, a change that usually takes five to seven generations. They run programmes at each stage of a child's life, from age 10 to 28, and build communities around each child; each class has five children, with two volunteers per subject.",
+    org: 'Make A Difference',
+    sector: 'Education',
+    cardTitle: 'Owning their data and designing dashboards around people',
+    title: 'Owning their data and designing dashboards around people',
+    img: 'assets/cases/mad-card.webp',
+    logo: 'assets/logos/MAD.png',
+    approachImg: { src: 'assets/cases/mad-approach.webp', alt: 'How Dalgo and Make A Difference worked together, in four steps: the problem, how we started, what we built and what changed' },
+    native: true,
+    standfirst: 'Make A Difference (MAD) works to bring children in India out of the poverty cycle, and the Dalgo team helped them bring their data into their own warehouse. Their tech team now builds the same metrics differently for each team that uses them.',
+    facts: [
+      ['Partner', 'Make A Difference (MAD), India'],
+      ['Work', "Helping a child out of the poverty cycle within one generation, with programmes at each stage of a child's life from age 10 to 28"],
+      ['Tools', 'Data feeds (APIs) from their technology partner, Google Sheets, and their own data warehouse'],
+      ['Engagement', "Platform plus consulting: pipelines into MAD's own warehouse, and teaching their tech team to build dashboard views with AI"]
+    ],
+    results: [
+      { figure: 'Dashboards built around each user', label: 'The same metrics, with different visualisations and aggregations for the central and frontline teams' },
+      { figure: 'Data held by MAD', label: 'Existing data feeds sync into their own warehouse, with no manual refresh' },
+      { figure: 'A fundraising dashboard under way', label: 'A request that used to go down the priority list, in progress at the time of the interview' }
+    ],
+    challenge: {
+      lead: "Each year from March or April, MAD sources volunteers, and the data builds from there: how many applicants become volunteers, which schools have enough of them, and each child's grade, subjects and needs. Before Dalgo, that data came from their technology partner, who builds their software tools.",
+      bullets: [
+        ['A wait for every new data point.', 'A request for data in a new format took at least a week or two to arrive, and each new data point meant another request to their technology partner.'],
+        ['Three people building for the whole organisation.', 'Cleaning and presenting data fell to a tech team of three, while teams across MAD, from volunteer sourcing onward, relied on that data to understand where they stood and how much more they needed to do. Building took so long that the tech team showed whatever they had built, as one large dashboard for every user to drill into.'],
+        ['A fundraising dashboard deferred.', 'A dashboard for the fundraising team kept going down the priority list, because other work came first, so the team had no view of their own.']
+      ]
+    },
+    approach: {
+      heading: 'How we worked together',
+      bullets: [
+        ['Data brought into their own warehouse.', "The Dalgo team helped MAD connect the data feeds (APIs) from their technology partner, Google Sheets and other sources to Dalgo's pipelines, which bring that data into MAD's own data warehouse."],
+        ['AI-assisted dashboard building.', "In consultation, the Dalgo team taught MAD's tech team, including Chetan, Product Manager at MAD, how to use AI to build the views behind their dashboards."]
+      ],
+      quote: { text: "But now everything is in one place. It's automated. It runs beautifully: every day the data comes in.", name: 'Chetan', role: 'Product Manager, Make A Difference' }
+    },
+    transformation: {
+      lead: 'MAD now holds their own data, and their tech team decides what to build around the people who will use it. Data from existing feeds now syncs automatically; a new data point still takes a week or two to set up with their technology partner.',
+      items: [
+        ['Tech team.', 'The tech team can now decide which visualisations and aggregations each user needs, and build the same metrics differently for the central team and the frontline team, whose dashboard was being built at the time of the interview. Where earlier only the tech director wrote the code, Chetan can now build views and check whether the logic is correct. Pipelines check the data and warn the team of inconsistencies, so they can decide whether the data is right to use.'],
+        ['Fundraising team.', 'The fundraising team can now set out the data points and metrics they want to see, and the tech team collates them from data already in the warehouse. That dashboard was still being built at the time of the interview.']
+      ],
+      quoteAfter: 0,
+      quote: { text: 'So I think it’s the first time in our journey that we built the same metrics but different visualizations and different aggregations based on the user. Earlier it would be one big dashboard, and you just drill down.', name: 'Chetan', role: 'Product Manager, Make A Difference' }
+    }
+  },
+
   // Only the partners written up in the master doc appear here (Stuti, 4 Nov). The six that
   // still had a projecttech4dev.org link — STiR Education, Baala, Bhumi, SNEHA, A.T.E. Chandra
   // Foundation and Arghyam — were removed rather than kept as outbound cards, so the listing
