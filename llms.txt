@@ -35,4 +35,6 @@ Free to read and download at https://dalgo.org/resources.
 - [Planning: decide what to measure](https://dalgo.org/resources/planning): Planning decides what the other five stages have to work with.
 - [Collecting: set the control at the point of entry](https://dalgo.org/resources/collecting): Collection quality decides what every later stage inherits.
 - [Storing: one place, one current version](https://dalgo.org/resources/storing): Storage is an access problem before it is a capacity problem.
+- [Transforming: write each rule once, run it on every file](https://dalgo.org/resources/transforming): How raw records become numbers a team can compare and trust: the order of work, six practices and three levels of automation.
+- [Visualising: a view for each role](https://dalgo.org/resources/visualising): Who a dashboard is for, what each role should see, and when a static report is enough.
 - [Choosing the right data tool](https://dalgo.org/resources/choosing-tools): Move up a level when your current setup costs more time than it saves.
