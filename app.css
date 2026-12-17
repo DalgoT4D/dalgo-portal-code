@@ -593,7 +593,7 @@ main:focus { outline: none; }
 /* Seamless loop: tiles have a FIXED width, so the track is exactly 2 identical sets and
    translateX(-50%) lands precisely on one set — no jump, no gap, and (crucially) the geometry
    does NOT depend on images loading. GPU-composited. */
-.logo-marquee-track { display: flex; align-items: center; width: max-content; animation: logoScroll 55s linear infinite; will-change: transform; }
+.logo-marquee-track { display: flex; align-items: center; width: max-content; animation: logoScroll 66s linear infinite; will-change: transform; }
 @keyframes logoScroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .logo-marquee:hover .logo-marquee-track { animation-play-state: paused; }
 /* Fixed-width slots → uniform spacing, load-independent layout, centered logos. */
