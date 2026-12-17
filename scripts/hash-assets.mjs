@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const PAGES = 'index product consulting case-studies meet-the-team community pricing faq contact privacy resources events videos'.split(' ');
+const PAGES = 'index product consulting case-studies meet-the-team community pricing faq contact privacy resources events videos 404'.split(' ');
 const EXT = /\.(webp|png|jpe?g|svg|gif|avif)$/i;
 
 const hashes = new Map();

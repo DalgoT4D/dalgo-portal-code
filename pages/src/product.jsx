@@ -10,7 +10,7 @@
 const App = () => (
   <React.Fragment>
     <Nav />
-    <main>
+    <main id="main">
       <AboutHero />
       <ProofCollage />
       <DemoTour />

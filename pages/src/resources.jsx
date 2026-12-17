@@ -3,7 +3,7 @@
 // pop-up belongs on pages that have no band of their own.
 const App = () => (
   <React.Fragment>
-    <Nav /><main><ResourceLibrary /></main><FooterV2 />
+    <Nav /><main id="main"><ResourceLibrary /></main><FooterV2 />
   </React.Fragment>
 );
 ReactDOM.createRoot(document.getElementById("app")).render(<App />);

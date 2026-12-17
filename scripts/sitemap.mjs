@@ -106,7 +106,8 @@ if (fs.existsSync(resourceDir)) {
 
 // Anything shipped but missing from the list is an omission worth failing on.
 const shipped = fs.readdirSync(root)
-  .filter((f) => f.endsWith('.html') && !f.startsWith('_') && f !== 'Design Guidelines.html')
+  // 404.html ships but is deliberately unlisted: it is the error page, noindex, not a destination.
+  .filter((f) => f.endsWith('.html') && !f.startsWith('_') && f !== 'Design Guidelines.html' && f !== '404.html')
   .map((f) => (f === 'index.html' ? '' : f.replace(/\.html$/, '')));
 for (const s of shipped) {
   if (!PAGES.some((p) => p.slug === s)) problems.push(`${s || 'index'}.html ships but is not in the sitemap list`);

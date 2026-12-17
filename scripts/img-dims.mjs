@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { imageSize } from './lib/image-size.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const PAGES = 'index product consulting case-studies meet-the-team community pricing faq contact privacy resources events videos'
+const PAGES = 'index product consulting case-studies meet-the-team community pricing faq contact privacy resources events videos 404'
   .split(' ').map((p) => p + '.html');
 for (const dir of ['case-studies', 'resources']) {
   const d = path.join(root, dir);

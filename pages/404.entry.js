@@ -1,0 +1,6 @@
+;(function(){
+// 404 — Vercel serves a root-level 404.html for any path with no file (static deployment), and
+// serve.js does the same locally. System hero, nothing bespoke; the wording follows the
+// "Case study not found" state that PageCaseStudy already ships.
+const NotFoundHero=()=>/*#__PURE__*/React.createElement(SiteHero,{id:"not-found",eyebrow:"Error 404",headline:/*#__PURE__*/React.createElement(React.Fragment,null,"Page ",/*#__PURE__*/React.createElement("span",{className:"cvh-hl"},"not found")),body:"This page may have moved, or the link may be out of date.",ctas:/*#__PURE__*/React.createElement(HeroCTAs,{primaryLabel:"Back to Home",primaryHref:"/",secondaryLabel:"Contact Us",secondaryHref:"/contact"})});const App=()=>/*#__PURE__*/React.createElement(React.Fragment,null,/*#__PURE__*/React.createElement(Nav,null),/*#__PURE__*/React.createElement("main",{id:"main"},/*#__PURE__*/React.createElement(NotFoundHero,null)),/*#__PURE__*/React.createElement(FooterV2,null));ReactDOM.createRoot(document.getElementById("app")).render(/*#__PURE__*/React.createElement(App,null));
+})();

@@ -475,7 +475,11 @@ const featured=window.featuredResource?window.featuredResource():null;// Site-wi
 const eventBanner=window.SITE_CONFIG&&window.SITE_CONFIG.EVENT_BANNER;// Menu-row icons. Drawn at 2px stroke like every other inline icon in the sheet, never
 // emoji: an emoji renders in another family at another optical weight and sits off Inter's
 // baseline, which is visible at 18px beside a label.
-const NavLink=({href,active,extra,children})=>/*#__PURE__*/React.createElement("a",{href:href,className:'nav-link'+(active?' is-active':'')+(extra?' '+extra:''),"aria-current":active?'page':undefined},children);return/*#__PURE__*/React.createElement(React.Fragment,null,eventBanner&&eventBanner.tickerLead&&eventBanner.events&&eventBanner.events.length>0&&/*#__PURE__*//* STATIC bar (Stuti, 15 Sep) — it used to scroll. Making it still is what allows each
+const NavLink=({href,active,extra,children})=>/*#__PURE__*/React.createElement("a",{href:href,className:'nav-link'+(active?' is-active':'')+(extra?' '+extra:''),"aria-current":active?'page':undefined},children);// Skip link (WCAG 2.4.1) — the first focusable element on every page. The href carries the
+// current path on purpose: case-study, resource and 404 pages set <base href="/">, which would
+// retarget a bare "#main" to the homepage. The click handler moves keyboard focus as well as
+// the scroll position; without JS the plain anchor still jumps to <main id="main">.
+const skipHref=(window.location.pathname.replace(/\/index(\.html)?$/,'/')||'/')+'#main';const skipToMain=e=>{const m=document.getElementById('main');if(!m)return;e.preventDefault();m.setAttribute('tabindex','-1');m.focus({preventScroll:true});m.scrollIntoView();m.addEventListener('blur',()=>m.removeAttribute('tabindex'),{once:true});};return/*#__PURE__*/React.createElement(React.Fragment,null,/*#__PURE__*/React.createElement("a",{className:"skip-link",href:skipHref,onClick:skipToMain},"Skip to content"),eventBanner&&eventBanner.tickerLead&&eventBanner.events&&eventBanner.events.length>0&&/*#__PURE__*//* STATIC bar (Stuti, 15 Sep) — it used to scroll. Making it still is what allows each
          city to be its own hyperlink: while the text moved, a link inside it was a target that
          slid out from under the cursor, which is why the whole bar was one link to the calendar
          instead. Nothing moves now, so there is also no WCAG 2.2.2 question and no need for the

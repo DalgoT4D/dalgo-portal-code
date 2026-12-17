@@ -43,7 +43,7 @@ const CLASSES = {
   'se-sub':            { width: 1120, size: 20 },
   'pg-section-sub':    { width: 560,  size: 18 },
   'comm-lead':         { width: 659,  size: 18 },
-  'pricing-help-line': { width: 720,  size: 16 },
+  'pricing-help-line': { width: 720,  size: 15 },
 };
 
 // EXEMPT BY DECISION (Stuti, 8 Aug 2026) — hero subheads may run 3–4 lines.

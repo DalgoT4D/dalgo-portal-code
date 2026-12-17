@@ -4,7 +4,7 @@
 // components/PageCommunity.jsx if it is ever needed here again.
 const App = () => (
   <React.Fragment>
-    <Nav /><main><CommunityHero /><CommunityNewsletters /><CommunityBlogs /><CommunityWhatsApp /></main><FooterV2 /><EventPopup />
+    <Nav /><main id="main"><CommunityHero /><CommunityNewsletters /><CommunityBlogs /><CommunityWhatsApp /></main><FooterV2 /><EventPopup />
   </React.Fragment>
 );
 ReactDOM.createRoot(document.getElementById("app")).render(<App />);
