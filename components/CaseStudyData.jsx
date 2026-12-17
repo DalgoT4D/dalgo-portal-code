@@ -740,6 +740,77 @@ const CASE_STUDIES = [
     }
   },
 
+  // NOORA HEALTH — added 17 Dec 2026 at Stuti's request, from section 11 of the master doc
+  // (Dalgo Case Studies - Master Doc - Nov 2026). DRAFT, like every case study on this branch.
+  //
+  // READ THIS BEFORE IT GOES ANYWHERE NEAR MAIN. The doc's own Open Questions block says the
+  // knowledge sheet behind this page is NOT YET VETTED (1 BLOCK, 24 CHECK flags open). The
+  // body text below is the doc's, word for word; nothing is paraphrased. But these lines sit
+  // on questions the doc itself has not closed:
+  //   - "around 200 facilities" (Jan 2025 webinar) against 320 in the Sep 2025 Client Showcase
+  //   - the What's next paragraph, which comes from the Jan 2025 deck and may be stale
+  //   - the reach figures (25,500 healthcare workers, 35 million caregivers and patients,
+  //     12,600 partner facilities) and "500+ automated tests" - none is in the audit's
+  //     ground-truth table
+  // NO QUOTES, on purpose: the doc holds both back until the speaker's full name and current
+  // role are confirmed, so there is no approach.quote or transformation.quote here.
+  //
+  // Drafted by me, not lifted: `sector`, the four `facts` rows and the approach-image alt.
+  // Engagement says "platform, with support" and stops there - the doc's open question 4 says
+  // no partner source describes any consulting, design or training, so none is claimed.
+  // Headline is sentence case after the colon to match the other eleven (16 Dec decision);
+  // the doc and the card artwork both capitalise "Turning".
+  {
+    slug: 'noora-health',
+    headline: { pre: 'Lessons from ', hl: 'Noora Health', post: ': turning data quality checks into targeted field audits' },
+    docLayout: true,
+    about: 'Noora Health is a nonprofit working with public health systems in India, Bangladesh, Indonesia and Nepal. Since 2014 they have trained more than 25,500 healthcare workers and reached more than 35 million caregivers and patients, through more than 12,600 partner facilities.',
+    org: 'Noora Health',
+    sector: 'Health',
+    cardTitle: 'Turning data quality checks into targeted field audits',
+    title: 'Turning data quality checks into targeted field audits',
+    img: 'assets/cases/noora-health-card.webp',
+    logo: 'assets/logos/NooraHealth.png',
+    approachImg: { src: 'assets/cases/noora-health-approach.webp', alt: 'How Dalgo and Noora Health worked together, in four steps: the problem, how we started, what we built and what changed' },
+    native: true,
+    standfirst: 'Noora Health equips patients and family caregivers to manage health conditions, working with public health systems in India, Bangladesh, Indonesia and Nepal. With support from the Dalgo team, their data team flags questionable session records in Indonesia, so the monitoring team can decide where quality audits go.',
+    facts: [
+      ['Partner', 'Noora Health, India, Bangladesh, Indonesia and Nepal'],
+      ['Work', 'Equipping patients and family caregivers to manage health conditions, working with public health systems'],
+      ['Tools', 'Health Educator Platform (HEP), WhatsApp, Google Sheets, Google BigQuery'],
+      ['Engagement', 'Platform, with support from the Dalgo team']
+    ],
+    results: [
+      { figure: 'Quality audits where flags cluster', label: 'The monitoring team in Indonesia sees which regions the most flagged sessions come from, and conducts quality audits there' },
+      { figure: 'Each flagged session reviewed', label: 'The monitoring team decides to keep or remove each flagged session before it reaches the dashboards' },
+      { figure: 'Two channels, one session record', label: 'Sessions reported through the HEP app and the WhatsApp chatbot are brought into one set of session data' },
+      { figure: '500+ automated tests', label: 'Check the health of tables and pipelines across all countries' }
+    ],
+    challenge: {
+      lead: 'Noora Health collected data in various formats from multiple sources, and to see a program as a whole, that data had to be connected and analysed together. It came in three streams: monitoring data on sessions, from the HEP app, log books and a WhatsApp chatbot; qualitative data on knowledge, behaviour and health outcomes, collected through SurveyCTO; and product data on users and engagement, from the Remote Engagement Service. In Indonesia, trainers ran Care Companion Program (CCP) sessions, training family caregivers in hospitals, at around 200 facilities. Trainers could report each session through an app or a WhatsApp chatbot.',
+      bullets: [
+        ['Records that validation could not catch.', 'Trainers sometimes created a new record instead of editing an old one, created test records while learning the app or the chatbot, or both logged a session they ran together. Each left discrepancies in the session data that a validation check could not catch.'],
+        ['Where to send nudges and audits.', 'The monitoring team needed to decide which facilities to nudge where too few sessions were taking place, and where to send quality audits. To decide, they had to understand which facilities were underperforming.']
+      ]
+    },
+    approach: {
+      heading: 'How we worked together',
+      bullets: [
+        ['Open-source tools in one package.', 'Noora Health\'s data team had shortlisted Airbyte (which brings data in from source apps), dbt (which transforms it) and Superset (for dashboards), and had tried to host them on their own, at too high a cost in time and personnel. Dalgo runs all three in one package, and the Dalgo team\'s support is, in the team’s words, responsive and familiar with the social sector.'],
+        ['One warehouse.', 'Data from the Health Educator Platform (HEP), the app trainers use to log sessions, syncs into one Google BigQuery warehouse alongside WhatsApp chats and Google Sheets, with role-based access for each team.'],
+        ['Automated checks on session data.', 'Noora Health\'s data team wrote rules on Dalgo that flag session records that look wrong, such as a session submitted within a minute or 50 or more people trained in one session.']
+      ]
+    },
+    transformation: {
+      lead: 'Session data from Indonesia now passes through automated checks before it reaches the dashboards, and the monitoring team reviews what the checks flag.',
+      items: [
+        ['Monitoring team.', 'Flagged sessions go to a review sheet, where the team can contact the facility where needed and decide to keep or remove each session; who decided and when is recorded. Because they can see which regions the most flagged sessions come from, they can decide which facilities get nudges and where to conduct quality audits.'],
+        ['Data team.', 'Over 500 automated tests show the health of every table and pipeline across all countries on an Elementary dashboard (a view of dbt test results), so the team can hold outliers and inconsistencies back for review before reporting.']
+      ]
+    },
+    next: 'Next, Noora Health will set up data residency for Indonesia and Bangladesh, with support from the Dalgo team. They will also scale up further and ensure compliance with India’s Digital Personal Data Protection (DPDP) Act.'
+  },
+
   // Only the partners written up in the master doc appear here (Stuti, 4 Nov). The six that
   // still had a projecttech4dev.org link — STiR Education, Baala, Bhumi, SNEHA, A.T.E. Chandra
   // Foundation and Arghyam — were removed rather than kept as outbound cards, so the listing
