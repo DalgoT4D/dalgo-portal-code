@@ -18,6 +18,24 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import crypto from 'node:crypto';
+import { ogImageMeta } from './lib/image-size.mjs';
+import { execFileSync } from 'node:child_process';
+
+// datePublished / dateModified from git, the same source sitemap.mjs uses for lastmod.
+// Google's Article guidance asks for both, and a WRONG date is worse than none — it tells a
+// crawler the piece is older or fresher than it is. So these are the real first and last
+// commits that touched the page, never a build timestamp. A page that git has never seen (a
+// case study being generated for the first time, before its commit) falls back to today,
+// which is the truth for something publishing today.
+const TODAY = new Date().toISOString().slice(0, 10);
+const gitDates = (rel) => {
+  try {
+    const log = execFileSync('git', ['log', '--format=%cs', '--', rel], { cwd: root })
+      .toString().trim().split('\n').filter(Boolean);
+    if (!log.length) return { published: TODAY, modified: TODAY };
+    return { published: log[log.length - 1], modified: log[0] };
+  } catch { return { published: TODAY, modified: TODAY }; }
+};
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT_DIR = path.join(root, 'case-studies');
@@ -26,6 +44,11 @@ const OG_IMAGE = ORIGIN + '/assets/og-card-v2.jpg';
 // Each case study ships its own 1200x630 card, which is exactly the OG/link-preview size,
 // so a shared fallback card would be a worse preview than the one that already exists.
 const ogFor = (cs) => (cs.img ? ORIGIN + '/' + String(cs.img).replace(/^\//, '') : OG_IMAGE);
+// og:image:width/height/alt come from ogImageMeta, which MEASURES the file on disk rather than
+// trusting the 1200x630 convention — a partner card that lands at the wrong size then reports
+// its real pixels instead of lying to the preview. Added 16 Dec 2026: the guides have had this
+// since the hub shipped (gen-resources.mjs) and the case studies had been going out without it,
+// which is what makes a card re-flow or get re-cropped on first share.
 
 let headlineOf;
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -64,6 +87,7 @@ function head(cs, meta, versions) {
   // Same fallback as og:image. A partner without its own 1200x630 card would otherwise put
   // the literal string "undefined" into the Article JSON-LD image.
   const img = ogFor(cs);
+  const dates = gitDates('case-studies/' + cs.slug + '.html');
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -74,6 +98,10 @@ function head(cs, meta, versions) {
     url,
     isPartOf: { '@type': 'CollectionPage', name: 'Dalgo Case Studies', url: ORIGIN + '/case-studies' },
     about: { '@type': 'Organization', name: cs.org },
+    // Dalgo writes these up; the partner is the subject (`about`), not the author.
+    author: { '@type': 'Organization', name: 'Dalgo', url: ORIGIN + '/' },
+    datePublished: dates.published,
+    dateModified: dates.modified,
     publisher: {
       '@type': 'Organization', name: 'Dalgo', url: ORIGIN + '/',
       logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/dalgo-logo.png' }
@@ -123,7 +151,7 @@ function head(cs, meta, versions) {
 <meta property="og:url" content="${url}"/>
 <meta property="og:site_name" content="Dalgo"/>
 <meta property="og:image" content="${ogFor(cs)}"/>
-<meta name="twitter:card" content="summary_large_image"/>
+${ogImageMeta(ogFor(cs), root, headlineOf(cs))}<meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${esc(meta.title)}"/>
 <meta name="twitter:description" content="${esc(meta.desc)}"/>
 <meta name="twitter:image" content="${ogFor(cs)}"/>

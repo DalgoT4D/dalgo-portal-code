@@ -38,7 +38,7 @@ const RESOURCES = [
     // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
     // exists only so <title> clears Google's ~60-char display limit once the sitewide
     // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
-    seoTitle: 'The data lifecycle',
+    seoTitle: 'The nonprofit data lifecycle',
     // Written for the search snippet, 120-155 chars; `summary` is too short to survive
     // Google's rewrite threshold on its own. Falls back to `summary` when absent.
     metaDesc: 'The six stages your data moves through, from deciding what to collect to the decision it informs — and how to find the one where yours breaks.',
@@ -57,8 +57,17 @@ const RESOURCES = [
   },
 
   {
+    // TITLE STANDARDISED 16 Dec 2026 (Stuti). The six lifecycle-stage guides carry a single
+    // noun-phrase title and no colon subtitle: Planning with data / Collecting data / Storing
+    // data / Transforming data / Visualising data / Acting with data. The old pattern put the
+    // explanation in the title ("Planning: decide what to measure"), which made the H1 run to
+    // three lines beside the 180px cover and, on the hub, baked a 42px subtitle into artwork
+    // that .rsl-thumb renders at a quarter scale, so it came out as ~10px mush. The
+    // explanation is not lost: `summary` carries it on the card and `explainer` on the page.
+    // en-IN spelling is deliberate — Visualising, matching the slug and the stage chip.
+    // data-lifecycle and choosing-tools keep their own names; they are not stages.
     slug: 'planning',
-    title: 'Planning: decide what to measure',
+    title: 'Planning with data',
     shelf: 'ebook',
     format: 'Brochure',
     stage: ['Planning'],
@@ -72,7 +81,7 @@ const RESOURCES = [
     // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
     // exists only so <title> clears Google's ~60-char display limit once the sitewide
     // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
-    seoTitle: 'Planning your data',
+    seoTitle: 'Planning with data',
     // Written for the search snippet, 120-155 chars; `summary` is too short to survive
     // Google's rewrite threshold on its own. Falls back to `summary` when absent.
     metaDesc: 'Planning is working out who needs what, before anyone opens a form. A short guide to the five audiences an indicator list has to serve.',
@@ -92,7 +101,7 @@ const RESOURCES = [
 
   {
     slug: 'collecting',
-    title: 'Collecting: set the control at the point of entry',
+    title: 'Collecting data',
     shelf: 'ebook',
     format: 'Brochure',
     stage: ['Collecting'],
@@ -126,7 +135,7 @@ const RESOURCES = [
 
   {
     slug: 'storing',
-    title: 'Storing: one place, one current version',
+    title: 'Storing data',
     shelf: 'ebook',
     format: 'Brochure',
     stage: ['Storing'],
@@ -158,6 +167,98 @@ const RESOURCES = [
     related: ['planning', 'collecting']
   },
 
+  // Added 15 Dec 2026 from the lead magnet track's handoff (5-publish/resources.json), which
+  // records Stuti's sign-off on both the words and the designed PDF on 7 Dec 2026. Every field
+  // below except `explainer`, `seoTitle` and `metaDesc` is copied from that registry entry
+  // rather than written here, so the guide and the page cannot drift apart. `explainer` is
+  // lifted from the PDF's own Introduction page, which is how the other five were done.
+  // `format: 'Guide'` is the registry's value — these two are the first 8-page long-form
+  // guides on the shelf; the five before them are 4-6pp brochures.
+  {
+    slug: 'transforming',
+    title: 'Transforming data',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Transforming'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/transforming-cover.webp',
+    card: 'assets/resources/transforming-card.webp',
+    file: '/files/resources/transforming.pdf',
+    pages: 8,
+    readTime: '10 min read',
+    summary: 'How raw records become numbers a team can compare and trust: the order of work, six practices and three levels of automation.',
+    seoTitle: 'Transforming data',
+    metaDesc: 'Transforming is where raw records become the numbers you report on. A guide to the order of the work, six practices, and when to automate.',
+    explainerH: 'What is transforming?',
+    explainer: 'Most nonprofit teams know this work, even if they call it something else: data cleaning, consolidation, or preparing the monthly report. In the data lifecycle it is called transforming, and it is the stage where raw records from forms and sheets become the numbers an organisation reports and decides on.',
+    learn: [
+      'Why the order matters: gather, define, clean, then aggregate',
+      'Six practices that keep the monthly numbers reproducible',
+      'Three levels of automation, and six questions to ask before you move up'
+    ],
+    forWho: 'M&E leads, data managers and programme teams.',
+    related: ['storing', 'visualising', 'choosing-tools']
+  },
+
+  {
+    slug: 'visualising',
+    title: 'Visualising data',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Visualising'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/visualising-cover.webp',
+    card: 'assets/resources/visualising-card.webp',
+    file: '/files/resources/visualising.pdf',
+    pages: 8,
+    readTime: '10 min read',
+    summary: 'Who a dashboard is for, what each role should see, and when a static report is enough.',
+    seoTitle: 'Visualising data',
+    metaDesc: 'A dashboard that nobody opens is a common outcome. A guide to building one view for each role, and knowing when a static report will do.',
+    explainerH: 'What is visualising?',
+    explainer: 'Dashboards are often the first thing an organisation asks for when they decide to invest in data. Many also find that a dashboard, once built, is opened less often than expected. In the data lifecycle, the stage that covers dashboards, charts and reports is called visualising. It is where clean data is presented to the people who need to read it.',
+    learn: [
+      'Why one dashboard usually becomes several, each built for a role',
+      'Five practices for a dashboard that gets opened',
+      'Two public dashboards powered by Dalgo to explore, and three checks for your own'
+    ],
+    forWho: 'M&E leads, programme managers and leaders.',
+    related: ['transforming', 'choosing-tools', 'data-lifecycle']
+  },
+
+  // Added 16 Dec 2026 on Stuti's instruction ("add acting with data also over there").
+  // Title, summary, explainer and the three `learn` bullets are the guide's own words, taken
+  // from its cover line, its Introduction on p2 and its section headings on p4-p6
+  // (A pull journey / A push journey, Best practices, Three levels of delivery).
+  // `forWho` is the one drafted line — flagged to Stuti for approval.
+  // NOTE: no editorial review sign-off is recorded for this guide in the pipeline's
+  // 4-review registry. handoff.py reports that on every run until she signs it off.
+  {
+    slug: 'acting-with-data',
+    title: 'Acting with data',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Acting'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/acting-with-data-cover.webp',
+    card: 'assets/resources/acting-with-data-card.webp',
+    file: '/files/resources/acting-with-data.pdf',
+    pages: 7,
+    readTime: '9 min read',
+    summary: 'How information reaches the people who decide: pull and push journeys, five practices, and three levels of delivery.',
+    seoTitle: 'Acting with data',
+    metaDesc: 'Using data for decisions is the part of the work that most often goes unplanned. A guide to pull and push journeys, five practices, three levels.',
+    explainerH: 'What is acting with data?',
+    explainer: 'Organisations collect data so that programmes can improve, yet using data for decision-making is the part of the work that most often goes unplanned. In the data lifecycle this stage is called acting with data. It covers how information reaches the people who make decisions, from a field worker planning the week\u2019s visits to a director reviewing a programme.',
+    learn: [
+      'The difference between a pull journey and a push journey, and when each one fits',
+      'Five practices for an alert or report that leads to a decision',
+      'Three levels of delivery, and how to start with a single decision'
+    ],
+    forWho: 'Programme leaders, M&E leads and anyone responsible for reviews and reporting.',
+    related: ['visualising', 'transforming', 'data-lifecycle']
+  },
+
   // Added 27 Nov 2026 with the rebuilt library set. Title, summary and the `learn` bullets are
   // the guide's own words, taken from its cover and section headings in
   // 3-design/brochure-build/choosing-tools.html, per the copy provenance rule above. The one
@@ -178,7 +279,7 @@ const RESOURCES = [
     // SEO title fragment, approved 27 Nov 2026. The visible H1 above is unchanged; this
     // exists only so <title> clears Google's ~60-char display limit once the sitewide
     // 39-char suffix is added. Drop it and resourceMeta() falls back to `title`.
-    seoTitle: 'Choosing a data tool',
+    seoTitle: 'Choosing the right data tool',
     // Written for the search snippet, 120-155 chars; `summary` is too short to survive
     // Google's rewrite threshold on its own. Falls back to `summary` when absent.
     metaDesc: 'Most stages of the data lifecycle can be run at three levels. A short guide to which level you need, and when the one you are on costs more than it saves.',
@@ -193,7 +294,44 @@ const RESOURCES = [
       'Move up a level when preparing the report takes longer than discussing it'
     ],
     forWho: 'M&E leads, data managers and programme managers.',
-    related: ['storing', 'collecting']
+    related: ['storing', 'transforming', 'visualising']
+  },
+
+  // NINTH GUIDE, handed off 16 Dec 2026 from Data-lifecycle-intelligence. Every file came
+  // from 5-publish/website-handoff/ and its three sha256s were checked against the handoff
+  // manifest before copying. summary, learn, forWho and metaDesc are the manifest's own
+  // data_entry. explainerH and explainer were suggested in the handoff and verified against
+  // the PDF's text before use, so nothing here is drafted. This is NOT a lifecycle stage -
+  // it is a layer across all six - so it keeps its own name rather than the "<Stage> data"
+  // pattern, same as data-lifecycle and choosing-tools.
+  // NO seoTitle: the title is 35 chars and the sitewide suffix adds 39, so <title> runs to
+  // 74 and Google will clip it - but the clip lands inside the boilerplate suffix and the
+  // asset name survives whole. Adding a shorter seoTitle would put the page title out of
+  // step with the H1, which is the exact mismatch flagged on planning/transforming/
+  // visualising and is Stuti's call, not mine.
+  {
+    slug: 'ai-data-lifecycle',
+    title: 'AI in your nonprofit data lifecycle',
+    shelf: 'ebook',
+    format: 'Guide',
+    stage: ['Planning', 'Collecting', 'Storing', 'Transforming', 'Visualising', 'Acting'],
+    track: 'Data Lifecycle and Data to Decision',
+    cover: 'assets/resources/ai-data-lifecycle-cover.webp',
+    card: 'assets/resources/ai-data-lifecycle-card.webp',
+    file: '/files/resources/ai-data-lifecycle.pdf',
+    pages: 8,
+    readTime: '10 min read',
+    summary: 'AI works across all six stages, and it amplifies whatever each stage already is.',
+    metaDesc: 'AI is a layer that runs across all six stages of the data lifecycle. A guide to AI readiness for nonprofits: where it helps, and what to have in place.',
+    explainerH: 'Where does AI sit in the data lifecycle?',
+    explainer: 'AI is a layer that runs across all six stages. It can take on part of the work at each one, and it works with whatever that stage already holds. For this reason we recommend reviewing the six stages first, and then deciding where AI can help.',
+    learn: [
+      'Where AI helps at each of the six stages, and what to watch for',
+      'How to use AI without sending it your data',
+      'Four questions that help decide whether a task suits AI'
+    ],
+    forWho: 'Leaders, M&E leads and data managers.',
+    related: ['data-lifecycle', 'transforming', 'choosing-tools']
   },
 ];
 

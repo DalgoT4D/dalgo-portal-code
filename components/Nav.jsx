@@ -90,10 +90,10 @@ const Nav = () => {
     { href: '/events', label: 'Upcoming Events', desc: 'Masterclasses, webinars and city meetups' },
     // "Guides", not "Guides & assessments" (Stuti, 8 Dec 2026). No assessment ships — the hub
     // is five guides — so the old label promised a thing the page does not have. Her copy.
-    { href: '/resources', label: 'Guides', desc: 'Free resources around data and AI.' },
+    { href: '/resources', label: 'Guides', desc: 'Free resources around data and AI' },
     { href: '/videos', label: 'Videos', desc: 'Webinars, tutorials and partner stories' },
     { href: '/community', label: 'Community', desc: 'Newsletters, blogs and the Dalgo network' },
-    { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup, and security' },
+    { href: '/faq', label: 'FAQs', desc: 'Answers on pricing, setup and security' },
   ];
   // Featured slot (psychology #4 Von Restorff, #11 self-expiring): next webinar from site-config.
   const featured = window.featuredResource ? window.featuredResource() : null;
@@ -105,8 +105,23 @@ const Nav = () => {
   const NavLink = ({ href, active, extra, children }) => (
     <a href={href} className={'nav-link' + (active ? ' is-active' : '') + (extra ? ' ' + extra : '')} aria-current={active ? 'page' : undefined}>{children}</a>
   );
+  // Skip link (WCAG 2.4.1) — the first focusable element on every page. The href carries the
+  // current path on purpose: case-study, resource and 404 pages set <base href="/">, which would
+  // retarget a bare "#main" to the homepage. The click handler moves keyboard focus as well as
+  // the scroll position; without JS the plain anchor still jumps to <main id="main">.
+  const skipHref = (window.location.pathname.replace(/\/index(\.html)?$/, '/') || '/') + '#main';
+  const skipToMain = (e) => {
+    const m = document.getElementById('main');
+    if (!m) return;
+    e.preventDefault();
+    m.setAttribute('tabindex', '-1');
+    m.focus({ preventScroll: true });
+    m.scrollIntoView();
+    m.addEventListener('blur', () => m.removeAttribute('tabindex'), { once: true });
+  };
   return (
     <React.Fragment>
+    <a className="skip-link" href={skipHref} onClick={skipToMain}>Skip to content</a>
     {eventBanner && eventBanner.tickerLead && eventBanner.events && eventBanner.events.length > 0 && (
       /* STATIC bar (Stuti, 15 Sep) — it used to scroll. Making it still is what allows each
          city to be its own hyperlink: while the text moved, a link inside it was a target that

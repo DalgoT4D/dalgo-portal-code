@@ -74,8 +74,16 @@ const server = http.createServer((req, res) => {
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('404 Not Found: ' + urlPath);
+      // Vercel serves the root 404.html (with a 404 status) for any path with no file — mirror it.
+      fs.readFile(path.join(ROOT, '404.html'), (e404, page) => {
+        if (e404) {
+          res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('404 Not Found: ' + urlPath);
+          return;
+        }
+        res.writeHead(404, { 'Content-Type': MIME_TYPES['.html'] });
+        res.end(page);
+      });
       return;
     }
     const ext = path.extname(filePath).toLowerCase();

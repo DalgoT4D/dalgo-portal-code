@@ -4,7 +4,7 @@
 // file would be twelve near-identical downloads and twelve things to keep in step.
 const App = () => (
   <React.Fragment>
-    <Nav /><main><PageCaseStudy /></main><FooterV2 />
+    <Nav /><main id="main"><PageCaseStudy /></main><FooterV2 />
   </React.Fragment>
 );
 ReactDOM.createRoot(document.getElementById("app")).render(<App />);
